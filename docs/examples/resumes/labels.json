@@ -1,0 +1,19 @@
+{
+  "outcome": "回电率",
+  "group": "姓名信号",
+  "strata": "城市",
+  "order": [
+    "boston",
+    "chicago"
+  ],
+  "groups": {
+    "cauc": "白人姓名信号",
+    "afam": "非裔姓名信号"
+  },
+  "levels": {
+    "boston": "波士顿",
+    "chicago": "芝加哥"
+  },
+  "unit_name": "份简历",
+  "caption": "未按招聘广告聚类校正。"
+}
