@@ -26,7 +26,7 @@ def recognize(c, domain, lang, have, full):
     t=lambda pat:has(c,pat)
     edit=t(EDIT)
     audit=t(AUDIT)
-    if t(r"怎么(?:使用|安装|用)|有哪些(?:功能|技能)|介绍一下|什么是|讲解一下|如何使用|what is|how (does|do i)|看看能做什么"):
+    if t(r"怎么(?:使用|安装|用)|有哪些(?:功能|技能)|介绍一下|什么是|讲解一下|如何使用|(?:怎么|如何|怎样)(?:以|围绕|就).{1,120}写|what is|how (does|do i)|看看能做什么"):
         return []
     if t(r"(模拟|扮演|假装|以).{0,10}(审稿|评审)|同行评审|peer review|mock review|模拟评审"):
         return [41]
@@ -294,8 +294,11 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     c=plan["constraints"]
     ids=[int(x["id"]) for x in plan["steps"]]
     writers=[n for n in ids if n in (1,2,3,4,5,14,15,16,17,18,19,20,22,23,24,25,35,44)]
-    if plan.get('analysis_plan',{}).get('assemble') and 20 in writers and len(writers)>1:
+    if (plan.get('analysis_plan',{}).get('assemble') or plan.get('topic_plan')) and 20 in writers and len(writers)>1:
         writers.remove(20)
+    if plan.get('topic_plan'):
+        ctx['write_targets']=[]
+        ctx['checks']=[v for i,v in ((30,'题录身份'),(41,'模拟同行评审'),(26,'稿件结构'),(32,'数值与统计'),(31,'主张与证据')) if i in ids]
     if ctx["read_only"] or (ids and all(n in (26,30,31,32,37,41,42) for n in ids)):
         c["read_only"]=True
     if ctx["write_targets"] and writers and not ctx["read_only"] and not has(ctx['effective'],r"只读|仅检查|只检查|只核查|只查|只列"):
@@ -327,6 +330,6 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     if profile:
         plan["material"]=profile
         plan["notes"].extend(profile["warnings"])
-    plan["routing"]={"basis":"host_intent" if semantic else "manual" if requested else "local",
+    plan["routing"]={"basis":"host_intent" if semantic else "manual" if requested else "topic" if plan.get("topic_plan") else "local",
                      "active":ctx["effective"],"checks":ctx["checks"],"owners":[lk[n] for n in writers]}
     return plan

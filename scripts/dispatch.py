@@ -325,6 +325,12 @@ def arguments():
     commands.add_parser("check", help="检查登记、入口、工作流和固定版本")
     commands.add_parser("list", help="列出子 Skill 和工作流")
     commands.add_parser("open", help="读取一个子 Skill").add_argument("id")
+    flow=commands.add_parser("progress",help="从题目启动写作，或按实物交接取得下一项任务")
+    flow.add_argument("--project",type=Path,required=True,help="首次使用包外新目录，续接使用原目录")
+    handoff=flow.add_mutually_exclusive_group()
+    handoff.add_argument("--task",help="仅在初次启动时传入用户原话")
+    handoff.add_argument("--submit",nargs="+",type=Path,help="本步已完成的文件，路径相对项目目录")
+    flow.add_argument("--read",action="store_true",help="只加载下一步的指令和依赖")
     p = commands.add_parser("plan", help="选择本次步骤，不改稿")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--skill", action="append", help="可重复，按次序填写编号或名称，手选时仍需核实前提")
@@ -400,6 +406,9 @@ def main():
         value = validate(reg)
     elif args.command == "plan":
         value = plan(reg, args)
+    elif args.command == "progress":
+        import progress
+        value=progress.run(reg,args,ROOT,entry,digest)
     else:
         with contextlib.redirect_stdout(io.StringIO()):
             value = run(reg, args)

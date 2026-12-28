@@ -1,6 +1,63 @@
 """Adapt an existing plan to input types without granting new editing permissions."""
 from __future__ import annotations
 import re
+import intent
+import depth
+
+
+def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
+    """Expand a topic into evidence collection, one writer, and independent checks."""
+    c=plan['constraints']
+    text=ctx['effective']
+    review=bool(re.search(r'综述|系统评价|meta[ -]?分析|\breview\b',positive))
+    systematic=bool(re.search(r'系统(?:性)?(?:文献)?综述|系统评价|meta[ -]?分析|prisma|systematic review',positive))
+    if c['language']=='unknown':
+        c['language']='zh' if re.search(r'[\u4e00-\u9fff]',text) else 'en'
+        ctx['language_basis']='request_text'
+    if systematic:
+        lead=3
+        plan['review_mode']='protocol_required'
+    elif review:
+        lead=22 if c['language']=='en' else 2
+    else:
+        lead={'cs':5,'humanities':4}.get(c['domain'],1)
+    key='review-paper' if review else 'full-paper'
+    guide=reg['workflows'][key]['entry']
+    c.update(scope=[],draft_mode='new_copy')
+    plan.update(workflow=key,guide=guide,guides=[guide])
+    info=plan['topic_plan']=dict(topic=topic,writer=f'{lead:02}',source='public',
+                                 conditional=[],deliverable='new_manuscript')
+    plan['notes']=[s for s in plan['notes'] if not s.startswith(('没有明确对应','缺阅读记录时'))]
+    if ctx['deferred'] or c['offline'] or c['search_strategy_only'] or re.search(
+            r'(?:不|别|禁止|勿|跳过|只用|仅用|不要|无需).{0,6}(?:检索|外搜|查找|搜索|查文献|查资料|公开资料|联网|上网|附件|我给|我的|本地)|'
+            r'(?:不|禁止|无需|别|勿).{0,6}(?:引用文献|参考文献|外部|网络|网上|外网|外查)|不补充文献|无须查|禁止外部|'
+            r'(?:仅|只)(?:能|允许|限于|限)?(?:使用|用|依据|根据|参考|基于|取自).{0,14}(?:数据|附件|本地|已有|资料|我给|提供|文献|文件|材料)|'
+            r'(?:使用|用)现有(?:资料|文献|材料)|no (?:web|search|external)|'
+            r"(?:do not|don't|without|never).{0,14}(?:browse|search|external|internet|web|online)|"
+            r'only (?:use |using )?(?:my|the supplied)|wait for (?:my )?(?:approval|confirmation)',text):
+        info.update(source='provided_only',deliverable='question_and_missing_evidence')
+        c['offline']=True
+        plan['notes'].append('题目尚无可用证据且存在确认点或来源限制。只界定问题并说明缺项，不生成无依据的结果。')
+        return [6]
+    opts=depth.configure(plan,text,topic=True)
+    order=[6,10 if 10 in ids else 9,27,30,11,12,8,7]
+    if not deny_fig and not re.search(r'纯文字|不要图|不出图|不需要图|不作图|不配图|无图|仅文字|text.only|'
+                                      r'(?:不|禁止|无需|别).{0,4}(?:统计分析|数据分析|做统计|定量分析)',text):
+        order.extend([21,20])
+        info['conditional'].extend(['21','20'])
+    order.append(lead)
+    if opts["review"]:order.append(41)
+    for n,term in [(26,'结构'),(32,'统计|数字'),(31,'证据|原文|论断|引文')]:
+        if re.search(r'(?:不|跳过|无需|别|禁止).{0,6}(?:'+term+')',text):
+            continue
+        order.append(n)
+        if n==32 and not re.search(r'统计核查|检查统计|核查数据',positive):
+            info['conditional'].append('32')
+    order.extend(n for n in ids if n in (33,34,37,38,39,40))
+    plan['notes'].extend(['先界定可回答的问题，再检索公开出处。不得把原研究的测量写成本次新实验。',
+        '11 交可定位的阅读记录。仅在交接可用观测表时启用定量分支，先复算再绘图。没有可用证据则交缺项。',
+        '用 progress 逐步取得下一入口并记录产物。计划本身不执行检索、写作或核查。'])
+    return order
 
 def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     if not profile and 'data' not in available and workflow!='data-paper' and not ctx.get("effective"):return
@@ -27,7 +84,17 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     if data and deny_fig:ids=[n for n in ids if n not in (21,)]
     if refs and 31 not in ids:
         ids.insert(0,31)
-    if full and (materials or workflow=='data-paper' or data):
+    topic=''
+    if (not workflow and not materials and not available and not c['available']
+            and not (c['read_only'] or c['protect_body'] or ctx['read_only'] or ctx['protected'])
+            and not re.search(r'只改|仅改|仅润色|只润色|不要动笔|先不写|只要方案|仅给方案|'
+                              r'(?:我有|已有|我提供|我上传|我手上有|自有|用我的|用已有|有一份|稍后发|稍后给|稍后传).{0,8}(?:数据|结果|附件|表格|记录|原稿)|'
+                              r'(?:只|仅|先)(?:概述|给出|讨论|提供|说).{0,5}(?:思路|计划|方案)|'
+                              r'(?:根据|利用|依据|结合|按照|使用|用)(?:我|作者|这|给定|提供|已有|手头|上传|附件).{0,8}(?:数据|材料|表格|结果|稿件)',text)):
+        topic=intent.paper_topic(text)
+    if topic:
+        ids=from_topic(reg,ctx,plan,topic,ids,positive,deny_fig)
+    elif full and (materials or workflow=='data-paper' or data):
         wanted_review=bool(re.search('综述|meta[ -]?分析|系统评价|prisma|systematic review',positive)) or workflow=='review-paper'
         explicit_research=bool(re.search('实证论文|原创研究|原创论文|研究型论文',positive)) or workflow in ('full-paper','data-paper')
         sysrev=bool(re.search('系统(?:性)?综述|系统评价|meta[ -]?分析|prisma|systematic review',positive))
@@ -63,7 +130,16 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         if draw:
             ordered.extend([21,20])
             others=[n for n in others if n not in (20,21)]
+        # Existing materials retain their own workflow and scope. Explicitly requested
+        # in-depth full papers can reuse these roles without requiring public search.
+        rich=bool(re.search(r'深入分析|深入研究|有深度|深度分析|稳健性|深度论文|in.depth|robustness',positive,re.I))
+        if rich:
+            opts=depth.configure(plan,text,topic=False)
+            ordered=[n for n in ordered if n not in (6,7,8,20,21)]
+            ordered=[6,*ordered,8,7]+([21,20] if draw else [])
+            others=[n for n in others if n not in (6,7,8,41)]
         ordered.append(lead)
+        if rich and opts['review']:ordered.append(41)
         ordered.extend(n for n in others if n not in (9,10,27,30))
         for n in (26,32,31):
             if n==32 and lead==4 and not data and 32 not in ids:continue
@@ -100,7 +176,16 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         key=lk[n];v=reg['skills'][key]
         step=previous.get(n) or dict(id=v['id'],skill=key,name=v['name'],mode='只交核查报告' if n in (26,30,31,32) else '按指定范围交付',
                     entry=v['entry'],input=v['input'],output=v['output'],reason=v['use'],boundary=v['boundary'],requires=v['requires'])
-        if n==20 and draw and full:step=dict(step,mode='专责图注，不改论文正文')
+        if v['id'] in plan.get('research_depth',{}).get('stages',{}):
+            step=dict(step,mode=depth.BRIEF[v['id']],research_stage=plan['research_depth']['stages'][v['id']])
+        if topic:
+            if v['id'] in plan['topic_plan']['conditional']:
+                step=dict(step,when='measurements')
+            if v['id']==plan['topic_plan']['writer']:
+                step=dict(step,mode='据已核实的材料撰写一份完整新稿')
+            if n==11:step=dict(step,mode='核读原文，记录位置，另交可复算数据（如有）')
+            if n==12:step=dict(step,mode='证据矩阵，有数据时先复算并记录分析口径')
+        if n==20 and (topic or draw and full):step=dict(step,mode='专责图注，不改论文正文')
         if n==11 and papers:step=dict(step,materials=[d['filename'] for d in papers.values()],mode='逐篇精读')
         if n==3 and plan.get('review_mode')=='published_review_audit':step=dict(step,mode='复核现有综述',output='汇总口径、原文定位和不可复现项')
         if n==33 and 'template' not in available and re.search('默认|通用',positive):step=dict(step,mode='内置通用模板')

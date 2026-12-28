@@ -1,5 +1,26 @@
 # 主控与本地任务
 
+## 按题写作
+
+对于有明确题目、没有附件、允许查公开文献的全文请求，助手先运行 `plan --task`，再用同一句原话运行下列命令。后续省略原话，系统逐步读取注册表中下一项指令。无需指定入口编号。限制联网或要求确认时先遵守计划中的限制，不要另起不带限制的任务。
+
+~~~text
+python scripts/dispatch.py progress --task "以城市热岛与夜间用电为题写一篇论文" --project ../paper --read
+python scripts/dispatch.py progress --project ../paper --submit question.json --read
+python scripts/dispatch.py progress --project ../paper --submit sources.bib search.md --read
+python scripts/dispatch.py run library --bib ../paper/sources.bib --out ../paper/refs
+python scripts/dispatch.py progress --project ../paper --submit refs/library/library.json --read
+~~~
+
+首次指定包外新目录，所有交接文件均以项目目录为基准。助手负责生成和核对文件，只交当前步骤的实际成果。省略提交参数可查看进度。每一步根据返回的 next.handoff 准备下一份材料。
+
+- 06、08、07、41 的交接格式见[五项交接](../references/depth.md)。12 后用 08 确立证据缺口和检验条件，再由 07 提交主结果与反例或实算表。41 紧接主笔，有必须修改的意见时保留旧稿并自动回到原主笔。不得跳过复审。
+- 完成题录身份核查后，11 先交阅读记录。可复算的测量表放在项目下的 data/，作为本步后续文件显式提交。仅有题录、阅读卡或证据矩阵时不提交观测表，自动跳过有条件的定量环节。
+- 12 交证据矩阵。定量项目按原表运行 run data，附每张原表的 trace.json 和分析结果，必要时另附计算脚本。21 交图和依据，20 交图注。程序不会主动执行附件中的代码。
+- 主笔先交可编辑定稿，再交带引用键的 Markdown 主稿。如主稿本身即定稿，只提交一次。26、32 分别交 JSON，包含定稿的 SHA-256 字段 document_hash、非空的 findings 和结论 status。核实无阻断才写 pass。
+- 31 提交与定稿绑定的论断核查 JSON 及逐处阅读记录。程序重跑 31 的 gate，并将 Markdown 原稿与项目文献库、阅读记录交叉匹配。证据文件用相对核查表的本地路径。遇到资料不足、哈希变化或未通过，先报告实际问题。修订交过的成果时用独立版本目录，复用经核对的上游材料，重跑受影响的核查。
+- progress.json 保留顺序、文件、时间和指纹。handed-off 仅表示文件已按序交接并通过适用的本地检查。文献检索、阅读、写作及审查由宿主按指令完成，脚本不验证每句话的学术真伪。
+
 日常用自然语言即可。下面的命令从 `research-writing` 根目录执行。使用 Python 3.10 或更高版本，基础命令只需标准库。输入路径换成实际文件，输出使用包外的新目录。文件参数含空格时加引号。
 
 ```text

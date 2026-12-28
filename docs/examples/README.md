@@ -1,6 +1,16 @@
 # 复现实测结果
 
-这两个示例使用公开数据。你可以先下载 [简历回电论文](resumes/paper.pdf) 或 [织机断经论文](weaving/paper.pdf)，再按下列步骤生成可编辑的 Word 版本。
+## 只有题目
+
+[大模型科学能力评测](science/README.md)提供论文、五项退修对照、逐题数据和完整调度记录。在仓库根目录执行下面的命令，可以离线复核 1,440 个配对的统计结果，并对照两版重叠的 1,540 个评分。只需要 Python 3.10 或更新版本。
+
+~~~bash
+python -B docs/examples/science/data/verify.py
+~~~
+
+## 已有 CSV
+
+以下两个示例使用公开数据。你可以先下载 [简历回电论文](resumes/paper.pdf) 或 [织机断经论文](weaving/paper.pdf)，再按下列步骤生成可编辑的 Word 版本。
 
 ## 准备
 
@@ -67,7 +77,7 @@ python scripts/dispatch.py run data --input ../ResumeNames.csv --outcome call --
 
 - `warpbreaks.csv` 的 SHA-256 为 `82c0482e94a5652b733f38c8fe6fbd18a062d761c4d71137fda63501a934a73f`。
 - `ResumeNames.csv` 的 SHA-256 为 `9ece4fea6e77a3fa7ed8737ced8b02250b6b768d9cd15be26360e00a4c29e1aa`。
-- 示例使用 0.8.0 和 Python 3.12。`analysis_id` 同时绑定数据、变量、方向、标签、模型和版本。若提示不匹配，请先核查文件和配置，确认结果后重新整理文稿。直接替换编号会失去防止旧结论混入新数据的保护。
+- 示例 PDF 首次生成于 0.8.0。当前文稿用 0.10.0 和 Python 3.12 重新计算，已逐项核对统计结果、两张图的底表及 Word 正文。`analysis_id` 同时绑定数据、变量、方向、标签、模型和版本。若提示不匹配，请先核查文件和配置，确认结果后重新整理文稿。直接替换编号会失去防止旧结论混入新数据的保护。
 
 </details>
 

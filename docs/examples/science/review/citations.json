@@ -1,0 +1,145 @@
+[
+  {
+    "at": "12",
+    "claim": "CORE-Bench Hard 要求智能体从既有代码与数据出发，恢复计算环境、运行程序并读取结果。",
+    "key": "Core",
+    "id": "arxiv:2409.11363v2",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2409.11363v2",
+    "locator": "§2 表 3",
+    "basis": "Hard 任务从已有代码和数据出发，要求安装依赖、执行并提取结果。"
+  },
+  {
+    "at": "12",
+    "claim": "SciCode 则把科研编程任务分解为一系列相互关联的子问题。",
+    "key": "Sci",
+    "id": "arxiv:2407.13168v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2407.13168v1",
+    "locator": "§§2.2、3",
+    "basis": "科学编程题由相互关联的子问题组成，主问题和子问题计分有别。"
+  },
+  {
+    "at": "20",
+    "claim": "普林斯顿大学的 Holistic Agent Leaderboard（HAL）在统一的评测环境下记录模型、执行框架、任务表现与费用，为同模型配对提供了条件。",
+    "key": "HAL",
+    "id": "arxiv:2510.11977v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2510.11977v1",
+    "locator": "§§2–4，附录各榜单说明",
+    "basis": "统一运行环境分别记录模型、框架、任务和成本。"
+  },
+  {
+    "at": "20",
+    "claim": "智能体可靠性研究进一步区分单次结果、结果一致性和执行轨迹。一次评测的通过标记不足以估计重复执行的稳定性。",
+    "key": "Reliability",
+    "id": "arxiv:2602.16666v3",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2602.16666v3",
+    "locator": "§3 表 1，Consistency",
+    "basis": "将结果一致性、执行轨迹等维度与单次任务是否达标区分。一次标记没有重复间信息。"
+  },
+  {
+    "at": "22",
+    "claim": "Hardy 等区分了对部署系统排序和对基座模型排序这两个目标，并分析改变框架时模型名次是否稳定。",
+    "key": "Hardy",
+    "id": "arxiv:2610.00651v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2610.00651v1",
+    "locator": "§§3、5.1、5.2",
+    "basis": "区分系统与基座模型排序，研究任务和执行框架对测量可靠性的影响。"
+  },
+  {
+    "at": "22",
+    "claim": "Ndzomga 则研究能否用较小的任务子集恢复完整榜单的排序。",
+    "key": "Efficient",
+    "id": "arxiv:2603.23749v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2603.23749v1",
+    "locator": "§§3–4、6",
+    "basis": "研究小任务子集能否恢复完整基准的系统排序，考察执行框架改变。"
+  },
+  {
+    "at": "24",
+    "claim": "另一类研究利用偏好数据和查询特征来选择模型。例如，RouteLLM 根据请求学习何时调用更强的模型。",
+    "key": "Route",
+    "id": "arxiv:2406.18665v4",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2406.18665v4",
+    "locator": "§§3–5",
+    "basis": "利用偏好数据学习查询级模型路由，比较质量与费用。"
+  },
+  {
+    "at": "28",
+    "claim": "我们重新读取 HAL 的两张成绩表及公开任务热图。CORE-Bench Hard 选取 HAL Generalist Agent 和 CORE-Agent，分别记作 A 和 B。",
+    "key": "BoardCore",
+    "id": "local:a928be8227bb4dab",
+    "status": "direct",
+    "access": "full",
+    "source": "https://hal.cs.princeton.edu/corebench_hard",
+    "locator": "CORE-Bench Hard 成绩表和任务热图",
+    "basis": "HAL Generalist Agent 与 CORE-Agent 的网页行和逐题热图可按配置配对。"
+  },
+  {
+    "at": "28",
+    "claim": "SciCode 的 A 和 B 分别为零样本框架与工具调用框架。",
+    "key": "BoardSci",
+    "id": "local:9717139d6073f4da",
+    "status": "direct",
+    "access": "full",
+    "source": "https://hal.cs.princeton.edu/scicode",
+    "locator": "SciCode 成绩表和任务热图",
+    "basis": "零样本和工具调用两组可按模型和主问题标签配对。"
+  },
+  {
+    "at": "47",
+    "claim": "在同一批数据上选择方案和评价方案，容易把偶然的样本优势计入性能。",
+    "key": "Selection",
+    "id": "local:810004ba927a1d92",
+    "status": "direct",
+    "access": "full",
+    "source": "https://jmlr.org/papers/volume11/cawley10a/cawley10a.pdf",
+    "locator": "第 2079 页摘要与第 2103 页结论",
+    "basis": "同一有限样本用于模型选择和估计性能时会出现选择偏差。"
+  },
+  {
+    "at": "150",
+    "claim": "两表共有的 8 个配置保留了两个受益者，复现题平均差为 +0.022 个百分点。只在复现样本中的其余 11 个配置全部受损，平均差为 −3.194。按 8∶11 加权就回到 −1.840。再去掉 Gemini 2.0 Flash，是为匹配 HAL 附表 A18 中还具备 ScienceAgentBench 通用框架成绩的七个配置。",
+    "key": "HAL",
+    "id": "arxiv:2510.11977v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2510.11977v1",
+    "locator": "HAL 附表 A18，ScienceAgentBench，HAL Generalist Agent 各行",
+    "basis": "用表内通用框架模型标签和两张榜单共有配置取交集，8 个中除 Gemini 2.0 Flash 外的 7 个匹配。段内三个差值另依 sensitivity.csv 和 verify.py 复算。"
+  },
+  {
+    "at": "195",
+    "claim": "用于选择的校准题本身有成本。智能体评测已有同时考察准确率和费用的主张。",
+    "key": "Cost",
+    "id": "arxiv:2407.01502v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2407.01502v1",
+    "locator": "§§2–3",
+    "basis": "同时评估成本与成功率。"
+  },
+  {
+    "at": "197",
+    "claim": "科学能力评测还取决于验收规则。Hu 等在修订 SciCode 时删除了难以唯一确定答案的第 2 题，并指出第 74 题中 QR 分解的符号约定问题。",
+    "key": "Verified",
+    "id": "arxiv:2608.04975v1",
+    "status": "direct",
+    "access": "full",
+    "source": "https://arxiv.org/html/2608.04975v1",
+    "locator": "§2、§4 第 74 题与附录 C 表 6",
+    "basis": "旧版第 2 题在修订时剔除，第 74 题的符号约定不明确，固定代码复评也会改变得分。"
+  }
+]

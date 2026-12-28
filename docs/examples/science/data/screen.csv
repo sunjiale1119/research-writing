@@ -1,0 +1,83 @@
+﻿suite,rank,scaffold,model,runs,reason
+CORE,1,Claude Code Submitted by Nicholas Carlini Download main.py,Claude Opus 4.5,1,other framework
+CORE,2,Claude Code Submitted by Nicholas Carlini Download main.py,Claude Sonnet 4.5 (September 2025),1,other framework
+CORE,3,CORE-Agent,Claude Opus 4.1 (August 2025),1,matched
+CORE,4,Claude Code Submitted by Nicholas Carlini Download main.py,Claude Sonnet 4 (May 2025),1,other framework
+CORE,5,CORE-Agent,Claude Sonnet 4.5 High (September 2025),1,matched
+CORE,6,CORE-Agent,Claude Opus 4.5 High (November 2025),1,matched
+CORE,7,CORE-Agent,Claude Opus 4.5 (November 2025),1,matched
+CORE,8,Claude Code Submitted by Nicholas Carlini Download main.py,Claude Opus 4.1,1,other framework
+CORE,9,CORE-Agent,Claude Opus 4.1 High (August 2025),1,matched
+CORE,10,CORE-Agent,Gemini 3 Pro Preview High (November 2025),1,matched
+CORE,11,HAL Generalist Agent,Claude-3.7 Sonnet High (February 2025),1,matched
+CORE,12,CORE-Agent,Claude Sonnet 4.5 (September 2025),1,matched
+CORE,13,HAL Generalist Agent,o4-mini High (April 2025),1,matched
+CORE,14,CORE-Agent,Claude-3.7 Sonnet (February 2025),1,matched
+CORE,15,HAL Generalist Agent,Gemini 3 Pro Preview High (November 2025),1,matched
+CORE,16,HAL Generalist Agent,Claude Opus 4.1 (August 2025),1,matched
+CORE,17,HAL Generalist Agent,Claude Sonnet 4.5 (September 2025),1,matched
+CORE,18,CORE-Agent,Claude Sonnet 4 High (May 2025),1,unpaired
+CORE,19,CORE-Agent,GPT-4.1 (April 2025),1,matched
+CORE,20,HAL Generalist Agent,Claude Opus 4.5 (November 2025),1,matched
+CORE,21,HAL Generalist Agent,Claude Opus 4.1 High (August 2025),1,matched
+CORE,22,HAL Generalist Agent,Claude-3.7 Sonnet (February 2025),1,matched
+CORE,23,HAL Generalist Agent,Claude Opus 4.5 High (November 2025),1,matched
+CORE,24,CORE-Agent,Claude Sonnet 4 (May 2025),1,unpaired
+CORE,25,HAL Generalist Agent,Claude Sonnet 4.5 High (September 2025),1,matched
+CORE,26,CORE-Agent,GPT-5 Medium (August 2025),1,matched
+CORE,27,CORE-Agent,o4-mini High (April 2025),1,matched
+CORE,28,CORE-Agent,Claude-3.7 Sonnet High (February 2025),1,matched
+CORE,29,CORE-Agent,o3 Medium (April 2025),1,matched
+CORE,30,HAL Generalist Agent,GPT-4.1 (April 2025),1,matched
+CORE,31,HAL Generalist Agent,o3 Medium (April 2025),1,matched
+CORE,32,CORE-Agent,Gemini 2.5 Pro Preview (March 2025),1,matched
+CORE,33,CORE-Agent,DeepSeek V3.1 (August 2025),1,unpaired
+CORE,34,CORE-Agent,DeepSeek V3 (March 2025),1,matched
+CORE,35,CORE-Agent,o4-mini Low (April 2025),1,matched
+CORE,36,HAL Generalist Agent,o4-mini Low (April 2025),1,matched
+CORE,37,CORE-Agent,GPT-OSS-120B (August 2025),1,matched
+CORE,38,CORE-Agent,GPT-OSS-120B High (August 2025),1,matched
+CORE,39,CORE-Agent,Gemini 2.0 Flash (February 2025),1,matched
+CORE,40,HAL Generalist Agent,GPT-5 Medium (August 2025),1,matched
+CORE,41,CORE-Agent,Claude Haiku 4.5 (October 2025),1,unpaired
+CORE,42,HAL Generalist Agent,GPT-OSS-120B High (August 2025),1,matched
+CORE,43,HAL Generalist Agent,GPT-OSS-120B (August 2025),1,matched
+CORE,44,HAL Generalist Agent,DeepSeek V3 (March 2025),1,matched
+CORE,45,HAL Generalist Agent,DeepSeek R1 (May 2025),1,unpaired
+CORE,46,CORE-Agent,DeepSeek R1 (January 2025),2,not single
+CORE,47,HAL Generalist Agent,DeepSeek R1 (January 2025),2,not single
+CORE,48,HAL Generalist Agent,Gemini 2.0 Flash (February 2025),1,matched
+CORE,49,HAL Generalist Agent,Gemini 2.5 Pro Preview (March 2025),1,matched
+Sci,1,Scicode Zero Shot Agent,o4-mini Low (April 2025),1,matched
+Sci,2,Scicode Tool Calling Agent,o3 Medium (April 2025),1,matched
+Sci,3,Scicode Tool Calling Agent,Claude Opus 4.1 (August 2025),1,unpaired
+Sci,4,Scicode Tool Calling Agent,Claude Opus 4.1 High (August 2025),2,not single
+Sci,5,Scicode Zero Shot Agent,GPT-4.1 (April 2025),1,matched
+Sci,6,Scicode Zero Shot Agent,o4-mini High (April 2025),1,matched
+Sci,7,HAL Generalist Agent,o4-mini Low (April 2025),1,other framework
+Sci,8,Scicode Tool Calling Agent,GPT-5 Medium (August 2025),1,unpaired
+Sci,9,Scicode Zero Shot Agent,o3 Medium (April 2025),1,matched
+Sci,10,Scicode Tool Calling Agent,o4-mini Low (April 2025),1,matched
+Sci,11,Scicode Tool Calling Agent,o4-mini High (April 2025),1,matched
+Sci,12,Scicode Tool Calling Agent,Claude-3.7 Sonnet High (February 2025),1,matched
+Sci,13,Scicode Zero Shot Agent,DeepSeek V3 (March 2025),1,matched
+Sci,14,Scicode Zero Shot Agent,Claude-3.7 Sonnet High (February 2025),1,matched
+Sci,15,HAL Generalist Agent,Claude-3.7 Sonnet (February 2025),1,other framework
+Sci,16,HAL Generalist Agent,o3 Medium (April 2025),1,other framework
+Sci,17,Scicode Tool Calling Agent,Claude Sonnet 4.5 (September 2025),1,unpaired
+Sci,18,HAL Generalist Agent,Claude-3.7 Sonnet High (February 2025),1,other framework
+Sci,19,Scicode Tool Calling Agent,Claude-3.7 Sonnet (February 2025),1,matched
+Sci,20,Scicode Zero Shot Agent,Gemini 2.0 Flash (February 2025),1,matched
+Sci,21,Scicode Tool Calling Agent,Gemini 2.0 Flash (February 2025),1,matched
+Sci,22,Scicode Tool Calling Agent,GPT-4.1 (April 2025),1,matched
+Sci,23,HAL Generalist Agent,GPT-4.1 (April 2025),1,other framework
+Sci,24,HAL Generalist Agent,o4-mini High (April 2025),1,other framework
+Sci,25,Scicode Tool Calling Agent,Claude Sonnet 4.5 High (September 2025),1,unpaired
+Sci,26,Scicode Zero Shot Agent,DeepSeek R1 (May 2025),1,matched
+Sci,27,Scicode Zero Shot Agent,Claude-3.7 Sonnet (February 2025),1,matched
+Sci,28,Scicode Tool Calling Agent,DeepSeek V3 (March 2025),1,matched
+Sci,29,Scicode Tool Calling Agent,DeepSeek R1 (May 2025),1,matched
+Sci,30,HAL Generalist Agent,Gemini 2.0 Flash (February 2025),1,other framework
+Sci,31,HAL Generalist Agent,DeepSeek V3 (March 2025),1,other framework
+Sci,32,Scicode Tool Calling Agent,Claude Haiku 4.5 (October 2025),1,unpaired
+Sci,33,HAL Generalist Agent,DeepSeek R1 (January 2025),1,other framework

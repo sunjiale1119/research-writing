@@ -30,6 +30,32 @@ def fields_for(s):
 def normalize(s):
     return unicodedata.normalize("NFKC",s).replace("’","'").strip().lower()
 
+def paper_topic(text):
+    """Find an explicit subject and a request for a new manuscript, not a chapter."""
+    if re.search(r'只(?:要|需|改|润|检查|查|给|列|看|讲|说|解释|讨论|演示)|仅(?:需|改|给|讲|检查|润色)|先(?:给|列|拟|做|讨论)|'
+                 r'不(?:要|用|必|能|许|得)?(?:直接|实际|再)?(?:写|撰写|起草|生成|动笔)|别写|禁止写|'
+                 r'(?:不要|不必|不用|禁止|别|勿|无需|不允许|暂不|不想)(?:再|你|帮我)?(?:以|围绕|就|关于|针对)|'
+                 r'(?:怎么|如何|怎样)(?:以|用|围绕|根据|就|把)|怎么写|如何写|怎么用|如何使用|能做什么|提纲|大纲|写作思路|设计思路|写作计划|开题报告|示例提示|'
+                 r'只读|只(?:写|做|生成)(?!一?篇)|仅写(?!一?篇)|(?:论文|文章|稿件)(?:的)?(?:摘要|题[目名]|标题|引言|方法|结果|讨论|结论|某章)|'
+                 r'\b(?:outline|abstract only|only the|do not (?:draft|write)|how (?:to|do i|can i|would i) (?:write|draft)|proposal)\b',text):
+        return ''
+    paper=r'(?:论文|文章|稿件|综述|全文)'
+    write=r'(?:撰写|起草|写|生成|完成)(?:一?篇|一份|个)?(?:完整|有深度|有一定深度|更有深度|深入|高质量|深度|整篇|中英文|中文|英文|原创|机器学习|计算机|工程|人文社科|研究型?|学术|科学|科研|实证|叙述性|系统性?|文献|综述|性|的)*'
+    if not re.search(write+r'(?:(?:关于|题为|有关)[^,;。\n]{2,160}|《[^》]+》)?'+paper+r'|\b(?:write|draft)\b.{0,36}\b(?:paper|manuscript|review)\b',text):
+        return ''
+    for pattern in (
+        r'(?:以|就)?[《“"]([^》”"\n]{2,160})[》”"]',
+        r'(?:(?<!可)以|就)([^,;。!?！？\n]{2,160}?)(?:这个|这[一项]?)?(?:为题|为主题|为研究对象|为选题)',
+        r'(?:题为|(?:题目|主题|标题)(?:是|为|:)|围绕|关于|有关|针对|就)([^,;。!?！？\n]{2,160}?)(?=的?(?:'+write+r')?'+paper+r'|[,;。!?！？\n]|$)',
+        r'\b(?:paper|manuscript|review)\s+(?:about|on|titled)\s+([^,;!?\n]{2,180}?)(?=\.(?:\s|$)|[,;!?\n]|$)',
+    ):
+        hit=re.search(pattern,text)
+        if hit:
+            subject=hit[1].strip(' 。.')
+            if len(subject)>=2 and not re.fullmatch(r'这个|那个|相关|这批|这些|上述|该题|这篇|此题|.{0,6}(?:附件|材料|数据表|原稿|手稿)',subject):
+                return subject
+    return ''
+
 def protected(c,pattern):
     f="(?:"+pattern+")"
     return bool(re.search(r"(?:(?:"+DENY+r").{0,7}(?:"+ACTION+r").{0,7}"+f+

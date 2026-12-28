@@ -1,0 +1,198 @@
+{
+  "description": "从本次 progress.json 的 history 与 revisions 合并导出。这里只保留已验收的步骤和关键检查，不能用于恢复项目。",
+  "version": "0.10.0",
+  "task": "你以大模型科学能力评测这个为题写一篇论文，用那个skill",
+  "status": "handed-off",
+  "unique_skills": 15,
+  "handoffs": 17,
+  "conditional": [
+    "21",
+    "20",
+    "32"
+  ],
+  "revision_rounds": 1,
+  "steps": [
+    {
+      "step": 1,
+      "id": "06",
+      "name": "研究问题界定",
+      "skill": "rw-research-question",
+      "checked_at": "2026-12-28T15:26:36.208199+00:00",
+      "checks": {
+        "question": "同一模型在两套科研执行框架中各有成功任务，能否只用先前任务成绩为未见任务选择框架并提高通过率？"
+      }
+    },
+    {
+      "step": 2,
+      "id": "09",
+      "name": "多库文献检索",
+      "skill": "paper-search-pro",
+      "checked_at": "2026-12-28T15:29:38.404783+00:00"
+    },
+    {
+      "step": 3,
+      "id": "27",
+      "name": "题录整理与去重",
+      "skill": "citation-management",
+      "checked_at": "2026-12-28T15:29:47.259422+00:00",
+      "checks": {
+        "records": 12
+      }
+    },
+    {
+      "step": 4,
+      "id": "30",
+      "name": "参考文献真实性",
+      "skill": "reference-checker",
+      "checked_at": "2026-12-28T15:30:06.935563+00:00"
+    },
+    {
+      "step": 5,
+      "id": "11",
+      "name": "全文精读与定位",
+      "skill": "rw-paper-extractor",
+      "checked_at": "2026-12-28T15:31:05.430331+00:00",
+      "checks": {
+        "measurements": {
+          "data/pairs.csv": 1440,
+          "data/runs.csv": 28,
+          "data/screen.csv": 82
+        }
+      }
+    },
+    {
+      "step": 6,
+      "id": "12",
+      "name": "跨论文证据矩阵",
+      "skill": "evidence-matrix-builder",
+      "checked_at": "2026-12-28T15:31:39.568364+00:00",
+      "checks": {
+        "tables_checked": 3
+      }
+    },
+    {
+      "step": 7,
+      "id": "08",
+      "name": "文献空白定位",
+      "skill": "locate-review-research-gap",
+      "checked_at": "2026-12-28T15:32:02.880616+00:00",
+      "checks": {
+        "sources": [
+          "Efficient",
+          "Hardy",
+          "Route"
+        ],
+        "test": "按模型对不放回均匀抽取的历史题集选胜者，平局用 A，剩余整题测试。主设定取半数向下取整。对比全样本最优固定框架、事后每模型最优与逐题上界，改变训练规模、平局、阈值、共同模型和争议题，另检验共享划分波动。"
+      }
+    },
+    {
+      "step": 8,
+      "id": "07",
+      "name": "研究主线与贡献",
+      "skill": "good-story",
+      "checked_at": "2026-12-28T15:33:53.532981+00:00",
+      "checks": {
+        "mode": "quantitative",
+        "verdict": "narrowed",
+        "contribution": "用不放回的精确计数将按模型选择的样本内增益分解为选择倾向和留出代价，并在两类任务上用共同划分复核。",
+        "limit": "只研究给定输出下的反事实选择，固定最优为回顾性比较对象。未检验题意识别、模型重复性和未来样本。"
+      }
+    },
+    {
+      "step": 9,
+      "id": "21",
+      "name": "数据图与导出",
+      "skill": "scientific-visualization",
+      "checked_at": "2026-12-28T15:35:16.713049+00:00"
+    },
+    {
+      "step": 10,
+      "id": "20",
+      "name": "图注撰写",
+      "skill": "figure-legend-writer",
+      "checked_at": "2026-12-28T15:36:08.094084+00:00"
+    },
+    {
+      "step": 11,
+      "id": "01",
+      "name": "通用实证论文",
+      "skill": "science-research-writing",
+      "checked_at": "2026-12-28T15:39:26.451711+00:00"
+    },
+    {
+      "step": 12,
+      "id": "41",
+      "name": "投稿前模拟审稿",
+      "skill": "peer-review",
+      "checked_at": "2026-12-28T15:40:34.257852+00:00",
+      "checks": {
+        "decision": "revise",
+        "pending": [
+          "M1",
+          "M2",
+          "E1",
+          "S1",
+          "E2"
+        ],
+        "reviewed": 5,
+        "document_hash": "c340f5697b7b3fad1c329cb747f1baab6a1f9071d1590d6753f54020ba9b362f"
+      }
+    },
+    {
+      "step": 13,
+      "id": "01",
+      "name": "通用实证论文",
+      "skill": "science-research-writing",
+      "checked_at": "2026-12-28T15:45:39.250276+00:00"
+    },
+    {
+      "step": 14,
+      "id": "41",
+      "name": "投稿前模拟审稿",
+      "skill": "peer-review",
+      "checked_at": "2026-12-28T15:46:02.470758+00:00",
+      "checks": {
+        "decision": "pass",
+        "pending": [],
+        "reviewed": 5,
+        "document_hash": "1501582d61db93049ba6c1f4571625530341d0c69c47e770566072d19b36c1e4"
+      }
+    },
+    {
+      "step": 15,
+      "id": "26",
+      "name": "篇章结构诊断",
+      "skill": "manuscript-structure-auditor",
+      "checked_at": "2026-12-28T15:46:27.635021+00:00",
+      "checks": {
+        "host_review": "26",
+        "document_hash": "1501582d61db93049ba6c1f4571625530341d0c69c47e770566072d19b36c1e4"
+      }
+    },
+    {
+      "step": 16,
+      "id": "32",
+      "name": "数字与统计报告",
+      "skill": "rw-statistics-audit",
+      "checked_at": "2026-12-28T15:47:55.273585+00:00",
+      "checks": {
+        "host_review": "32",
+        "document_hash": "1501582d61db93049ba6c1f4571625530341d0c69c47e770566072d19b36c1e4"
+      }
+    },
+    {
+      "step": 17,
+      "id": "31",
+      "name": "论断与原文支持",
+      "skill": "rw-claim-audit",
+      "checked_at": "2026-12-28T15:49:55.521226+00:00",
+      "checks": {
+        "gate": "PASS",
+        "claims": 95,
+        "citations": 13,
+        "references": 12,
+        "document_hash": "1501582d61db93049ba6c1f4571625530341d0c69c47e770566072d19b36c1e4"
+      }
+    }
+  ]
+}

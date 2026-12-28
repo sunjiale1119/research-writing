@@ -1,0 +1,29 @@
+﻿suite,model,N,count_A,count_B,pct_A,pct_B,usd_A,usd_B,label_A,label_B
+CORE,Claude Opus 4.1 (August 2025),45,16,23,35.56,51.11,375.11,412.42,HAL Generalist Agent,CORE-Agent
+CORE,Claude Opus 4.1 High (August 2025),45,15,19,33.33,42.22,358.47,509.95,HAL Generalist Agent,CORE-Agent
+CORE,Claude Opus 4.5 (November 2025),45,15,19,33.33,42.22,127.41,168.99,HAL Generalist Agent,CORE-Agent
+CORE,Claude Opus 4.5 High (November 2025),45,14,19,31.11,42.22,112.38,152.66,HAL Generalist Agent,CORE-Agent
+CORE,Claude Sonnet 4.5 (September 2025),45,15,17,33.33,37.78,85.19,97.15,HAL Generalist Agent,CORE-Agent
+CORE,Claude Sonnet 4.5 High (September 2025),45,13,20,28.89,44.44,87.77,92.34,HAL Generalist Agent,CORE-Agent
+CORE,Claude-3.7 Sonnet (February 2025),45,14,16,31.11,35.56,56.64,73.04,HAL Generalist Agent,CORE-Agent
+CORE,Claude-3.7 Sonnet High (February 2025),45,17,11,37.78,24.44,66.15,72.47,HAL Generalist Agent,CORE-Agent
+CORE,DeepSeek V3 (March 2025),45,4,8,8.89,17.78,4.69,25.26,HAL Generalist Agent,CORE-Agent
+CORE,GPT-4.1 (April 2025),45,10,15,22.22,33.33,58.32,107.36,HAL Generalist Agent,CORE-Agent
+CORE,GPT-5 Medium (August 2025),45,5,12,11.11,26.67,29.75,31.76,HAL Generalist Agent,CORE-Agent
+CORE,GPT-OSS-120B (August 2025),45,4,5,8.89,11.11,2.79,4.21,HAL Generalist Agent,CORE-Agent
+CORE,GPT-OSS-120B High (August 2025),45,4,5,8.89,11.11,2.05,4.21,HAL Generalist Agent,CORE-Agent
+CORE,Gemini 2.0 Flash (February 2025),45,2,5,4.44,11.11,7.06,12.46,HAL Generalist Agent,CORE-Agent
+CORE,Gemini 2.5 Pro Preview (March 2025),45,2,10,4.44,22.22,30.38,182.34,HAL Generalist Agent,CORE-Agent
+CORE,Gemini 3 Pro Preview High (November 2025),45,16,18,35.56,40.0,101.27,86.6,HAL Generalist Agent,CORE-Agent
+CORE,o3 Medium (April 2025),45,10,11,22.22,24.44,88.34,120.47,HAL Generalist Agent,CORE-Agent
+CORE,o4-mini High (April 2025),45,16,12,35.56,26.67,45.37,61.35,HAL Generalist Agent,CORE-Agent
+CORE,o4-mini Low (April 2025),45,7,8,15.56,17.78,22.5,31.79,HAL Generalist Agent,CORE-Agent
+Sci,Claude-3.7 Sonnet (February 2025),65,0,2,0.0,3.08,5.1,191.41,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,Claude-3.7 Sonnet High (February 2025),65,2,3,3.08,4.62,4.99,204.37,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,DeepSeek R1 (May 2025),65,0,0,0.0,0.0,2.19,57.62,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,DeepSeek V3 (March 2025),65,2,0,3.08,0.0,0.79,52.11,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,GPT-4.1 (April 2025),65,4,1,6.15,1.54,2.82,69.39,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,Gemini 2.0 Flash (February 2025),65,1,1,1.54,1.54,0.12,5.23,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,o3 Medium (April 2025),65,3,6,4.62,9.23,6.03,111.11,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,o4-mini High (April 2025),65,4,3,6.15,4.62,5.37,66.2,Scicode Zero Shot Agent,Scicode Tool Calling Agent
+Sci,o4-mini Low (April 2025),65,6,3,9.23,4.62,1.74,46.3,Scicode Zero Shot Agent,Scicode Tool Calling Agent

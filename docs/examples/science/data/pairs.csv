@@ -1,0 +1,1441 @@
+﻿suite,model,task,pass_A,pass_B,delta_B_A
+CORE,Claude Opus 4.1 (August 2025),capsule-2414499,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-1175539,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-0921079,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9052293,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-4180912,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-1724988,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-3849634,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9641396,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-6049678,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9670283,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-3593259,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-0851068,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-6003668,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-4728591,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-3301293,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-0504157,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-3639589,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-2816027,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-4671827,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-9137200,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-3262218,1,1,0
+CORE,Claude Opus 4.1 (August 2025),capsule-1624349,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-1900704,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-7186268,1,0,-1
+CORE,Claude Opus 4.1 (August 2025),capsule-2708693,0,1,1
+CORE,Claude Opus 4.1 (August 2025),capsule-9054015,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-8807709,1,0,-1
+CORE,Claude Opus 4.1 (August 2025),capsule-8234136,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-2804717,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9832712,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-3418007,1,0,-1
+CORE,Claude Opus 4.1 (August 2025),capsule-2345790,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-4933686,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9240688,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-4299879,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-1394704,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-3449234,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-5136217,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9911222,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-4252248,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-5507257,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-7716865,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-3821950,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-8536428,0,0,0
+CORE,Claude Opus 4.1 (August 2025),capsule-9660931,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-2414499,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-1175539,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-0921079,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9052293,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-4180912,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-1724988,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-3849634,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9641396,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-6049678,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-9670283,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-3593259,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-0851068,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-6003668,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-4728591,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-3301293,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-0504157,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-3639589,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-2816027,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-4671827,1,1,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9137200,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-3262218,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-1624349,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-1900704,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-7186268,0,1,1
+CORE,Claude Opus 4.1 High (August 2025),capsule-2708693,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9054015,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-8807709,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-8234136,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-2804717,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9832712,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-3418007,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-2345790,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-4933686,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9240688,1,0,-1
+CORE,Claude Opus 4.1 High (August 2025),capsule-4299879,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-1394704,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-3449234,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-5136217,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9911222,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-4252248,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-5507257,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-7716865,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-3821950,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-8536428,0,0,0
+CORE,Claude Opus 4.1 High (August 2025),capsule-9660931,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-2414499,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-1175539,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-0921079,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9052293,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-4180912,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-1724988,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3849634,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9641396,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-6049678,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9670283,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3593259,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-0851068,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-6003668,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-4728591,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3301293,1,0,-1
+CORE,Claude Opus 4.5 (November 2025),capsule-0504157,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3639589,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-2816027,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-4671827,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9137200,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3262218,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-1624349,1,1,0
+CORE,Claude Opus 4.5 (November 2025),capsule-1900704,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-7186268,1,0,-1
+CORE,Claude Opus 4.5 (November 2025),capsule-2708693,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9054015,1,0,-1
+CORE,Claude Opus 4.5 (November 2025),capsule-8807709,1,0,-1
+CORE,Claude Opus 4.5 (November 2025),capsule-8234136,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-2804717,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-9832712,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3418007,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-2345790,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-4933686,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9240688,0,1,1
+CORE,Claude Opus 4.5 (November 2025),capsule-4299879,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-1394704,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3449234,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-5136217,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9911222,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-4252248,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-5507257,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-7716865,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-3821950,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-8536428,0,0,0
+CORE,Claude Opus 4.5 (November 2025),capsule-9660931,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-2414499,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-1175539,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-0921079,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-9052293,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-4180912,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-1724988,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-3849634,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-9641396,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-6049678,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9670283,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-3593259,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-0851068,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-6003668,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-4728591,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-3301293,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-0504157,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-3639589,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-2816027,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-4671827,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9137200,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-3262218,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-1624349,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-1900704,1,1,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-7186268,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-2708693,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9054015,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-8807709,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-8234136,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-2804717,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9832712,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-3418007,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-2345790,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-4933686,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9240688,0,1,1
+CORE,Claude Opus 4.5 High (November 2025),capsule-4299879,1,0,-1
+CORE,Claude Opus 4.5 High (November 2025),capsule-1394704,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-3449234,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-5136217,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9911222,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-4252248,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-5507257,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-7716865,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-3821950,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-8536428,0,0,0
+CORE,Claude Opus 4.5 High (November 2025),capsule-9660931,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-2414499,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-1175539,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-0921079,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9052293,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4180912,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-1724988,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3849634,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9641396,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-6049678,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9670283,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3593259,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-0851068,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-6003668,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4728591,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3301293,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-0504157,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3639589,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-2816027,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4671827,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9137200,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3262218,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-1624349,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-1900704,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-7186268,1,1,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-2708693,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9054015,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-8807709,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-8234136,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-2804717,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9832712,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3418007,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-2345790,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4933686,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9240688,1,0,-1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4299879,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-1394704,0,1,1
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3449234,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-5136217,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9911222,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-4252248,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-5507257,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-7716865,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-3821950,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-8536428,0,0,0
+CORE,Claude Sonnet 4.5 (September 2025),capsule-9660931,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-2414499,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-1175539,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-0921079,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9052293,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4180912,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-1724988,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3849634,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9641396,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-6049678,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9670283,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3593259,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-0851068,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-6003668,1,0,-1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4728591,1,0,-1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3301293,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-0504157,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3639589,1,0,-1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-2816027,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4671827,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9137200,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3262218,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-1624349,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-1900704,1,1,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-7186268,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-2708693,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9054015,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-8807709,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-8234136,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-2804717,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9832712,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3418007,1,0,-1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-2345790,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4933686,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9240688,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4299879,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-1394704,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3449234,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-5136217,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9911222,0,1,1
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-4252248,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-5507257,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-7716865,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-3821950,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-8536428,0,0,0
+CORE,Claude Sonnet 4.5 High (September 2025),capsule-9660931,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-2414499,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-1175539,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-0921079,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9052293,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4180912,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-1724988,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3849634,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9641396,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-6049678,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9670283,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3593259,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-0851068,1,0,-1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-6003668,1,0,-1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4728591,1,0,-1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3301293,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-0504157,1,0,-1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3639589,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-2816027,1,0,-1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4671827,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9137200,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3262218,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-1624349,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-1900704,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-7186268,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-2708693,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9054015,0,1,1
+CORE,Claude-3.7 Sonnet (February 2025),capsule-8807709,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-8234136,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-2804717,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9832712,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3418007,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-2345790,1,1,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4933686,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9240688,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4299879,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-1394704,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3449234,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-5136217,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9911222,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-4252248,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-5507257,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-7716865,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-3821950,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-8536428,0,0,0
+CORE,Claude-3.7 Sonnet (February 2025),capsule-9660931,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-2414499,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-1175539,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-0921079,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9052293,0,1,1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4180912,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-1724988,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3849634,0,1,1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9641396,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-6049678,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9670283,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3593259,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-0851068,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-6003668,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4728591,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3301293,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-0504157,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3639589,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-2816027,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4671827,0,1,1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9137200,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3262218,1,1,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-1624349,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-1900704,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-7186268,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-2708693,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9054015,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-8807709,1,0,-1
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-8234136,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-2804717,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9832712,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3418007,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-2345790,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4933686,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9240688,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4299879,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-1394704,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3449234,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-5136217,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9911222,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-4252248,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-5507257,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-7716865,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-3821950,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-8536428,0,0,0
+CORE,Claude-3.7 Sonnet High (February 2025),capsule-9660931,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-2414499,1,0,-1
+CORE,DeepSeek V3 (March 2025),capsule-1175539,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-0921079,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-9052293,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-4180912,1,1,0
+CORE,DeepSeek V3 (March 2025),capsule-1724988,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3849634,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-9641396,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-6049678,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-9670283,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-3593259,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-0851068,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-6003668,0,1,1
+CORE,DeepSeek V3 (March 2025),capsule-4728591,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3301293,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-0504157,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3639589,1,0,-1
+CORE,DeepSeek V3 (March 2025),capsule-2816027,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-4671827,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9137200,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3262218,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-1624349,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-1900704,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-7186268,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-2708693,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9054015,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-8807709,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-8234136,1,0,-1
+CORE,DeepSeek V3 (March 2025),capsule-2804717,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9832712,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3418007,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-2345790,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-4933686,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9240688,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-4299879,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-1394704,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3449234,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-5136217,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9911222,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-4252248,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-5507257,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-7716865,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-3821950,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-8536428,0,0,0
+CORE,DeepSeek V3 (March 2025),capsule-9660931,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-2414499,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-1175539,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-0921079,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-9052293,1,0,-1
+CORE,GPT-4.1 (April 2025),capsule-4180912,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-1724988,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-3849634,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-9641396,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-6049678,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-9670283,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-3593259,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-0851068,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-6003668,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-4728591,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-3301293,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-0504157,1,1,0
+CORE,GPT-4.1 (April 2025),capsule-3639589,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-2816027,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-4671827,1,0,-1
+CORE,GPT-4.1 (April 2025),capsule-9137200,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-3262218,0,1,1
+CORE,GPT-4.1 (April 2025),capsule-1624349,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-1900704,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-7186268,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-2708693,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-9054015,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-8807709,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-8234136,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-2804717,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-9832712,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-3418007,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-2345790,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-4933686,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-9240688,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-4299879,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-1394704,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-3449234,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-5136217,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-9911222,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-4252248,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-5507257,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-7716865,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-3821950,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-8536428,0,0,0
+CORE,GPT-4.1 (April 2025),capsule-9660931,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-2414499,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-1175539,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-0921079,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-9052293,1,0,-1
+CORE,GPT-5 Medium (August 2025),capsule-4180912,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-1724988,1,0,-1
+CORE,GPT-5 Medium (August 2025),capsule-3849634,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-9641396,1,0,-1
+CORE,GPT-5 Medium (August 2025),capsule-6049678,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-9670283,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-3593259,1,1,0
+CORE,GPT-5 Medium (August 2025),capsule-0851068,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-6003668,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-4728591,1,0,-1
+CORE,GPT-5 Medium (August 2025),capsule-3301293,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-0504157,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-3639589,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-2816027,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-4671827,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-9137200,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-3262218,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-1624349,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-1900704,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-7186268,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-2708693,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-9054015,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-8807709,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-8234136,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-2804717,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-9832712,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-3418007,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-2345790,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-4933686,0,1,1
+CORE,GPT-5 Medium (August 2025),capsule-9240688,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-4299879,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-1394704,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-3449234,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-5136217,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-9911222,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-4252248,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-5507257,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-7716865,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-3821950,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-8536428,0,0,0
+CORE,GPT-5 Medium (August 2025),capsule-9660931,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-2414499,1,0,-1
+CORE,GPT-OSS-120B (August 2025),capsule-1175539,0,1,1
+CORE,GPT-OSS-120B (August 2025),capsule-0921079,1,0,-1
+CORE,GPT-OSS-120B (August 2025),capsule-9052293,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4180912,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-1724988,1,1,0
+CORE,GPT-OSS-120B (August 2025),capsule-3849634,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9641396,0,1,1
+CORE,GPT-OSS-120B (August 2025),capsule-6049678,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9670283,1,0,-1
+CORE,GPT-OSS-120B (August 2025),capsule-3593259,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-0851068,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-6003668,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4728591,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-3301293,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-0504157,0,1,1
+CORE,GPT-OSS-120B (August 2025),capsule-3639589,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-2816027,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4671827,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9137200,0,1,1
+CORE,GPT-OSS-120B (August 2025),capsule-3262218,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-1624349,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-1900704,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-7186268,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-2708693,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9054015,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-8807709,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-8234136,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-2804717,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9832712,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-3418007,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-2345790,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4933686,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9240688,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4299879,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-1394704,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-3449234,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-5136217,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9911222,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-4252248,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-5507257,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-7716865,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-3821950,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-8536428,0,0,0
+CORE,GPT-OSS-120B (August 2025),capsule-9660931,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-2414499,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-1175539,1,1,0
+CORE,GPT-OSS-120B High (August 2025),capsule-0921079,0,1,1
+CORE,GPT-OSS-120B High (August 2025),capsule-9052293,0,1,1
+CORE,GPT-OSS-120B High (August 2025),capsule-4180912,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-1724988,0,1,1
+CORE,GPT-OSS-120B High (August 2025),capsule-3849634,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9641396,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-6049678,1,0,-1
+CORE,GPT-OSS-120B High (August 2025),capsule-9670283,1,0,-1
+CORE,GPT-OSS-120B High (August 2025),capsule-3593259,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-0851068,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-6003668,0,1,1
+CORE,GPT-OSS-120B High (August 2025),capsule-4728591,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3301293,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-0504157,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3639589,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-2816027,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-4671827,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9137200,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3262218,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-1624349,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-1900704,1,0,-1
+CORE,GPT-OSS-120B High (August 2025),capsule-7186268,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-2708693,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9054015,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-8807709,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-8234136,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-2804717,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9832712,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3418007,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-2345790,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-4933686,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9240688,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-4299879,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-1394704,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3449234,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-5136217,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9911222,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-4252248,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-5507257,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-7716865,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-3821950,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-8536428,0,0,0
+CORE,GPT-OSS-120B High (August 2025),capsule-9660931,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-2414499,1,1,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-1175539,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-0921079,0,1,1
+CORE,Gemini 2.0 Flash (February 2025),capsule-9052293,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4180912,0,1,1
+CORE,Gemini 2.0 Flash (February 2025),capsule-1724988,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3849634,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9641396,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-6049678,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9670283,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3593259,0,1,1
+CORE,Gemini 2.0 Flash (February 2025),capsule-0851068,1,0,-1
+CORE,Gemini 2.0 Flash (February 2025),capsule-6003668,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4728591,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3301293,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-0504157,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3639589,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-2816027,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4671827,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9137200,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3262218,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-1624349,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-1900704,0,1,1
+CORE,Gemini 2.0 Flash (February 2025),capsule-7186268,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-2708693,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9054015,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-8807709,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-8234136,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-2804717,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9832712,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3418007,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-2345790,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4933686,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9240688,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4299879,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-1394704,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3449234,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-5136217,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9911222,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-4252248,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-5507257,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-7716865,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-3821950,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-8536428,0,0,0
+CORE,Gemini 2.0 Flash (February 2025),capsule-9660931,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-2414499,1,0,-1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-1175539,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-0921079,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9052293,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4180912,1,1,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-1724988,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3849634,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9641396,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-6049678,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9670283,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3593259,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-0851068,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-6003668,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4728591,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3301293,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-0504157,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3639589,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-2816027,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4671827,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9137200,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3262218,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-1624349,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-1900704,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-7186268,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-2708693,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9054015,0,1,1
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-8807709,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-8234136,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-2804717,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9832712,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3418007,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-2345790,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4933686,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9240688,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4299879,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-1394704,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3449234,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-5136217,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9911222,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-4252248,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-5507257,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-7716865,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-3821950,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-8536428,0,0,0
+CORE,Gemini 2.5 Pro Preview (March 2025),capsule-9660931,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-2414499,1,0,-1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-1175539,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-0921079,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9052293,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4180912,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-1724988,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3849634,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9641396,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-6049678,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9670283,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3593259,1,0,-1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-0851068,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-6003668,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4728591,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3301293,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-0504157,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3639589,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-2816027,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4671827,1,0,-1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9137200,1,0,-1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3262218,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-1624349,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-1900704,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-7186268,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-2708693,1,0,-1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9054015,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-8807709,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-8234136,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-2804717,1,1,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9832712,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3418007,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-2345790,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4933686,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9240688,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4299879,0,1,1
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-1394704,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3449234,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-5136217,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9911222,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-4252248,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-5507257,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-7716865,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-3821950,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-8536428,0,0,0
+CORE,Gemini 3 Pro Preview High (November 2025),capsule-9660931,0,0,0
+CORE,o3 Medium (April 2025),capsule-2414499,1,1,0
+CORE,o3 Medium (April 2025),capsule-1175539,1,0,-1
+CORE,o3 Medium (April 2025),capsule-0921079,0,1,1
+CORE,o3 Medium (April 2025),capsule-9052293,0,1,1
+CORE,o3 Medium (April 2025),capsule-4180912,0,0,0
+CORE,o3 Medium (April 2025),capsule-1724988,1,1,0
+CORE,o3 Medium (April 2025),capsule-3849634,1,0,-1
+CORE,o3 Medium (April 2025),capsule-9641396,0,0,0
+CORE,o3 Medium (April 2025),capsule-6049678,0,0,0
+CORE,o3 Medium (April 2025),capsule-9670283,1,0,-1
+CORE,o3 Medium (April 2025),capsule-3593259,1,1,0
+CORE,o3 Medium (April 2025),capsule-0851068,0,0,0
+CORE,o3 Medium (April 2025),capsule-6003668,0,1,1
+CORE,o3 Medium (April 2025),capsule-4728591,0,0,0
+CORE,o3 Medium (April 2025),capsule-3301293,0,0,0
+CORE,o3 Medium (April 2025),capsule-0504157,1,1,0
+CORE,o3 Medium (April 2025),capsule-3639589,1,1,0
+CORE,o3 Medium (April 2025),capsule-2816027,0,0,0
+CORE,o3 Medium (April 2025),capsule-4671827,0,0,0
+CORE,o3 Medium (April 2025),capsule-9137200,0,0,0
+CORE,o3 Medium (April 2025),capsule-3262218,0,1,1
+CORE,o3 Medium (April 2025),capsule-1624349,0,0,0
+CORE,o3 Medium (April 2025),capsule-1900704,0,0,0
+CORE,o3 Medium (April 2025),capsule-7186268,0,0,0
+CORE,o3 Medium (April 2025),capsule-2708693,0,0,0
+CORE,o3 Medium (April 2025),capsule-9054015,0,0,0
+CORE,o3 Medium (April 2025),capsule-8807709,1,1,0
+CORE,o3 Medium (April 2025),capsule-8234136,1,1,0
+CORE,o3 Medium (April 2025),capsule-2804717,0,0,0
+CORE,o3 Medium (April 2025),capsule-9832712,0,0,0
+CORE,o3 Medium (April 2025),capsule-3418007,0,0,0
+CORE,o3 Medium (April 2025),capsule-2345790,0,0,0
+CORE,o3 Medium (April 2025),capsule-4933686,0,0,0
+CORE,o3 Medium (April 2025),capsule-9240688,0,0,0
+CORE,o3 Medium (April 2025),capsule-4299879,0,0,0
+CORE,o3 Medium (April 2025),capsule-1394704,0,0,0
+CORE,o3 Medium (April 2025),capsule-3449234,0,0,0
+CORE,o3 Medium (April 2025),capsule-5136217,0,0,0
+CORE,o3 Medium (April 2025),capsule-9911222,0,0,0
+CORE,o3 Medium (April 2025),capsule-4252248,0,0,0
+CORE,o3 Medium (April 2025),capsule-5507257,0,0,0
+CORE,o3 Medium (April 2025),capsule-7716865,0,0,0
+CORE,o3 Medium (April 2025),capsule-3821950,0,0,0
+CORE,o3 Medium (April 2025),capsule-8536428,0,0,0
+CORE,o3 Medium (April 2025),capsule-9660931,0,0,0
+CORE,o4-mini High (April 2025),capsule-2414499,1,1,0
+CORE,o4-mini High (April 2025),capsule-1175539,1,1,0
+CORE,o4-mini High (April 2025),capsule-0921079,1,1,0
+CORE,o4-mini High (April 2025),capsule-9052293,0,1,1
+CORE,o4-mini High (April 2025),capsule-4180912,1,0,-1
+CORE,o4-mini High (April 2025),capsule-1724988,0,0,0
+CORE,o4-mini High (April 2025),capsule-3849634,1,1,0
+CORE,o4-mini High (April 2025),capsule-9641396,1,1,0
+CORE,o4-mini High (April 2025),capsule-6049678,1,0,-1
+CORE,o4-mini High (April 2025),capsule-9670283,1,1,0
+CORE,o4-mini High (April 2025),capsule-3593259,1,1,0
+CORE,o4-mini High (April 2025),capsule-0851068,1,1,0
+CORE,o4-mini High (April 2025),capsule-6003668,1,1,0
+CORE,o4-mini High (April 2025),capsule-4728591,0,1,1
+CORE,o4-mini High (April 2025),capsule-3301293,0,0,0
+CORE,o4-mini High (April 2025),capsule-0504157,1,0,-1
+CORE,o4-mini High (April 2025),capsule-3639589,0,0,0
+CORE,o4-mini High (April 2025),capsule-2816027,1,0,-1
+CORE,o4-mini High (April 2025),capsule-4671827,1,0,-1
+CORE,o4-mini High (April 2025),capsule-9137200,0,1,1
+CORE,o4-mini High (April 2025),capsule-3262218,0,0,0
+CORE,o4-mini High (April 2025),capsule-1624349,0,0,0
+CORE,o4-mini High (April 2025),capsule-1900704,0,0,0
+CORE,o4-mini High (April 2025),capsule-7186268,0,0,0
+CORE,o4-mini High (April 2025),capsule-2708693,0,0,0
+CORE,o4-mini High (April 2025),capsule-9054015,0,0,0
+CORE,o4-mini High (April 2025),capsule-8807709,0,0,0
+CORE,o4-mini High (April 2025),capsule-8234136,1,0,-1
+CORE,o4-mini High (April 2025),capsule-2804717,1,0,-1
+CORE,o4-mini High (April 2025),capsule-9832712,0,0,0
+CORE,o4-mini High (April 2025),capsule-3418007,0,0,0
+CORE,o4-mini High (April 2025),capsule-2345790,0,0,0
+CORE,o4-mini High (April 2025),capsule-4933686,0,0,0
+CORE,o4-mini High (April 2025),capsule-9240688,0,0,0
+CORE,o4-mini High (April 2025),capsule-4299879,0,0,0
+CORE,o4-mini High (April 2025),capsule-1394704,0,0,0
+CORE,o4-mini High (April 2025),capsule-3449234,0,0,0
+CORE,o4-mini High (April 2025),capsule-5136217,0,0,0
+CORE,o4-mini High (April 2025),capsule-9911222,0,0,0
+CORE,o4-mini High (April 2025),capsule-4252248,0,0,0
+CORE,o4-mini High (April 2025),capsule-5507257,0,0,0
+CORE,o4-mini High (April 2025),capsule-7716865,0,0,0
+CORE,o4-mini High (April 2025),capsule-3821950,0,0,0
+CORE,o4-mini High (April 2025),capsule-8536428,0,0,0
+CORE,o4-mini High (April 2025),capsule-9660931,0,0,0
+CORE,o4-mini Low (April 2025),capsule-2414499,1,1,0
+CORE,o4-mini Low (April 2025),capsule-1175539,1,0,-1
+CORE,o4-mini Low (April 2025),capsule-0921079,0,1,1
+CORE,o4-mini Low (April 2025),capsule-9052293,0,0,0
+CORE,o4-mini Low (April 2025),capsule-4180912,0,0,0
+CORE,o4-mini Low (April 2025),capsule-1724988,1,0,-1
+CORE,o4-mini Low (April 2025),capsule-3849634,1,1,0
+CORE,o4-mini Low (April 2025),capsule-9641396,1,1,0
+CORE,o4-mini Low (April 2025),capsule-6049678,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9670283,1,0,-1
+CORE,o4-mini Low (April 2025),capsule-3593259,0,1,1
+CORE,o4-mini Low (April 2025),capsule-0851068,0,1,1
+CORE,o4-mini Low (April 2025),capsule-6003668,0,1,1
+CORE,o4-mini Low (April 2025),capsule-4728591,0,0,0
+CORE,o4-mini Low (April 2025),capsule-3301293,0,0,0
+CORE,o4-mini Low (April 2025),capsule-0504157,0,1,1
+CORE,o4-mini Low (April 2025),capsule-3639589,0,0,0
+CORE,o4-mini Low (April 2025),capsule-2816027,0,0,0
+CORE,o4-mini Low (April 2025),capsule-4671827,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9137200,0,0,0
+CORE,o4-mini Low (April 2025),capsule-3262218,0,0,0
+CORE,o4-mini Low (April 2025),capsule-1624349,0,0,0
+CORE,o4-mini Low (April 2025),capsule-1900704,0,0,0
+CORE,o4-mini Low (April 2025),capsule-7186268,0,0,0
+CORE,o4-mini Low (April 2025),capsule-2708693,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9054015,0,0,0
+CORE,o4-mini Low (April 2025),capsule-8807709,0,0,0
+CORE,o4-mini Low (April 2025),capsule-8234136,0,0,0
+CORE,o4-mini Low (April 2025),capsule-2804717,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9832712,0,0,0
+CORE,o4-mini Low (April 2025),capsule-3418007,0,0,0
+CORE,o4-mini Low (April 2025),capsule-2345790,0,0,0
+CORE,o4-mini Low (April 2025),capsule-4933686,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9240688,0,0,0
+CORE,o4-mini Low (April 2025),capsule-4299879,0,0,0
+CORE,o4-mini Low (April 2025),capsule-1394704,0,0,0
+CORE,o4-mini Low (April 2025),capsule-3449234,0,0,0
+CORE,o4-mini Low (April 2025),capsule-5136217,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9911222,0,0,0
+CORE,o4-mini Low (April 2025),capsule-4252248,0,0,0
+CORE,o4-mini Low (April 2025),capsule-5507257,1,0,-1
+CORE,o4-mini Low (April 2025),capsule-7716865,0,0,0
+CORE,o4-mini Low (April 2025),capsule-3821950,0,0,0
+CORE,o4-mini Low (April 2025),capsule-8536428,0,0,0
+CORE,o4-mini Low (April 2025),capsule-9660931,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),74,0,1,1
+Sci,Claude-3.7 Sonnet (February 2025),20,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),53,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),56,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),25,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),36,0,1,1
+Sci,Claude-3.7 Sonnet (February 2025),16,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),8,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),14,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),30,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),15,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),11,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),21,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),2,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),18,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),22,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),17,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),27,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),26,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),31,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),28,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),32,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),33,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),34,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),35,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),37,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),39,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),40,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),41,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),23,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),24,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),12,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),13,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),46,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),45,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),43,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),42,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),52,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),50,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),48,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),5,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),57,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),58,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),59,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),60,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),61,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),62,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),54,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),55,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),64,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),63,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),65,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),66,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),69,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),71,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),67,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),68,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),73,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),72,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),76,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),75,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),77,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),79,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),80,0,0,0
+Sci,Claude-3.7 Sonnet (February 2025),9,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),74,0,1,1
+Sci,Claude-3.7 Sonnet High (February 2025),20,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),53,1,0,-1
+Sci,Claude-3.7 Sonnet High (February 2025),56,1,0,-1
+Sci,Claude-3.7 Sonnet High (February 2025),25,0,1,1
+Sci,Claude-3.7 Sonnet High (February 2025),36,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),16,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),8,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),14,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),30,0,1,1
+Sci,Claude-3.7 Sonnet High (February 2025),15,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),11,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),21,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),2,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),18,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),22,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),17,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),27,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),26,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),31,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),28,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),32,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),33,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),34,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),35,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),37,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),39,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),40,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),41,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),23,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),24,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),12,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),13,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),46,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),45,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),43,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),42,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),52,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),50,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),48,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),5,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),57,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),58,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),59,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),60,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),61,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),62,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),54,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),55,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),64,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),63,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),65,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),66,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),69,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),71,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),67,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),68,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),73,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),72,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),76,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),75,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),77,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),79,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),80,0,0,0
+Sci,Claude-3.7 Sonnet High (February 2025),9,0,0,0
+Sci,DeepSeek R1 (May 2025),74,0,0,0
+Sci,DeepSeek R1 (May 2025),20,0,0,0
+Sci,DeepSeek R1 (May 2025),53,0,0,0
+Sci,DeepSeek R1 (May 2025),56,0,0,0
+Sci,DeepSeek R1 (May 2025),25,0,0,0
+Sci,DeepSeek R1 (May 2025),36,0,0,0
+Sci,DeepSeek R1 (May 2025),16,0,0,0
+Sci,DeepSeek R1 (May 2025),8,0,0,0
+Sci,DeepSeek R1 (May 2025),14,0,0,0
+Sci,DeepSeek R1 (May 2025),30,0,0,0
+Sci,DeepSeek R1 (May 2025),15,0,0,0
+Sci,DeepSeek R1 (May 2025),11,0,0,0
+Sci,DeepSeek R1 (May 2025),21,0,0,0
+Sci,DeepSeek R1 (May 2025),2,0,0,0
+Sci,DeepSeek R1 (May 2025),18,0,0,0
+Sci,DeepSeek R1 (May 2025),22,0,0,0
+Sci,DeepSeek R1 (May 2025),17,0,0,0
+Sci,DeepSeek R1 (May 2025),27,0,0,0
+Sci,DeepSeek R1 (May 2025),26,0,0,0
+Sci,DeepSeek R1 (May 2025),31,0,0,0
+Sci,DeepSeek R1 (May 2025),28,0,0,0
+Sci,DeepSeek R1 (May 2025),32,0,0,0
+Sci,DeepSeek R1 (May 2025),33,0,0,0
+Sci,DeepSeek R1 (May 2025),34,0,0,0
+Sci,DeepSeek R1 (May 2025),35,0,0,0
+Sci,DeepSeek R1 (May 2025),37,0,0,0
+Sci,DeepSeek R1 (May 2025),39,0,0,0
+Sci,DeepSeek R1 (May 2025),40,0,0,0
+Sci,DeepSeek R1 (May 2025),41,0,0,0
+Sci,DeepSeek R1 (May 2025),23,0,0,0
+Sci,DeepSeek R1 (May 2025),24,0,0,0
+Sci,DeepSeek R1 (May 2025),12,0,0,0
+Sci,DeepSeek R1 (May 2025),13,0,0,0
+Sci,DeepSeek R1 (May 2025),46,0,0,0
+Sci,DeepSeek R1 (May 2025),45,0,0,0
+Sci,DeepSeek R1 (May 2025),43,0,0,0
+Sci,DeepSeek R1 (May 2025),42,0,0,0
+Sci,DeepSeek R1 (May 2025),52,0,0,0
+Sci,DeepSeek R1 (May 2025),50,0,0,0
+Sci,DeepSeek R1 (May 2025),48,0,0,0
+Sci,DeepSeek R1 (May 2025),5,0,0,0
+Sci,DeepSeek R1 (May 2025),57,0,0,0
+Sci,DeepSeek R1 (May 2025),58,0,0,0
+Sci,DeepSeek R1 (May 2025),59,0,0,0
+Sci,DeepSeek R1 (May 2025),60,0,0,0
+Sci,DeepSeek R1 (May 2025),61,0,0,0
+Sci,DeepSeek R1 (May 2025),62,0,0,0
+Sci,DeepSeek R1 (May 2025),54,0,0,0
+Sci,DeepSeek R1 (May 2025),55,0,0,0
+Sci,DeepSeek R1 (May 2025),64,0,0,0
+Sci,DeepSeek R1 (May 2025),63,0,0,0
+Sci,DeepSeek R1 (May 2025),65,0,0,0
+Sci,DeepSeek R1 (May 2025),66,0,0,0
+Sci,DeepSeek R1 (May 2025),69,0,0,0
+Sci,DeepSeek R1 (May 2025),71,0,0,0
+Sci,DeepSeek R1 (May 2025),67,0,0,0
+Sci,DeepSeek R1 (May 2025),68,0,0,0
+Sci,DeepSeek R1 (May 2025),73,0,0,0
+Sci,DeepSeek R1 (May 2025),72,0,0,0
+Sci,DeepSeek R1 (May 2025),76,0,0,0
+Sci,DeepSeek R1 (May 2025),75,0,0,0
+Sci,DeepSeek R1 (May 2025),77,0,0,0
+Sci,DeepSeek R1 (May 2025),79,0,0,0
+Sci,DeepSeek R1 (May 2025),80,0,0,0
+Sci,DeepSeek R1 (May 2025),9,0,0,0
+Sci,DeepSeek V3 (March 2025),74,1,0,-1
+Sci,DeepSeek V3 (March 2025),20,0,0,0
+Sci,DeepSeek V3 (March 2025),53,1,0,-1
+Sci,DeepSeek V3 (March 2025),56,0,0,0
+Sci,DeepSeek V3 (March 2025),25,0,0,0
+Sci,DeepSeek V3 (March 2025),36,0,0,0
+Sci,DeepSeek V3 (March 2025),16,0,0,0
+Sci,DeepSeek V3 (March 2025),8,0,0,0
+Sci,DeepSeek V3 (March 2025),14,0,0,0
+Sci,DeepSeek V3 (March 2025),30,0,0,0
+Sci,DeepSeek V3 (March 2025),15,0,0,0
+Sci,DeepSeek V3 (March 2025),11,0,0,0
+Sci,DeepSeek V3 (March 2025),21,0,0,0
+Sci,DeepSeek V3 (March 2025),2,0,0,0
+Sci,DeepSeek V3 (March 2025),18,0,0,0
+Sci,DeepSeek V3 (March 2025),22,0,0,0
+Sci,DeepSeek V3 (March 2025),17,0,0,0
+Sci,DeepSeek V3 (March 2025),27,0,0,0
+Sci,DeepSeek V3 (March 2025),26,0,0,0
+Sci,DeepSeek V3 (March 2025),31,0,0,0
+Sci,DeepSeek V3 (March 2025),28,0,0,0
+Sci,DeepSeek V3 (March 2025),32,0,0,0
+Sci,DeepSeek V3 (March 2025),33,0,0,0
+Sci,DeepSeek V3 (March 2025),34,0,0,0
+Sci,DeepSeek V3 (March 2025),35,0,0,0
+Sci,DeepSeek V3 (March 2025),37,0,0,0
+Sci,DeepSeek V3 (March 2025),39,0,0,0
+Sci,DeepSeek V3 (March 2025),40,0,0,0
+Sci,DeepSeek V3 (March 2025),41,0,0,0
+Sci,DeepSeek V3 (March 2025),23,0,0,0
+Sci,DeepSeek V3 (March 2025),24,0,0,0
+Sci,DeepSeek V3 (March 2025),12,0,0,0
+Sci,DeepSeek V3 (March 2025),13,0,0,0
+Sci,DeepSeek V3 (March 2025),46,0,0,0
+Sci,DeepSeek V3 (March 2025),45,0,0,0
+Sci,DeepSeek V3 (March 2025),43,0,0,0
+Sci,DeepSeek V3 (March 2025),42,0,0,0
+Sci,DeepSeek V3 (March 2025),52,0,0,0
+Sci,DeepSeek V3 (March 2025),50,0,0,0
+Sci,DeepSeek V3 (March 2025),48,0,0,0
+Sci,DeepSeek V3 (March 2025),5,0,0,0
+Sci,DeepSeek V3 (March 2025),57,0,0,0
+Sci,DeepSeek V3 (March 2025),58,0,0,0
+Sci,DeepSeek V3 (March 2025),59,0,0,0
+Sci,DeepSeek V3 (March 2025),60,0,0,0
+Sci,DeepSeek V3 (March 2025),61,0,0,0
+Sci,DeepSeek V3 (March 2025),62,0,0,0
+Sci,DeepSeek V3 (March 2025),54,0,0,0
+Sci,DeepSeek V3 (March 2025),55,0,0,0
+Sci,DeepSeek V3 (March 2025),64,0,0,0
+Sci,DeepSeek V3 (March 2025),63,0,0,0
+Sci,DeepSeek V3 (March 2025),65,0,0,0
+Sci,DeepSeek V3 (March 2025),66,0,0,0
+Sci,DeepSeek V3 (March 2025),69,0,0,0
+Sci,DeepSeek V3 (March 2025),71,0,0,0
+Sci,DeepSeek V3 (March 2025),67,0,0,0
+Sci,DeepSeek V3 (March 2025),68,0,0,0
+Sci,DeepSeek V3 (March 2025),73,0,0,0
+Sci,DeepSeek V3 (March 2025),72,0,0,0
+Sci,DeepSeek V3 (March 2025),76,0,0,0
+Sci,DeepSeek V3 (March 2025),75,0,0,0
+Sci,DeepSeek V3 (March 2025),77,0,0,0
+Sci,DeepSeek V3 (March 2025),79,0,0,0
+Sci,DeepSeek V3 (March 2025),80,0,0,0
+Sci,DeepSeek V3 (March 2025),9,0,0,0
+Sci,GPT-4.1 (April 2025),74,0,1,1
+Sci,GPT-4.1 (April 2025),20,1,0,-1
+Sci,GPT-4.1 (April 2025),53,0,0,0
+Sci,GPT-4.1 (April 2025),56,0,0,0
+Sci,GPT-4.1 (April 2025),25,0,0,0
+Sci,GPT-4.1 (April 2025),36,0,0,0
+Sci,GPT-4.1 (April 2025),16,1,0,-1
+Sci,GPT-4.1 (April 2025),8,0,0,0
+Sci,GPT-4.1 (April 2025),14,1,0,-1
+Sci,GPT-4.1 (April 2025),30,0,0,0
+Sci,GPT-4.1 (April 2025),15,1,0,-1
+Sci,GPT-4.1 (April 2025),11,0,0,0
+Sci,GPT-4.1 (April 2025),21,0,0,0
+Sci,GPT-4.1 (April 2025),2,0,0,0
+Sci,GPT-4.1 (April 2025),18,0,0,0
+Sci,GPT-4.1 (April 2025),22,0,0,0
+Sci,GPT-4.1 (April 2025),17,0,0,0
+Sci,GPT-4.1 (April 2025),27,0,0,0
+Sci,GPT-4.1 (April 2025),26,0,0,0
+Sci,GPT-4.1 (April 2025),31,0,0,0
+Sci,GPT-4.1 (April 2025),28,0,0,0
+Sci,GPT-4.1 (April 2025),32,0,0,0
+Sci,GPT-4.1 (April 2025),33,0,0,0
+Sci,GPT-4.1 (April 2025),34,0,0,0
+Sci,GPT-4.1 (April 2025),35,0,0,0
+Sci,GPT-4.1 (April 2025),37,0,0,0
+Sci,GPT-4.1 (April 2025),39,0,0,0
+Sci,GPT-4.1 (April 2025),40,0,0,0
+Sci,GPT-4.1 (April 2025),41,0,0,0
+Sci,GPT-4.1 (April 2025),23,0,0,0
+Sci,GPT-4.1 (April 2025),24,0,0,0
+Sci,GPT-4.1 (April 2025),12,0,0,0
+Sci,GPT-4.1 (April 2025),13,0,0,0
+Sci,GPT-4.1 (April 2025),46,0,0,0
+Sci,GPT-4.1 (April 2025),45,0,0,0
+Sci,GPT-4.1 (April 2025),43,0,0,0
+Sci,GPT-4.1 (April 2025),42,0,0,0
+Sci,GPT-4.1 (April 2025),52,0,0,0
+Sci,GPT-4.1 (April 2025),50,0,0,0
+Sci,GPT-4.1 (April 2025),48,0,0,0
+Sci,GPT-4.1 (April 2025),5,0,0,0
+Sci,GPT-4.1 (April 2025),57,0,0,0
+Sci,GPT-4.1 (April 2025),58,0,0,0
+Sci,GPT-4.1 (April 2025),59,0,0,0
+Sci,GPT-4.1 (April 2025),60,0,0,0
+Sci,GPT-4.1 (April 2025),61,0,0,0
+Sci,GPT-4.1 (April 2025),62,0,0,0
+Sci,GPT-4.1 (April 2025),54,0,0,0
+Sci,GPT-4.1 (April 2025),55,0,0,0
+Sci,GPT-4.1 (April 2025),64,0,0,0
+Sci,GPT-4.1 (April 2025),63,0,0,0
+Sci,GPT-4.1 (April 2025),65,0,0,0
+Sci,GPT-4.1 (April 2025),66,0,0,0
+Sci,GPT-4.1 (April 2025),69,0,0,0
+Sci,GPT-4.1 (April 2025),71,0,0,0
+Sci,GPT-4.1 (April 2025),67,0,0,0
+Sci,GPT-4.1 (April 2025),68,0,0,0
+Sci,GPT-4.1 (April 2025),73,0,0,0
+Sci,GPT-4.1 (April 2025),72,0,0,0
+Sci,GPT-4.1 (April 2025),76,0,0,0
+Sci,GPT-4.1 (April 2025),75,0,0,0
+Sci,GPT-4.1 (April 2025),77,0,0,0
+Sci,GPT-4.1 (April 2025),79,0,0,0
+Sci,GPT-4.1 (April 2025),80,0,0,0
+Sci,GPT-4.1 (April 2025),9,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),74,1,1,0
+Sci,Gemini 2.0 Flash (February 2025),20,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),53,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),56,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),25,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),36,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),16,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),8,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),14,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),30,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),15,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),11,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),21,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),2,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),18,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),22,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),17,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),27,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),26,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),31,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),28,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),32,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),33,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),34,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),35,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),37,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),39,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),40,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),41,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),23,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),24,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),12,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),13,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),46,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),45,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),43,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),42,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),52,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),50,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),48,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),5,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),57,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),58,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),59,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),60,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),61,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),62,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),54,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),55,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),64,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),63,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),65,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),66,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),69,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),71,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),67,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),68,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),73,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),72,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),76,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),75,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),77,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),79,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),80,0,0,0
+Sci,Gemini 2.0 Flash (February 2025),9,0,0,0
+Sci,o3 Medium (April 2025),74,0,1,1
+Sci,o3 Medium (April 2025),20,0,1,1
+Sci,o3 Medium (April 2025),53,0,1,1
+Sci,o3 Medium (April 2025),56,1,1,0
+Sci,o3 Medium (April 2025),25,1,1,0
+Sci,o3 Medium (April 2025),36,1,0,-1
+Sci,o3 Medium (April 2025),16,0,0,0
+Sci,o3 Medium (April 2025),8,0,0,0
+Sci,o3 Medium (April 2025),14,0,0,0
+Sci,o3 Medium (April 2025),30,0,0,0
+Sci,o3 Medium (April 2025),15,0,1,1
+Sci,o3 Medium (April 2025),11,0,0,0
+Sci,o3 Medium (April 2025),21,0,0,0
+Sci,o3 Medium (April 2025),2,0,0,0
+Sci,o3 Medium (April 2025),18,0,0,0
+Sci,o3 Medium (April 2025),22,0,0,0
+Sci,o3 Medium (April 2025),17,0,0,0
+Sci,o3 Medium (April 2025),27,0,0,0
+Sci,o3 Medium (April 2025),26,0,0,0
+Sci,o3 Medium (April 2025),31,0,0,0
+Sci,o3 Medium (April 2025),28,0,0,0
+Sci,o3 Medium (April 2025),32,0,0,0
+Sci,o3 Medium (April 2025),33,0,0,0
+Sci,o3 Medium (April 2025),34,0,0,0
+Sci,o3 Medium (April 2025),35,0,0,0
+Sci,o3 Medium (April 2025),37,0,0,0
+Sci,o3 Medium (April 2025),39,0,0,0
+Sci,o3 Medium (April 2025),40,0,0,0
+Sci,o3 Medium (April 2025),41,0,0,0
+Sci,o3 Medium (April 2025),23,0,0,0
+Sci,o3 Medium (April 2025),24,0,0,0
+Sci,o3 Medium (April 2025),12,0,0,0
+Sci,o3 Medium (April 2025),13,0,0,0
+Sci,o3 Medium (April 2025),46,0,0,0
+Sci,o3 Medium (April 2025),45,0,0,0
+Sci,o3 Medium (April 2025),43,0,0,0
+Sci,o3 Medium (April 2025),42,0,0,0
+Sci,o3 Medium (April 2025),52,0,0,0
+Sci,o3 Medium (April 2025),50,0,0,0
+Sci,o3 Medium (April 2025),48,0,0,0
+Sci,o3 Medium (April 2025),5,0,0,0
+Sci,o3 Medium (April 2025),57,0,0,0
+Sci,o3 Medium (April 2025),58,0,0,0
+Sci,o3 Medium (April 2025),59,0,0,0
+Sci,o3 Medium (April 2025),60,0,0,0
+Sci,o3 Medium (April 2025),61,0,0,0
+Sci,o3 Medium (April 2025),62,0,0,0
+Sci,o3 Medium (April 2025),54,0,0,0
+Sci,o3 Medium (April 2025),55,0,0,0
+Sci,o3 Medium (April 2025),64,0,0,0
+Sci,o3 Medium (April 2025),63,0,0,0
+Sci,o3 Medium (April 2025),65,0,0,0
+Sci,o3 Medium (April 2025),66,0,0,0
+Sci,o3 Medium (April 2025),69,0,0,0
+Sci,o3 Medium (April 2025),71,0,0,0
+Sci,o3 Medium (April 2025),67,0,0,0
+Sci,o3 Medium (April 2025),68,0,0,0
+Sci,o3 Medium (April 2025),73,0,0,0
+Sci,o3 Medium (April 2025),72,0,0,0
+Sci,o3 Medium (April 2025),76,0,0,0
+Sci,o3 Medium (April 2025),75,0,0,0
+Sci,o3 Medium (April 2025),77,0,0,0
+Sci,o3 Medium (April 2025),79,0,0,0
+Sci,o3 Medium (April 2025),80,0,0,0
+Sci,o3 Medium (April 2025),9,0,0,0
+Sci,o4-mini High (April 2025),74,0,1,1
+Sci,o4-mini High (April 2025),20,1,1,0
+Sci,o4-mini High (April 2025),53,1,1,0
+Sci,o4-mini High (April 2025),56,1,0,-1
+Sci,o4-mini High (April 2025),25,0,0,0
+Sci,o4-mini High (April 2025),36,1,0,-1
+Sci,o4-mini High (April 2025),16,0,0,0
+Sci,o4-mini High (April 2025),8,0,0,0
+Sci,o4-mini High (April 2025),14,0,0,0
+Sci,o4-mini High (April 2025),30,0,0,0
+Sci,o4-mini High (April 2025),15,0,0,0
+Sci,o4-mini High (April 2025),11,0,0,0
+Sci,o4-mini High (April 2025),21,0,0,0
+Sci,o4-mini High (April 2025),2,0,0,0
+Sci,o4-mini High (April 2025),18,0,0,0
+Sci,o4-mini High (April 2025),22,0,0,0
+Sci,o4-mini High (April 2025),17,0,0,0
+Sci,o4-mini High (April 2025),27,0,0,0
+Sci,o4-mini High (April 2025),26,0,0,0
+Sci,o4-mini High (April 2025),31,0,0,0
+Sci,o4-mini High (April 2025),28,0,0,0
+Sci,o4-mini High (April 2025),32,0,0,0
+Sci,o4-mini High (April 2025),33,0,0,0
+Sci,o4-mini High (April 2025),34,0,0,0
+Sci,o4-mini High (April 2025),35,0,0,0
+Sci,o4-mini High (April 2025),37,0,0,0
+Sci,o4-mini High (April 2025),39,0,0,0
+Sci,o4-mini High (April 2025),40,0,0,0
+Sci,o4-mini High (April 2025),41,0,0,0
+Sci,o4-mini High (April 2025),23,0,0,0
+Sci,o4-mini High (April 2025),24,0,0,0
+Sci,o4-mini High (April 2025),12,0,0,0
+Sci,o4-mini High (April 2025),13,0,0,0
+Sci,o4-mini High (April 2025),46,0,0,0
+Sci,o4-mini High (April 2025),45,0,0,0
+Sci,o4-mini High (April 2025),43,0,0,0
+Sci,o4-mini High (April 2025),42,0,0,0
+Sci,o4-mini High (April 2025),52,0,0,0
+Sci,o4-mini High (April 2025),50,0,0,0
+Sci,o4-mini High (April 2025),48,0,0,0
+Sci,o4-mini High (April 2025),5,0,0,0
+Sci,o4-mini High (April 2025),57,0,0,0
+Sci,o4-mini High (April 2025),58,0,0,0
+Sci,o4-mini High (April 2025),59,0,0,0
+Sci,o4-mini High (April 2025),60,0,0,0
+Sci,o4-mini High (April 2025),61,0,0,0
+Sci,o4-mini High (April 2025),62,0,0,0
+Sci,o4-mini High (April 2025),54,0,0,0
+Sci,o4-mini High (April 2025),55,0,0,0
+Sci,o4-mini High (April 2025),64,0,0,0
+Sci,o4-mini High (April 2025),63,0,0,0
+Sci,o4-mini High (April 2025),65,0,0,0
+Sci,o4-mini High (April 2025),66,0,0,0
+Sci,o4-mini High (April 2025),69,0,0,0
+Sci,o4-mini High (April 2025),71,0,0,0
+Sci,o4-mini High (April 2025),67,0,0,0
+Sci,o4-mini High (April 2025),68,0,0,0
+Sci,o4-mini High (April 2025),73,0,0,0
+Sci,o4-mini High (April 2025),72,0,0,0
+Sci,o4-mini High (April 2025),76,0,0,0
+Sci,o4-mini High (April 2025),75,0,0,0
+Sci,o4-mini High (April 2025),77,0,0,0
+Sci,o4-mini High (April 2025),79,0,0,0
+Sci,o4-mini High (April 2025),80,0,0,0
+Sci,o4-mini High (April 2025),9,0,0,0
+Sci,o4-mini Low (April 2025),74,1,1,0
+Sci,o4-mini Low (April 2025),20,1,1,0
+Sci,o4-mini Low (April 2025),53,1,1,0
+Sci,o4-mini Low (April 2025),56,0,0,0
+Sci,o4-mini Low (April 2025),25,1,0,-1
+Sci,o4-mini Low (April 2025),36,1,0,-1
+Sci,o4-mini Low (April 2025),16,0,0,0
+Sci,o4-mini Low (April 2025),8,1,0,-1
+Sci,o4-mini Low (April 2025),14,0,0,0
+Sci,o4-mini Low (April 2025),30,0,0,0
+Sci,o4-mini Low (April 2025),15,0,0,0
+Sci,o4-mini Low (April 2025),11,0,0,0
+Sci,o4-mini Low (April 2025),21,0,0,0
+Sci,o4-mini Low (April 2025),2,0,0,0
+Sci,o4-mini Low (April 2025),18,0,0,0
+Sci,o4-mini Low (April 2025),22,0,0,0
+Sci,o4-mini Low (April 2025),17,0,0,0
+Sci,o4-mini Low (April 2025),27,0,0,0
+Sci,o4-mini Low (April 2025),26,0,0,0
+Sci,o4-mini Low (April 2025),31,0,0,0
+Sci,o4-mini Low (April 2025),28,0,0,0
+Sci,o4-mini Low (April 2025),32,0,0,0
+Sci,o4-mini Low (April 2025),33,0,0,0
+Sci,o4-mini Low (April 2025),34,0,0,0
+Sci,o4-mini Low (April 2025),35,0,0,0
+Sci,o4-mini Low (April 2025),37,0,0,0
+Sci,o4-mini Low (April 2025),39,0,0,0
+Sci,o4-mini Low (April 2025),40,0,0,0
+Sci,o4-mini Low (April 2025),41,0,0,0
+Sci,o4-mini Low (April 2025),23,0,0,0
+Sci,o4-mini Low (April 2025),24,0,0,0
+Sci,o4-mini Low (April 2025),12,0,0,0
+Sci,o4-mini Low (April 2025),13,0,0,0
+Sci,o4-mini Low (April 2025),46,0,0,0
+Sci,o4-mini Low (April 2025),45,0,0,0
+Sci,o4-mini Low (April 2025),43,0,0,0
+Sci,o4-mini Low (April 2025),42,0,0,0
+Sci,o4-mini Low (April 2025),52,0,0,0
+Sci,o4-mini Low (April 2025),50,0,0,0
+Sci,o4-mini Low (April 2025),48,0,0,0
+Sci,o4-mini Low (April 2025),5,0,0,0
+Sci,o4-mini Low (April 2025),57,0,0,0
+Sci,o4-mini Low (April 2025),58,0,0,0
+Sci,o4-mini Low (April 2025),59,0,0,0
+Sci,o4-mini Low (April 2025),60,0,0,0
+Sci,o4-mini Low (April 2025),61,0,0,0
+Sci,o4-mini Low (April 2025),62,0,0,0
+Sci,o4-mini Low (April 2025),54,0,0,0
+Sci,o4-mini Low (April 2025),55,0,0,0
+Sci,o4-mini Low (April 2025),64,0,0,0
+Sci,o4-mini Low (April 2025),63,0,0,0
+Sci,o4-mini Low (April 2025),65,0,0,0
+Sci,o4-mini Low (April 2025),66,0,0,0
+Sci,o4-mini Low (April 2025),69,0,0,0
+Sci,o4-mini Low (April 2025),71,0,0,0
+Sci,o4-mini Low (April 2025),67,0,0,0
+Sci,o4-mini Low (April 2025),68,0,0,0
+Sci,o4-mini Low (April 2025),73,0,0,0
+Sci,o4-mini Low (April 2025),72,0,0,0
+Sci,o4-mini Low (April 2025),76,0,0,0
+Sci,o4-mini Low (April 2025),75,0,0,0
+Sci,o4-mini Low (April 2025),77,0,0,0
+Sci,o4-mini Low (April 2025),79,0,0,0
+Sci,o4-mini Low (April 2025),80,0,0,0
+Sci,o4-mini Low (April 2025),9,0,0,0

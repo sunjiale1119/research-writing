@@ -1,0 +1,54 @@
+{
+  "document_hash": "1501582d61db93049ba6c1f4571625530341d0c69c47e770566072d19b36c1e4",
+  "status": "pass",
+  "findings": [
+    "观察单位为同一配置和任务的两侧一次评分。19×45 与 9×65 各自等权。82 个榜单行保留 56 个，核对原始热图后导出，缺配不推作失败。按题共享划分，配置共用部分模型，未推断独立样本量。",
+    "表 1 至表 4 分别由原始筛选和配对、固定框架计数、精确留出、子集敏感性还原。图 1 至图 3 重新绘制的 PNG 与原图逐字节一致。按未参与选择的一道题分类重算 108 点、138 次逐项删减及 13 种设定。",
+    "表 5 依照原随机种子重算，逐项相同。用校准总分差的子集计数另算统一选择，两个差值与模拟分别相差约 0.00093 和 0.00212 个百分点，均小于对应的一倍模拟标准误。",
+    "每个配置只有一个公开版本的逐题成绩。经验分布抽样是替代设定。分位数只描述题集内波动。没有对新任务总体或重新生成的表现作显著性推断，不把计算误差解释为抽样误差。"
+  ],
+  "versions": {
+    "Python": "3.12.16",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "replayed": {
+    "conditions.csv": true,
+    "curve.csv": true,
+    "figure1.png": true,
+    "figure2.png": true,
+    "figure3.png": true,
+    "fixed.csv": true,
+    "headline.csv": true,
+    "leave_out.csv": true,
+    "pairs.csv": true,
+    "per_model.csv": true,
+    "runs.csv": true,
+    "screen.csv": true,
+    "sensitivity.csv": true,
+    "splits.csv": true
+  },
+  "additional_check": {
+    "curve": 108,
+    "leave_one_out": 138,
+    "settings": 13,
+    "max_error_pp": 4.997263713946154e-11,
+    "excluded_core_vs_B_pp": -3.1936757294027034,
+    "exact": {
+      "CORE": {
+        "per_model_pct": 27.75100101635752,
+        "pooled_pct": 29.57851689848836,
+        "exact_gap_pp": -1.8275158821308395,
+        "simulation_pp": -1.8284439359,
+        "simulation_mcse_pp": 0.0072754411
+      },
+      "Sci": {
+        "per_model_pct": 4.037021468715458,
+        "pooled_pct": 3.3219661968388468,
+        "exact_gap_pp": 0.715055271876611,
+        "simulation_pp": 0.7171717172,
+        "simulation_mcse_pp": 0.0028307391
+      }
+    }
+  }
+}

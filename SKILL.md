@@ -1,11 +1,19 @@
 ---
 name: research-writing
-description: "根据 CSV、TSV、Excel 实验数据写论文，高级统计分析、回归、交互作用和自动科研绘图，科研论文写作、文献综述、学术润色、中译英、引文与证据核查、期刊模板、投稿和审稿返修的统一入口。用于根据作者的研究记录、论文、文献或审稿意见完成整篇学术论文或指定局部任务。Use for academic manuscripts, literature reviews, reference checks, journal formatting, and reviewer responses."
+description: "按研究题目检索证据并撰写、核查完整论文，或根据 CSV、TSV、Excel 数据做统计分析、回归和科研绘图。支持文献综述、学术润色、中译英、引文核查、期刊模板、投稿和返修。Use for academic manuscripts from a topic or supplied materials, literature reviews, reference checks, journal formatting, and reviewer responses."
 ---
 
 # Research Writing · 科研论文写作
 
 与用户用自然语言沟通。先看本次要交什么，再选主责。作者无需报 Skill 名称。只问会影响可靠交付且无法从材料中查清的问题。
+
+## 只有题目也要先调度
+
+用户明确给出主题并要求成篇时，先用原话运行 `python scripts/dispatch.py plan --task "原话"`。若返回 `topic_plan` 且允许公开检索，按[逐步交接](shared/commands.md#按题写作)运行 `progress`，读取当前入口、实际完成工作并提交本步文件，直至完成或出现缺证据等真实阻断。不得先写后补计划。只问用法、只交提纲或单个章节、只查不改、要求等待确认时，以本轮边界为准。
+
+按题写作时按[研究深度与交接要求](references/depth.md)界定竞争解释、定位证据空白、实测替代条件、评估贡献并进行模拟同行评审。若 41 退修，先按退回意见另存新稿和带键文本，复审后再核查。
+
+取得公开资料后核对版本及定位。能支持复算时才启动定量步骤，明确说明哪些结果来自二次分析，哪些来自新实验。证据不足时交可核实的范围和缺项。不得用文献数据冒充作者实测，也不得自动上传、投稿或调用付费模型。
 
 ## 数据或多篇原文优先分流
 
