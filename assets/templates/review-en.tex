@@ -1,0 +1,41 @@
+% Compile with XeLaTeX. The bracketed text is for the author to replace.
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9in}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\topmargin}{-0.5in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-9pt}{4pt}{\large\bfseries}}
+\makeatother
+\newcommand{\slot}[2]{[#2]}
+\begin{document}
+\begin{center}
+{\Large\bfseries \slot{title}{Review title identifying the topic and scope}\par}
+\slot{authors}{Names, affiliations and contact details, provided separately if required}
+\end{center}
+
+\section*{Abstract}
+\slot{abstract}{Define the question and scope of the literature. Summarize the main agreement and the most consequential disagreement.}
+
+\textbf{Keywords}\quad\slot{keywords}{Term one, term two, term three}
+
+\section*{Introduction}
+\slot{intro}{Define key terms and explain which unresolved question connects the studies.}
+
+\section*{Scope and selection of sources}
+\slot{scope}{Describe where the sources came from, what period they cover and how you selected them.}
+
+\section*{Thematic synthesis}
+\slot{synthesis}{Group studies by question. Compare populations, methods and findings, citing the evidence for each claim. Repeat for each theme.}
+
+\section*{Disagreements and open questions}
+\slot{discussion}{Assess why results diverge and identify the evidence needed to distinguish competing explanations.}
+
+\section*{Declarations}
+\slot{declarations}{Report verified funding, competing interests, data availability and any applicable ethics information.}
+
+\section*{References}
+\slot{references}{List the works cited in the text and verify each record against its source.}
+\end{document}

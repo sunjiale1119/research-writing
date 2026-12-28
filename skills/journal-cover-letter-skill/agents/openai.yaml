@@ -1,0 +1,4 @@
+interface:
+  display_name: "Journal Cover Letter"
+  short_description: "Write research, review, and bibliometric cover letters"
+  default_prompt: "Use $journal-cover-letter-skill to read my manuscript, check the target journal, and draft a cover letter."

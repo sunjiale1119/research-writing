@@ -1,0 +1,41 @@
+% Compile with XeLaTeX. The bracketed text is for the author to replace.
+\documentclass[12pt,letterpaper]{article}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9in}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\topmargin}{-0.5in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-9pt}{4pt}{\large\bfseries}}
+\makeatother
+\newcommand{\slot}[2]{[#2]}
+\begin{document}
+\begin{center}
+{\Large\bfseries \slot{title}{Research title identifying the question and scope}\par}
+\slot{authors}{Names, affiliations and contact details, provided separately if required}
+\end{center}
+
+\section*{Abstract}
+\slot{abstract}{State the question and study design. Give the main result with its comparator and explain where the conclusion applies.}
+
+\textbf{Keywords}\quad\slot{keywords}{Term one, term two, term three}
+
+\section*{Introduction}
+\slot{intro}{Identify the unresolved problem, explain why it matters and state the research question.}
+
+\section*{Methods}
+\slot{methods}{Describe the design, source material, eligibility criteria, comparisons and analysis.}
+
+\section*{Results}
+\slot{results}{Report the findings, including sample sizes, units, uncertainty and links to figures or tables. Include contrary findings.}
+
+\section*{Discussion}
+\slot{discussion}{Interpret the findings, weigh alternative explanations and identify limits on generalization.}
+
+\section*{Declarations}
+\slot{declarations}{Report verified funding, competing interests, data availability and any applicable ethics information.}
+
+\section*{References}
+\slot{references}{List the works cited in the text and verify each record against its source.}
+\end{document}

@@ -1,0 +1,24 @@
+[
+  {
+    "at": "3",
+    "key": "Mensh2017Rules",
+    "id": "doi:10.1371/journal.pcbi.1005619",
+    "claim": "Mensh 和 Kording 建议围绕一项核心贡献组织论文，并让标题传达这项贡献",
+    "access": "full",
+    "status": "direct",
+    "locator": "Rule 1",
+    "basis": "作者提出写作建议，并未将其表述为经过实验验证的效果。",
+    "source": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619"
+  },
+  {
+    "at": "5",
+    "key": "rwg2025",
+    "id": "doi:10.18653/v1/2025.findings-acl.366",
+    "claim": "在相关工作生成的人工成对评价中，采用 GPT-4o 的 Graph-Ci 相对 GPT-4o + GO 的总体胜率为 58.7%",
+    "access": "full",
+    "status": "direct",
+    "locator": "§5.4，第 7016 页，表 2 的 Overall 列",
+    "basis": "评价者比较覆盖度、逻辑和相关性。58.7% 指总体胜率，不能解释为节省的写作时间。",
+    "source": "https://aclanthology.org/2025.findings-acl.366.pdf#page=8"
+  }
+]

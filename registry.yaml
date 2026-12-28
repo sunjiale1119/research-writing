@@ -1,0 +1,947 @@
+{
+  "version": "0.8.0",
+  "max_entries": 50,
+  "skills": {
+    "science-research-writing": {
+      "id": "01",
+      "name": "通用实证论文",
+      "group": "整篇写作与稿型",
+      "mode": "primary",
+      "entry": "skills/science-research-writing/SKILL.md",
+      "input": "研究问题、方法、真实结果或指定章节材料",
+      "output": "实证论文初稿或指定章节，附证据缺口",
+      "triggers": [
+        "原创研究",
+        "实证论文",
+        "结果章节",
+        "讨论",
+        "结论",
+        "IMRaD"
+      ],
+      "use": "用作者已有材料起草全文或任一章节，按需读取七部分指南。附证据表与章节功能表。",
+      "boundary": "引言和结论沿用此入口。缺数据标出空缺，不扩写成结果。",
+      "requires": []
+    },
+    "chinese-academic-paper-assistant": {
+      "id": "02",
+      "name": "中文叙述性综述",
+      "group": "整篇写作与稿型",
+      "mode": "primary",
+      "entry": "skills/chinese-academic-paper-assistant/SKILL.md",
+      "input": "主题、已有文献、纳入范围和写作语言",
+      "output": "中文叙述性综述与来源对应关系",
+      "triggers": [
+        "中文综述",
+        "文献综述",
+        "综述论文"
+      ],
+      "use": "把中文文献、PDF 或题录整理为证据矩阵和综述初稿，适合从已有文献开始。",
+      "boundary": "仅做比较表时直接走证据矩阵。系统综述另选专门流程。",
+      "requires": []
+    },
+    "systematic-review-prisma": {
+      "id": "03",
+      "name": "系统综述",
+      "group": "整篇写作与稿型",
+      "mode": "conditional",
+      "entry": "skills/systematic-review-prisma/SKILL.md",
+      "input": "明确的系统综述问题、标准和可核实的检索筛选日志",
+      "output": "方法和筛选记录、计数、可核实的综述内容",
+      "triggers": [
+        "系统综述",
+        "系统评价",
+        "PRISMA"
+      ],
+      "use": "管理检索记录、纳排、去重和筛选计数，附流程图核对脚本。",
+      "boundary": "仅适合明确要求系统综述的任务。计数须有真实记录，保留独立人工判断。",
+      "requires": []
+    },
+    "humanities-thesis": {
+      "id": "04",
+      "name": "中文人文社科论文",
+      "group": "整篇写作与稿型",
+      "mode": "conditional",
+      "entry": "skills/humanities-thesis/SKILL.md",
+      "input": "中文论题、理论框架、原始史料或文本版本",
+      "output": "基于原始材料的学术论证或章节",
+      "triggers": [
+        "人文社科",
+        "史料",
+        "文本细读"
+      ],
+      "use": "围绕理论视角、文本细读与历史材料组织论证，兼顾中文写作语境。",
+      "boundary": "核对版本、页码与引文语境。其固定上传路径和检索工具要适配实际环境。",
+      "requires": []
+    },
+    "research-paper-writing": {
+      "id": "05",
+      "name": "机器学习与计算机论文",
+      "group": "整篇写作与稿型",
+      "mode": "conditional",
+      "entry": "skills/research-paper-writing/SKILL.md",
+      "input": "计算机领域问题、方法、实验比较和目标会议要求",
+      "output": "计算机论文或指定技术章节",
+      "triggers": [
+        "机器学习论文",
+        "计算机论文",
+        "消融实验"
+      ],
+      "use": "按方法、实验、相关工作等章节给出专门指南，帮助解释基线和消融结果。",
+      "boundary": "仅在计算机学科相符时启用。没有完成的实验只能标为计划。",
+      "requires": []
+    },
+    "rw-research-question": {
+      "id": "06",
+      "name": "研究问题界定",
+      "group": "选题与论证",
+      "mode": "primary",
+      "entry": "skills/rw-research-question/SKILL.md",
+      "input": "研究方向、对象和可用材料",
+      "output": "有边界的研究问题与可行性判断",
+      "triggers": [
+        "选题",
+        "研究问题",
+        "收窄"
+      ],
+      "use": "把宽泛方向收窄成可研究的问题，明确研究对象、比较和可行边界。",
+      "boundary": "只做问题界定时不启动论文起草。",
+      "requires": []
+    },
+    "good-story": {
+      "id": "07",
+      "name": "研究主线与贡献",
+      "group": "选题与论证",
+      "mode": "primary",
+      "entry": "skills/good-story/SKILL.md",
+      "input": "研究发现、对照与证据",
+      "output": "贡献表述、论证主线和薄弱处",
+      "triggers": [
+        "研究主线",
+        "创新点",
+        "核心贡献"
+      ],
+      "use": "从已有发现中提炼读者需要理解的主张，比较表达路径，标出证据弱处。",
+      "boundary": "已有材料才能判断贡献强度。文献覆盖不足时不声称首次。",
+      "requires": []
+    },
+    "locate-review-research-gap": {
+      "id": "08",
+      "name": "文献空白定位",
+      "group": "选题与论证",
+      "mode": "primary",
+      "entry": "skills/locate-review-research-gap/SKILL.md",
+      "input": "检索范围和已有综述或证据表",
+      "output": "有检索边界的研究空白和待验问题",
+      "triggers": [
+        "研究空白",
+        "研究缺口",
+        "research gap"
+      ],
+      "use": "把综述中的证据缺口转成具体、可核查的后续研究问题。",
+      "boundary": "必须说明检索边界。仅有题目时先界定问题。",
+      "requires": []
+    },
+    "paper-search-pro": {
+      "id": "09",
+      "name": "多库文献检索",
+      "group": "检索与证据整理",
+      "mode": "conditional",
+      "entry": "skills/paper-search-pro/SKILL.md",
+      "input": "问题、数据库和范围。实际查询另核访问条件",
+      "output": "检索式，或有来源、日期的检索结果",
+      "triggers": [
+        "检索式",
+        "查找文献",
+        "检索文献",
+        "OpenAlex",
+        "PubMed"
+      ],
+      "use": "统一检索式与来源日志，可导出题录和检索策略，减少为每个数据库重复配置入口。",
+      "boundary": "按授权核实网络、服务和本地依赖。生成知网检索式与实际访问知网分开记录。",
+      "requires": []
+    },
+    "cnki-search": {
+      "id": "10",
+      "name": "知网题录检索",
+      "group": "检索与证据整理",
+      "mode": "conditional",
+      "entry": "skills/cnki-search/SKILL.md",
+      "input": "指定知网、检索条件和访问能力",
+      "output": "知网题录和实际查询日志",
+      "triggers": [
+        "知网",
+        "CNKI"
+      ],
+      "use": "按题名、作者、期刊组合查询中文题录，补充指定数据库的可复查结果。",
+      "boundary": "需要可用的 cnki-mcp、CLI 或相应客户端及访问权限。只用附件就跳过。",
+      "requires": []
+    },
+    "rw-paper-extractor": {
+      "id": "11",
+      "name": "全文精读与定位",
+      "group": "检索与证据整理",
+      "mode": "primary",
+      "entry": "skills/rw-paper-extractor/SKILL.md",
+      "input": "可读文章原文或指定页",
+      "output": "单篇阅读卡，标出方法、结果和页码",
+      "triggers": [
+        "全文精读",
+        "阅读卡",
+        "证据摘录"
+      ],
+      "use": "记录单篇文献的研究对象、方法、结果、图表、原文位置与缺失信息。",
+      "boundary": "扫描件和复杂表格要看原页。题录不等于全文。",
+      "requires": []
+    },
+    "evidence-matrix-builder": {
+      "id": "12",
+      "name": "跨论文证据矩阵",
+      "group": "检索与证据整理",
+      "mode": "primary",
+      "entry": "skills/evidence-matrix-builder/SKILL.md",
+      "input": "多篇阅读记录或可读全文、比较维度",
+      "output": "跨文献证据矩阵及不可比项",
+      "triggers": [
+        "证据矩阵",
+        "比较表",
+        "横向对比"
+      ],
+      "use": "把多篇阅读记录按统一维度整理，标记数据和指标是否可比。",
+      "boundary": "上游以机器人和人工智能为例，跨学科时重设比较维度。",
+      "requires": []
+    },
+    "map-literature-contradictions": {
+      "id": "13",
+      "name": "文献分歧分析",
+      "group": "检索与证据整理",
+      "mode": "primary",
+      "entry": "skills/map-literature-contradictions/SKILL.md",
+      "input": "相反结论、各自的设计与条件",
+      "output": "分歧来源及仍无法解释的问题",
+      "triggers": [
+        "结论冲突",
+        "文献分歧",
+        "相反结论"
+      ],
+      "use": "围绕相反结论比较研究设计、样本和测量差异，组织综述中的争论。",
+      "boundary": "有待验证的机制只作解释假设，不能写作事实。",
+      "requires": []
+    },
+    "abstract-and-title": {
+      "id": "14",
+      "name": "标题、摘要与亮点",
+      "group": "章节与图表",
+      "mode": "primary",
+      "entry": "skills/abstract-and-title/SKILL.md",
+      "input": "研究问题、主要结果、摘要原文或限长要求",
+      "output": "指定的摘要、标题、关键词或亮点",
+      "triggers": [
+        "摘要",
+        "题名",
+        "关键词",
+        "highlights"
+      ],
+      "use": "同一入口可处理结构式摘要、关键词、Highlights 和题名，附本地长度检查。",
+      "boundary": "格式和字数取自目标期刊，脚本需 Python。只改摘要时不联动正文。",
+      "requires": []
+    },
+    "abstract-introduction-builder": {
+      "id": "15",
+      "name": "引言与贡献段",
+      "group": "章节与图表",
+      "mode": "conditional",
+      "entry": "skills/abstract-introduction-builder/SKILL.md",
+      "input": "工程或技术研究的问题、缺口、方法及贡献",
+      "output": "衔接研究空白与贡献的引言段",
+      "triggers": [
+        "工程引言",
+        "技术引言",
+        "贡献段"
+      ],
+      "use": "需要强化问题、缺口、方法与贡献之间的联系时使用，尤其适合工程论文。",
+      "boundary": "仅生成标题或摘要优先用上一项。普通引言也可沿用整篇流程。",
+      "requires": []
+    },
+    "draft-related-work": {
+      "id": "16",
+      "name": "相关工作",
+      "group": "章节与图表",
+      "mode": "primary",
+      "entry": "skills/draft-related-work/SKILL.md",
+      "input": "本文主张及已读的相关文献",
+      "output": "有来源和比较维度的相关工作段",
+      "triggers": [
+        "相关工作",
+        "related work"
+      ],
+      "use": "依据主张确定应覆盖的研究类别，按主题比较已经检索到的论文。",
+      "boundary": "只有潜在线索的文献不能当有效引用。覆盖不足先列缺项。",
+      "requires": []
+    },
+    "method-writing": {
+      "id": "17",
+      "name": "方法章节与复现信息",
+      "group": "章节与图表",
+      "mode": "primary",
+      "entry": "skills/method-writing/SKILL.md",
+      "input": "真实研究记录、方法和参数",
+      "output": "方法段与可复现信息缺项",
+      "triggers": [
+        "方法章节",
+        "方法部分",
+        "Methods"
+      ],
+      "use": "按研究设计和真实记录核对方法细节，区分已做工作和缺失信息。",
+      "boundary": "医学报告规范只在研究类型匹配时使用。缺失参数不能根据结果反推。",
+      "requires": []
+    },
+    "results-section-writer": {
+      "id": "18",
+      "name": "按图表组织结果",
+      "group": "章节与图表",
+      "mode": "conditional",
+      "entry": "skills/results-section-writer/SKILL.md",
+      "input": "生物医学研究的结果表、图和统计口径",
+      "output": "只报告可观察发现的结果段",
+      "triggers": [
+        "生物医学结果",
+        "临床结果"
+      ],
+      "use": "按已确认的结果结构和图表清单写结果，限定在可观察的发现。",
+      "boundary": "上游主要面向生物医学。通用结果和结论由整篇流程承担。",
+      "requires": []
+    },
+    "discussion-composer": {
+      "id": "19",
+      "name": "讨论与局限性",
+      "group": "章节与图表",
+      "mode": "conditional",
+      "entry": "skills/discussion-composer/SKILL.md",
+      "input": "生物医学结果、相关文献和研究限制",
+      "output": "讨论段、局限及解释边界",
+      "triggers": [
+        "医学讨论",
+        "临床讨论"
+      ],
+      "use": "比较主要发现、既有证据和研究局限，组织有根据的解释。",
+      "boundary": "限定生物医学稿件。跨领域不套用临床意义，机制推测保持不确定语气。",
+      "requires": []
+    },
+    "figure-legend-writer": {
+      "id": "20",
+      "name": "图注撰写",
+      "group": "章节与图表",
+      "mode": "primary",
+      "entry": "skills/figure-legend-writer/SKILL.md",
+      "input": "现有图表、分组、缩写、单位及样本量",
+      "output": "独立可读的图注或表注",
+      "triggers": [
+        "图注",
+        "图题",
+        "表注",
+        "figure legend"
+      ],
+      "use": "依据已有图表逐项核对分组、单位、样本量和缩写，产出能独立阅读的图注。",
+      "boundary": "缺少图像或符号说明时保留待核。按学科调整统计字段。",
+      "requires": []
+    },
+    "scientific-visualization": {
+      "id": "21",
+      "name": "数据图与导出",
+      "group": "章节与图表",
+      "mode": "conditional",
+      "entry": "skills/scientific-visualization/SKILL.md",
+      "input": "数据或现有图、绘图环境与导出规格",
+      "output": "数据图、可复现代码或图稿建议",
+      "triggers": [
+        "数据图",
+        "绘图",
+        "画图"
+      ],
+      "use": "从数据、图稿或绘图代码检查表达、配色和导出规格，独立于图注写作。",
+      "boundary": "需要真实数据与绘图环境。仅改图题时不用此入口。",
+      "requires": []
+    },
+    "academic-writing-skills-zh-cn": {
+      "id": "22",
+      "name": "中文沟通的范围修订",
+      "group": "语言与修订",
+      "mode": "primary",
+      "entry": "skills/academic-writing-skills-zh-cn/SKILL.md",
+      "input": "待编辑片段、修改范围和保留项",
+      "output": "限定位置的修订版和必要说明",
+      "triggers": [
+        "润色",
+        "改写",
+        "术语统一",
+        "限长"
+      ],
+      "use": "按允许范围修订段落和跨章节论证，检查术语一致与推论边界。",
+      "boundary": "中文指令不代表稿件是中文。只改措辞时避免重排章节。",
+      "requires": []
+    },
+    "thesis-polish": {
+      "id": "23",
+      "name": "中文学位论文章节",
+      "group": "语言与修订",
+      "mode": "conditional",
+      "entry": "skills/thesis-polish/SKILL.md",
+      "input": "中文硕博学位论文的章节、学校要求、可选范例",
+      "output": "指定学位论文章节或其修订稿",
+      "triggers": [
+        "硕士论文",
+        "博士论文",
+        "学位论文"
+      ],
+      "use": "面向中文理工科硕博论文长章节的写作与审校，能根据指定范例统一风格。",
+      "boundary": "学校模板优先，未提供范例时采用一般规则。定位为章节助手。",
+      "requires": []
+    },
+    "sciwrite": {
+      "id": "24",
+      "name": "英文学术编辑",
+      "group": "语言与修订",
+      "mode": "primary",
+      "entry": "skills/sciwrite/SKILL.md",
+      "input": "英文原文、编辑范围与保留项",
+      "output": "保留原意的英文编辑稿",
+      "triggers": [
+        "英文润色",
+        "润色英文",
+        "proofread"
+      ],
+      "use": "检查英文科技稿件的句式、冗余、缩写和段落顺序，保留专业含义。",
+      "boundary": "只改表达，不替作者强化因果。资料和代码的许可标注不同。",
+      "requires": []
+    },
+    "sci-paper-translation": {
+      "id": "25",
+      "name": "中译英与术语对照",
+      "group": "语言与修订",
+      "mode": "primary",
+      "entry": "skills/sci-paper-translation/SKILL.md",
+      "input": "中文段落、术语偏好和目标英文风格",
+      "output": "英文译稿及按需提供的术语对照",
+      "triggers": [
+        "中译英",
+        "翻译成英文",
+        "译为英文"
+      ],
+      "use": "翻译中文论文，逐段检查术语、公式、指代和图表编号，可提供修订理由。",
+      "boundary": "只要求翻译时保持段落范围。仍需领域作者确认术语译法。",
+      "requires": []
+    },
+    "manuscript-structure-auditor": {
+      "id": "26",
+      "name": "篇章结构诊断",
+      "group": "语言与修订",
+      "mode": "primary",
+      "entry": "skills/manuscript-structure-auditor/SKILL.md",
+      "input": "主稿、章节或提纲",
+      "output": "带位置的文章结构与逻辑诊断",
+      "triggers": [
+        "结构诊断",
+        "逻辑检查",
+        "结构审查"
+      ],
+      "use": "按章节和段落追踪主张、重复、前后矛盾与逻辑缺口，优先交定位报告。",
+      "boundary": "只做结构诊断时不改写原稿。摘要限长归摘要入口，整稿改写另按范围授权。",
+      "requires": []
+    },
+    "citation-management": {
+      "id": "27",
+      "name": "题录整理与去重",
+      "group": "参考文献与质量核查",
+      "mode": "primary",
+      "entry": "skills/citation-management/SKILL.md",
+      "input": "题录、稳定引用键或现有项目库",
+      "output": "规范题录及重复、冲突列表",
+      "triggers": [
+        "题录去重",
+        "合并文献库",
+        "整理文献"
+      ],
+      "use": "以 DOI、元数据和 BibTeX 进行规范化与重复检查，建立稳定引用标识。",
+      "boundary": "离线任务不补查外站。版本冲突要保留，不自动合并。",
+      "requires": []
+    },
+    "reference-manager-interop": {
+      "id": "28",
+      "name": "文献库跨格式转换",
+      "group": "参考文献与质量核查",
+      "mode": "conditional",
+      "entry": "skills/reference-manager-interop/SKILL.md",
+      "input": "已有文献库导出文件和目标格式",
+      "output": "转换副本和缺失字段报告",
+      "triggers": [
+        "RIS",
+        "BibTeX",
+        "CSL JSON",
+        "迁移"
+      ],
+      "use": "转换 BibTeX、RIS 和 CSL JSON，利用回转检查发现丢失字段。",
+      "boundary": "需要转换或迁移时使用。保留原库和转换差异，不改用户在线文献库。",
+      "requires": []
+    },
+    "chinese-reference-formatter-skill": {
+      "id": "29",
+      "name": "中文参考文献格式",
+      "group": "参考文献与质量核查",
+      "mode": "conditional",
+      "entry": "skills/chinese-reference-formatter-skill/SKILL.md",
+      "input": "已核实题录、所需标准和版本",
+      "output": "符合约定中文著录规范的文末条目",
+      "triggers": [
+        "GB",
+        "T 7714",
+        "国标",
+        "中文参考文献格式"
+      ],
+      "use": "根据已核实的题录生成常用中文参考文献条目和 BibTeX。",
+      "boundary": "先确认期刊采用的具体标准和版本，有定制样式时按期刊规则复核。",
+      "requires": []
+    },
+    "reference-checker": {
+      "id": "30",
+      "name": "参考文献真实性",
+      "group": "参考文献与质量核查",
+      "mode": "primary",
+      "entry": "skills/reference-checker/SKILL.md",
+      "input": "题录、正文引用键或可靠的出版记录",
+      "output": "文献身份、字段和引用匹配的分项结果",
+      "triggers": [
+        "核对引用",
+        "查DOI",
+        "文献真实性"
+      ],
+      "use": "逐条核对中英文题名、作者、年份、出处及 DOI，记录冲突。",
+      "boundary": "需要可靠检索来源。能查到题录不等于支持正文中的主张。",
+      "requires": []
+    },
+    "rw-claim-audit": {
+      "id": "31",
+      "name": "论断与原文支持",
+      "group": "参考文献与质量核查",
+      "mode": "primary",
+      "entry": "skills/rw-claim-audit/SKILL.md",
+      "input": "原句、对应文献及可定位原文",
+      "output": "逐句的证据支持程度与原文位置",
+      "triggers": [
+        "支持论断",
+        "证据是否充分",
+        "原文支持"
+      ],
+      "use": "形成句子、证据原文位置、支持程度和修改建议之间的对应关系。",
+      "boundary": "没有足够原文则列为待核。不能用题名相似替代证据。",
+      "requires": []
+    },
+    "rw-statistics-audit": {
+      "id": "32",
+      "name": "数字与统计报告",
+      "group": "参考文献与质量核查",
+      "mode": "primary",
+      "entry": "skills/rw-statistics-audit/SKILL.md",
+      "input": "研究记录和报告里的数字、统计口径",
+      "output": "样本量、指标、统计结果的差异清单",
+      "triggers": [
+        "统计核查",
+        "核对数字",
+        "样本量"
+      ],
+      "use": "核对分析单位、重复层级、样本量及方法和结果的口径。",
+      "boundary": "只对报告进行核查，若要重新计算须另有原始数据及分析方案。",
+      "requires": []
+    },
+    "venue-templates": {
+      "id": "33",
+      "name": "通用模板起点",
+      "group": "期刊与初投稿",
+      "mode": "primary",
+      "entry": "skills/venue-templates/SKILL.md",
+      "input": "稿型、语言、目标文件格式",
+      "output": "通用 Word 或 LaTeX 起始模板",
+      "triggers": [
+        "默认模板",
+        "通用模板",
+        "空白模板"
+      ],
+      "use": "提供通用排版框架、示例和格式检查建议，适合尚无官方文件时使用。",
+      "boundary": "已有项目内置的八个模板可以直接复用。期刊示例不标成最新官方模板。",
+      "requires": []
+    },
+    "journal-formatting": {
+      "id": "34",
+      "name": "用户模板与作者指南",
+      "group": "期刊与初投稿",
+      "mode": "primary",
+      "entry": "skills/journal-formatting/SKILL.md",
+      "input": "主稿和官方模板、作者指南或明确格式要求",
+      "output": "版式要求对照表或获准的排版副本",
+      "triggers": [
+        "期刊模板",
+        "作者指南",
+        "只排版"
+      ],
+      "use": "把上传的 Word 模板和作者指南整理成要求清单，检查主稿并给出格式差异。",
+      "boundary": "只查不改时交清单。复杂域、分节和特殊版式需要原生软件复核。",
+      "requires": []
+    },
+    "journal-adapt": {
+      "id": "35",
+      "name": "期刊样文表达适配",
+      "group": "期刊与初投稿",
+      "mode": "conditional",
+      "entry": "skills/journal-adapt/SKILL.md",
+      "input": "代表性样文、主稿和内容改写授权",
+      "output": "表达偏好对照及限定的风格调整",
+      "triggers": [
+        "期刊样文",
+        "范文风格",
+        "样文适配"
+      ],
+      "use": "从代表性论文提炼章节和表达偏好，给出适用于当前主稿的建议。",
+      "boundary": "仅在授权改内容且有代表性样文时使用。样文习惯不能覆盖官方规范。",
+      "requires": []
+    },
+    "latex-to-word-workflow": {
+      "id": "36",
+      "name": "LaTeX 转 Word",
+      "group": "期刊与初投稿",
+      "mode": "conditional",
+      "entry": "skills/latex-to-word-workflow/SKILL.md",
+      "input": "LaTeX 工程和转换环境",
+      "output": "可编辑 Word 副本及转换待查项",
+      "triggers": [
+        "LaTeX 转 Word",
+        "tex转docx"
+      ],
+      "use": "整理源文件与 Word 样式映射，保留可编辑性并核查公式、图表和引用。",
+      "boundary": "需要 Pandoc 等工具及完整源文件。转换后仍需核对动态域。",
+      "requires": []
+    },
+    "latex-submission-checker": {
+      "id": "37",
+      "name": "LaTeX 投稿包检查",
+      "group": "期刊与初投稿",
+      "mode": "conditional",
+      "entry": "skills/latex-submission-checker/SKILL.md",
+      "input": "LaTeX 源文件、投稿要求和构建文件",
+      "output": "提交包文件清单和静态或编译检查记录",
+      "triggers": [
+        "LaTeX 投稿包",
+        "编译检查"
+      ],
+      "use": "核对主文件、图片、引用、匿名处理和构建所需的文件。",
+      "boundary": "未实际编译只能报告静态结果。不要自动调整内容。",
+      "requires": []
+    },
+    "anonymize-paper": {
+      "id": "38",
+      "name": "双盲匿名检查",
+      "group": "期刊与初投稿",
+      "mode": "conditional",
+      "entry": "skills/anonymize-paper/SKILL.md",
+      "input": "稿件、附件、匿名评审规则",
+      "output": "匿名风险清单或授权的匿名副本",
+      "triggers": [
+        "双盲",
+        "匿名审稿",
+        "匿名化"
+      ],
+      "use": "适用于双盲稿件的身份线索排查及终稿还原。",
+      "boundary": "先确定评审规则。导出 PDF、图片和链接还要独立核查。",
+      "requires": []
+    },
+    "journal-cover-letter-skill": {
+      "id": "39",
+      "name": "初投稿附信",
+      "group": "期刊与初投稿",
+      "mode": "primary",
+      "entry": "skills/journal-cover-letter-skill/SKILL.md",
+      "input": "论文贡献、作者确认的声明和目标刊信息",
+      "output": "初次投稿附信草稿",
+      "triggers": [
+        "投稿信",
+        "投稿附信",
+        "cover letter"
+      ],
+      "use": "根据论文贡献和目标读者撰写附信，核对材料和必要声明。",
+      "boundary": "不得代作者确认独家投稿、伦理和利益冲突。返修附信由返修流程负责。",
+      "requires": []
+    },
+    "rw-journal-submission": {
+      "id": "40",
+      "name": "投稿材料清单",
+      "group": "期刊与初投稿",
+      "mode": "primary",
+      "entry": "skills/rw-journal-submission/SKILL.md",
+      "input": "主稿、附件、期刊要求和可确认的声明",
+      "output": "投稿资料包或文件缺项表",
+      "triggers": [
+        "投稿材料",
+        "投稿清单",
+        "投稿准备"
+      ],
+      "use": "把已完成稿件、附件和声明组织为可核验的投稿资料包。",
+      "boundary": "仅列缺项和准备文件，不代作者上传或提交。",
+      "requires": []
+    },
+    "peer-review": {
+      "id": "41",
+      "name": "投稿前模拟审稿",
+      "group": "审稿与返修",
+      "mode": "primary",
+      "entry": "skills/peer-review/SKILL.md",
+      "input": "有权处理的稿件、目标场合和评审重点",
+      "output": "标明模拟性质的审稿意见",
+      "triggers": [
+        "模拟审稿",
+        "同行评审",
+        "peer review"
+      ],
+      "use": "按证据与报告规范检查自己的稿件，给出有定位的主要问题和次要问题。",
+      "boundary": "限有权限处理的材料，标明模拟性质。已有真实意见时使用返修分支。",
+      "requires": []
+    },
+    "triage-reviews": {
+      "id": "42",
+      "name": "审稿意见分类",
+      "group": "审稿与返修",
+      "mode": "primary",
+      "entry": "skills/triage-reviews/SKILL.md",
+      "input": "真实审稿意见、编辑决定和原始编号",
+      "output": "分类、优先级、待补材料和责任表",
+      "triggers": [
+        "审稿意见分类",
+        "优先级",
+        "处理表"
+      ],
+      "use": "保留原始编号，将重复意见、冲突、优先级和待补材料列成处理表。",
+      "boundary": "只做分类就到此为止。已有处理表可直接复用。",
+      "requires": []
+    },
+    "nature-response": {
+      "id": "43",
+      "name": "逐条回复与修回包",
+      "group": "审稿与返修",
+      "mode": "primary",
+      "entry": "skills/nature-response/SKILL.md",
+      "input": "审稿意见或处理表、作者决策、实际修改与位置",
+      "output": "逐条回复草案或修回资料包",
+      "triggers": [
+        "逐条回复",
+        "回复信",
+        "返修",
+        "rebuttal"
+      ],
+      "use": "把编辑决定、原意见、主稿改动和回复信对应起来，核查修改位置。",
+      "boundary": "需同级 nature-shared。未做的修改只能写成计划，注意目标期刊的差异。",
+      "requires": [
+        "nature-shared"
+      ]
+    },
+    "rw-revision-patch": {
+      "id": "44",
+      "name": "Markdown 精确修订",
+      "group": "审稿与返修",
+      "mode": "conditional",
+      "entry": "skills/rw-revision-patch/SKILL.md",
+      "input": "Markdown 原文、已批准的变更及唯一定位",
+      "output": "逐处补丁、差异与未匹配项",
+      "triggers": [
+        "Markdown 补丁",
+        "精确替换"
+      ],
+      "use": "按已确认的段落定位只替换获准内容，保留变更明细。",
+      "boundary": "只适合 Markdown。Word 修订记录及一般前后稿对照分开处理。",
+      "requires": []
+    },
+    "nature-shared": {
+      "id": "45",
+      "name": "返修共用规则",
+      "group": "共享依赖",
+      "mode": "dependency",
+      "entry": "skills/nature-shared/SKILL.md",
+      "input": "由 nature-response 指定的共用规则和资源",
+      "output": "供回复流程读取的内部材料",
+      "triggers": [],
+      "use": "为 nature-response 提供共用规则与相对路径资源，按需要读取。",
+      "boundary": "不独立接收用户任务。按一个入口计入总数。",
+      "requires": []
+    }
+  },
+  "workflows": {
+    "full-paper": {
+      "name": "原创研究与学科论文",
+      "entry": "workflows/full-paper.md",
+      "primary": "science-research-writing",
+      "alternatives": [
+        "humanities-thesis",
+        "research-paper-writing"
+      ],
+      "optional": [
+        "rw-research-question",
+        "good-story",
+        "locate-review-research-gap",
+        "paper-search-pro",
+        "cnki-search",
+        "rw-paper-extractor",
+        "evidence-matrix-builder",
+        "map-literature-contradictions",
+        "abstract-and-title",
+        "abstract-introduction-builder",
+        "draft-related-work",
+        "method-writing",
+        "results-section-writer",
+        "discussion-composer",
+        "figure-legend-writer",
+        "scientific-visualization",
+        "academic-writing-skills-zh-cn",
+        "thesis-polish",
+        "sciwrite",
+        "sci-paper-translation",
+        "manuscript-structure-auditor",
+        "citation-management",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "venue-templates",
+        "journal-formatting"
+      ]
+    },
+    "review-paper": {
+      "name": "文献综述",
+      "entry": "workflows/review-paper.md",
+      "primary": "chinese-academic-paper-assistant",
+      "alternatives": [
+        "systematic-review-prisma"
+      ],
+      "optional": [
+        "rw-research-question",
+        "locate-review-research-gap",
+        "paper-search-pro",
+        "cnki-search",
+        "rw-paper-extractor",
+        "evidence-matrix-builder",
+        "map-literature-contradictions",
+        "abstract-and-title",
+        "draft-related-work",
+        "academic-writing-skills-zh-cn",
+        "sciwrite",
+        "manuscript-structure-auditor",
+        "citation-management",
+        "reference-manager-interop",
+        "chinese-reference-formatter-skill",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "venue-templates",
+        "journal-formatting"
+      ]
+    },
+    "submission": {
+      "name": "初投与换刊",
+      "entry": "workflows/submission.md",
+      "primary": "rw-journal-submission",
+      "alternatives": [],
+      "optional": [
+        "manuscript-structure-auditor",
+        "citation-management",
+        "reference-manager-interop",
+        "chinese-reference-formatter-skill",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "venue-templates",
+        "journal-formatting",
+        "journal-adapt",
+        "latex-to-word-workflow",
+        "latex-submission-checker",
+        "anonymize-paper",
+        "journal-cover-letter-skill",
+        "peer-review"
+      ]
+    },
+    "revision": {
+      "name": "返修与回复",
+      "entry": "workflows/revision.md",
+      "primary": "nature-response",
+      "alternatives": [
+        "triage-reviews"
+      ],
+      "optional": [
+        "academic-writing-skills-zh-cn",
+        "sciwrite",
+        "manuscript-structure-auditor",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "journal-formatting",
+        "latex-submission-checker",
+        "anonymize-paper",
+        "rw-revision-patch"
+      ]
+    },
+    "data-paper": {
+      "name": "从实验表到描述性工作稿",
+      "entry": "workflows/data-paper.md",
+      "primary": "science-research-writing",
+      "alternatives": [
+        "humanities-thesis",
+        "research-paper-writing"
+      ],
+      "optional": [
+        "rw-research-question",
+        "good-story",
+        "locate-review-research-gap",
+        "paper-search-pro",
+        "cnki-search",
+        "rw-paper-extractor",
+        "evidence-matrix-builder",
+        "map-literature-contradictions",
+        "abstract-and-title",
+        "abstract-introduction-builder",
+        "draft-related-work",
+        "method-writing",
+        "results-section-writer",
+        "discussion-composer",
+        "figure-legend-writer",
+        "scientific-visualization",
+        "academic-writing-skills-zh-cn",
+        "thesis-polish",
+        "sciwrite",
+        "sci-paper-translation",
+        "manuscript-structure-auditor",
+        "citation-management",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "venue-templates",
+        "journal-formatting"
+      ]
+    }
+  },
+  "local_operations": [
+    "blank",
+    "library",
+    "audit",
+    "format",
+    "diff",
+    "data"
+  ],
+  "planning": {
+    "host_intent": "shared/intent.md",
+    "inspection": "inspect",
+    "acceptance": "accept",
+    "max_attempts": 3,
+    "default_writable_fields": [],
+    "data_analysis": "references/analysis.md",
+    "data_options": [
+      "model",
+      "design",
+      "labels",
+      "figures",
+      "paper"
+    ]
+  }
+}

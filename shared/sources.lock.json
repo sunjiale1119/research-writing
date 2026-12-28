@@ -1,0 +1,867 @@
+{
+  "science-research-writing": {
+    "name": "science-research-writing",
+    "repo": "Yila-AI/awesome-research-skills",
+    "commit": "d7dbf5e978680c9faaa48d396b145e6287881bc2",
+    "commit_date": "2026-10-21",
+    "upstream_entry": "skills/science-research-writing/SKILL.md",
+    "url": "https://github.com/Yila-AI/awesome-research-skills/blob/d7dbf5e978680c9faaa48d396b145e6287881bc2/skills/science-research-writing/SKILL.md",
+    "entry": "skills/science-research-writing/SKILL.md",
+    "files": 17,
+    "entry_sha256": "6fcd871bcaa320ced149e96c7e706aa92768f2e2f5492c64601c63532eebe08e",
+    "entry_git_oid": "acd0b7b7c5157f1d1c205c80c2f312b2cb1d3368",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Yila-AI/awesome-research-skills/blob/d7dbf5e978680c9faaa48d396b145e6287881bc2/LICENSE",
+    "source_docs": [
+      "shared/upstream/Yila-AI--awesome-research-skills/LICENSE",
+      "shared/upstream/Yila-AI--awesome-research-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "chinese-academic-paper-assistant": {
+    "name": "chinese-academic-paper-assistant",
+    "repo": "qinky1234-sys/chinese-academic-paper-skill",
+    "commit": "25fa6273ef49c33424e2839d001734ef9657effc",
+    "commit_date": "2026-06-15",
+    "upstream_entry": "chinese-academic-paper-assistant/SKILL.md",
+    "url": "https://github.com/qinky1234-sys/chinese-academic-paper-skill/blob/25fa6273ef49c33424e2839d001734ef9657effc/chinese-academic-paper-assistant/SKILL.md",
+    "entry": "skills/chinese-academic-paper-assistant/SKILL.md",
+    "files": 32,
+    "entry_sha256": "7327ddb67dfeb9a19e5e3366911625a1df7bf0ccd5007b946ca875172fb98470",
+    "entry_git_oid": "4aa55ac13475d7626af29dd71fb91bd13016ec42",
+    "license": "MIT",
+    "license_url": "https://github.com/qinky1234-sys/chinese-academic-paper-skill/blob/25fa6273ef49c33424e2839d001734ef9657effc/LICENSE",
+    "source_docs": [
+      "shared/upstream/qinky1234-sys--chinese-academic-paper-skill/LICENSE",
+      "shared/upstream/qinky1234-sys--chinese-academic-paper-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "systematic-review-prisma": {
+    "name": "systematic-review-prisma",
+    "repo": "KalarisLabs/research-agent-skills",
+    "commit": "711958a81e638bc8fcc16371d18f07a6193d6c47",
+    "commit_date": "2026-12-27",
+    "upstream_entry": "skills/systematic-review-prisma/SKILL.md",
+    "url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/skills/systematic-review-prisma/SKILL.md",
+    "entry": "skills/systematic-review-prisma/SKILL.md",
+    "files": 4,
+    "entry_sha256": "3cb80d6377b30b165872b3cacf66e65e0e9cbc5a5deebe56d5b43508013b001e",
+    "entry_git_oid": "d13a0c915d85aeb1cc0d54b0edcc539fb7550bc8",
+    "license": "MIT",
+    "license_url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/LICENSE",
+    "source_docs": [
+      "shared/upstream/KalarisLabs--research-agent-skills/LICENSE",
+      "shared/upstream/KalarisLabs--research-agent-skills/README.md",
+      "shared/upstream/KalarisLabs--research-agent-skills/THIRD_PARTY_NOTICES.md"
+    ],
+    "dependencies": []
+  },
+  "humanities-thesis": {
+    "name": "humanities-thesis",
+    "repo": "ganzhi-black/humanities-thesis-skill",
+    "commit": "9f9c97162e250df8d6c214b828bb973828a2a780",
+    "commit_date": "2026-04-29",
+    "upstream_entry": "SKILL.md",
+    "url": "https://github.com/ganzhi-black/humanities-thesis-skill/blob/9f9c97162e250df8d6c214b828bb973828a2a780/SKILL.md",
+    "entry": "skills/humanities-thesis/SKILL.md",
+    "files": 39,
+    "entry_sha256": "7143b7d640cc5ef0219c3968abfff90930b87e51f60f285f0bec0edcc53452b2",
+    "entry_git_oid": "ed97a65617a2137606ef6a29ca4d122fefcb358f",
+    "license": "MIT",
+    "license_url": "https://github.com/ganzhi-black/humanities-thesis-skill/blob/9f9c97162e250df8d6c214b828bb973828a2a780/LICENSE",
+    "source_docs": [
+      "shared/upstream/ganzhi-black--humanities-thesis-skill/LICENSE",
+      "shared/upstream/ganzhi-black--humanities-thesis-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "research-paper-writing": {
+    "name": "research-paper-writing",
+    "repo": "Master-cai/Research-Paper-Writing-Skills",
+    "commit": "77e7c2c1ba06f7d71844873147665437a03aac1b",
+    "commit_date": "2026-06-23",
+    "upstream_entry": "research-paper-writing/SKILL.md",
+    "url": "https://github.com/Master-cai/Research-Paper-Writing-Skills/blob/77e7c2c1ba06f7d71844873147665437a03aac1b/research-paper-writing/SKILL.md",
+    "entry": "skills/research-paper-writing/SKILL.md",
+    "files": 39,
+    "entry_sha256": "62ef11c06f2796c74e55ab24908ed31bafebfa0f1b736499d1615ac374cf7f6d",
+    "entry_git_oid": "f11aecaab287883593a4b79def3f4ece15f7a4b2",
+    "license": "MIT",
+    "license_url": "https://github.com/Master-cai/Research-Paper-Writing-Skills/blob/77e7c2c1ba06f7d71844873147665437a03aac1b/LICENSE",
+    "source_docs": [
+      "shared/upstream/Master-cai--Research-Paper-Writing-Skills/LICENSE",
+      "shared/upstream/Master-cai--Research-Paper-Writing-Skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "rw-research-question": {
+    "name": "rw-research-question",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-research-question/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-research-question/SKILL.md",
+    "entry": "skills/rw-research-question/SKILL.md",
+    "files": 16,
+    "entry_sha256": "6dff5e74a5043b5b9b6df65b4ea8f61ace5e300fb2ff3231617eb7c40db78507",
+    "entry_git_oid": "0a4c6b6502ed4d563eb8ec748ca9e6ea8306c44d",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "good-story": {
+    "name": "good-story",
+    "repo": "Rimagination/good-story",
+    "commit": "26c1311741c465c38f9a4c2f5474a8ba66fa3976",
+    "commit_date": "2026-12-21",
+    "upstream_entry": "SKILL.md",
+    "url": "https://github.com/Rimagination/good-story/blob/26c1311741c465c38f9a4c2f5474a8ba66fa3976/SKILL.md",
+    "entry": "skills/good-story/SKILL.md",
+    "files": 45,
+    "entry_sha256": "3494b7cfbcddb3c18dfafb57aa88ec7237d9e3e6c0d70c3632b1481af9d15f17",
+    "entry_git_oid": "0dfafe462184d62955e1eff1801b50b09fbf40a6",
+    "license": "MIT",
+    "license_url": "https://github.com/Rimagination/good-story/blob/26c1311741c465c38f9a4c2f5474a8ba66fa3976/LICENSE",
+    "source_docs": [
+      "shared/upstream/Rimagination--good-story/LICENSE",
+      "shared/upstream/Rimagination--good-story/README.md"
+    ],
+    "dependencies": []
+  },
+  "locate-review-research-gap": {
+    "name": "locate-review-research-gap",
+    "repo": "xingtaxueshu/literature-review-skills",
+    "commit": "5f6498d67a1a3642eafa4bb7c0a693e833d1aedb",
+    "commit_date": "2026-11-02",
+    "upstream_entry": "skills/locate-review-research-gap/SKILL.md",
+    "url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/locate-review-research-gap/SKILL.md",
+    "entry": "skills/locate-review-research-gap/SKILL.md",
+    "files": 10,
+    "entry_sha256": "6193c6f6c9bf95a779e98741ce337bade53bee2139f5270444683bf23eea729c",
+    "entry_git_oid": "739e56bc956f0501bbe624d622633aaa9090a4f0",
+    "license": "MIT",
+    "license_url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/LICENSE",
+    "source_docs": [
+      "shared/upstream/xingtaxueshu--literature-review-skills/LICENSE",
+      "shared/upstream/xingtaxueshu--literature-review-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "paper-search-pro": {
+    "name": "paper-search-pro",
+    "repo": "O0000-code/paper-search-pro",
+    "commit": "2b55e0853b8a42325b69cd20cb6d13e03b23695e",
+    "commit_date": "2026-11-03",
+    "upstream_entry": "SKILL.md",
+    "url": "https://github.com/O0000-code/paper-search-pro/blob/2b55e0853b8a42325b69cd20cb6d13e03b23695e/SKILL.md",
+    "entry": "skills/paper-search-pro/SKILL.md",
+    "files": 285,
+    "entry_sha256": "a75cfa2bbda0d34e9e1eea845d20963b41f510f470375b9fe43eb9735294fd17",
+    "entry_git_oid": "143fd3575a005f58ce713595eb4da7643d7d4c97",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/O0000-code/paper-search-pro/blob/2b55e0853b8a42325b69cd20cb6d13e03b23695e/LICENSE.txt",
+    "source_docs": [
+      "shared/upstream/O0000-code--paper-search-pro/LICENSE.txt",
+      "shared/upstream/O0000-code--paper-search-pro/NOTICE.md",
+      "shared/upstream/O0000-code--paper-search-pro/README.md"
+    ],
+    "dependencies": []
+  },
+  "cnki-search": {
+    "name": "cnki-search",
+    "repo": "SepineTam/cnki-mcp",
+    "commit": "5bf3cbf5bb564940037d645897be3e1baa38b510",
+    "commit_date": "2026-12-22",
+    "upstream_entry": "plugins/skills/cnki-search/SKILL.md",
+    "url": "https://github.com/SepineTam/cnki-mcp/blob/5bf3cbf5bb564940037d645897be3e1baa38b510/plugins/skills/cnki-search/SKILL.md",
+    "entry": "skills/cnki-search/SKILL.md",
+    "files": 3,
+    "entry_sha256": "38da3d8dec2f6e4d71599f4a4dcc54717da52cf607ce7465a4072553e3dae071",
+    "entry_git_oid": "59f0e2dcf7664c607dfdb1c42f15e8a0f20c4454",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/SepineTam/cnki-mcp/blob/5bf3cbf5bb564940037d645897be3e1baa38b510/LICENSE",
+    "source_docs": [
+      "shared/upstream/SepineTam--cnki-mcp/LICENSE",
+      "shared/upstream/SepineTam--cnki-mcp/README.md"
+    ],
+    "dependencies": []
+  },
+  "rw-paper-extractor": {
+    "name": "rw-paper-extractor",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-paper-extractor/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-paper-extractor/SKILL.md",
+    "entry": "skills/rw-paper-extractor/SKILL.md",
+    "files": 21,
+    "entry_sha256": "96d97808c7b07ff48de939c0bc7a9fd001999742a2789a06083e3505c3bb4498",
+    "entry_git_oid": "3afb4b8513fabe52dc02d291a7eb45e719d017f1",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "evidence-matrix-builder": {
+    "name": "evidence-matrix-builder",
+    "repo": "UCL-ERL/skills",
+    "commit": "2a98a75131f0db31aeda167407dd93e19dca4f2e",
+    "commit_date": "2026-12-18",
+    "upstream_entry": "skills/research/evidence-matrix-builder/SKILL.md",
+    "url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/research/evidence-matrix-builder/SKILL.md",
+    "entry": "skills/evidence-matrix-builder/SKILL.md",
+    "files": 2,
+    "entry_sha256": "96d657a715445e199c0c5d7ecaac4764a9508ccf94c8f874e44247f533eb33ce",
+    "entry_git_oid": "29e5b16bba853a08582118caef00d03d4297fb39",
+    "license": "MIT",
+    "license_url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/LICENSE",
+    "source_docs": [
+      "shared/upstream/UCL-ERL--skills/LICENSE",
+      "shared/upstream/UCL-ERL--skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "map-literature-contradictions": {
+    "name": "map-literature-contradictions",
+    "repo": "xingtaxueshu/literature-review-skills",
+    "commit": "5f6498d67a1a3642eafa4bb7c0a693e833d1aedb",
+    "commit_date": "2026-11-02",
+    "upstream_entry": "skills/map-literature-contradictions/SKILL.md",
+    "url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/map-literature-contradictions/SKILL.md",
+    "entry": "skills/map-literature-contradictions/SKILL.md",
+    "files": 10,
+    "entry_sha256": "821d4648bccde5bab11620c740c4be0a65aefb1b6c4e2c8fa38fcc01521f450e",
+    "entry_git_oid": "f4fb044ebf6104027cdaf3c5e206524b1ef8e743",
+    "license": "MIT",
+    "license_url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/LICENSE",
+    "source_docs": [
+      "shared/upstream/xingtaxueshu--literature-review-skills/LICENSE",
+      "shared/upstream/xingtaxueshu--literature-review-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "abstract-and-title": {
+    "name": "abstract-and-title",
+    "repo": "KalarisLabs/research-agent-skills",
+    "commit": "711958a81e638bc8fcc16371d18f07a6193d6c47",
+    "commit_date": "2026-12-27",
+    "upstream_entry": "skills/abstract-and-title/SKILL.md",
+    "url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/skills/abstract-and-title/SKILL.md",
+    "entry": "skills/abstract-and-title/SKILL.md",
+    "files": 3,
+    "entry_sha256": "1ab7f07293db5aee7d402c28fd7445a08262ac82349a6aaf5bf5fb0cf1b169d5",
+    "entry_git_oid": "fe66385f024fa81a81de6db4b6fe050313836c10",
+    "license": "MIT",
+    "license_url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/LICENSE",
+    "source_docs": [
+      "shared/upstream/KalarisLabs--research-agent-skills/LICENSE",
+      "shared/upstream/KalarisLabs--research-agent-skills/README.md",
+      "shared/upstream/KalarisLabs--research-agent-skills/THIRD_PARTY_NOTICES.md"
+    ],
+    "dependencies": []
+  },
+  "abstract-introduction-builder": {
+    "name": "abstract-introduction-builder",
+    "repo": "UCL-ERL/skills",
+    "commit": "2a98a75131f0db31aeda167407dd93e19dca4f2e",
+    "commit_date": "2026-12-18",
+    "upstream_entry": "skills/writing/abstract-introduction-builder/SKILL.md",
+    "url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/abstract-introduction-builder/SKILL.md",
+    "entry": "skills/abstract-introduction-builder/SKILL.md",
+    "files": 2,
+    "entry_sha256": "a540101ddc4793ffe743b22aa39097379f83890c98930c15d6af39033a4d426d",
+    "entry_git_oid": "134ec4d84bfc23ec36b3146e46f3fc70c8eec179",
+    "license": "MIT",
+    "license_url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/LICENSE",
+    "source_docs": [
+      "shared/upstream/UCL-ERL--skills/LICENSE",
+      "shared/upstream/UCL-ERL--skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "draft-related-work": {
+    "name": "draft-related-work",
+    "repo": "ShaishavMaisuria/research-paper-lifecycle-skills",
+    "commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+    "commit_date": "2026-10-24",
+    "upstream_entry": "skills/draft-related-work/SKILL.md",
+    "url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/draft-related-work/SKILL.md",
+    "entry": "skills/draft-related-work/SKILL.md",
+    "files": 7,
+    "entry_sha256": "becbca5b0b6685b08885c3a4d6b5a689f2b70d54169912469ba05033dfdeeec4",
+    "entry_git_oid": "34cb7074e264ae015842da7aa8f28346783be11d",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/LICENSE",
+    "source_docs": [
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/LICENSE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/NOTICE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "method-writing": {
+    "name": "method-writing",
+    "repo": "aipoch/medical-research-skills",
+    "commit": "e12621d6a3bdc8ef2def65d467bcf0590cbf761a",
+    "commit_date": "2026-11-20",
+    "upstream_entry": "scientific-skills/Academic Writing/method-writing/SKILL.md",
+    "url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/scientific-skills/Academic%20Writing/method-writing/SKILL.md",
+    "entry": "skills/method-writing/SKILL.md",
+    "files": 6,
+    "entry_sha256": "71644fbf5f4403e745950987c5bb89b7906da93ecd1e3e7e52a8d42143fd067c",
+    "entry_git_oid": "43235b4552339814fe2c8289b8887df371b318d5",
+    "license": "MIT",
+    "license_url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/LICENSE",
+    "source_docs": [
+      "shared/upstream/aipoch--medical-research-skills/LICENSE",
+      "shared/upstream/aipoch--medical-research-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "results-section-writer": {
+    "name": "results-section-writer",
+    "repo": "aipoch/medical-research-skills",
+    "commit": "e12621d6a3bdc8ef2def65d467bcf0590cbf761a",
+    "commit_date": "2026-11-20",
+    "upstream_entry": "awesome-med-research-skills/Academic Writing/results-section-writer/SKILL.md",
+    "url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/awesome-med-research-skills/Academic%20Writing/results-section-writer/SKILL.md",
+    "entry": "skills/results-section-writer/SKILL.md",
+    "files": 10,
+    "entry_sha256": "073579e47859474a6e697049ccc6c5d9124fc66b7adfa7bb9c8d9f814e180e00",
+    "entry_git_oid": "9f331b6852c1c0f8305be80a64247a58aa463b76",
+    "license": "MIT",
+    "license_url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/LICENSE",
+    "source_docs": [
+      "shared/upstream/aipoch--medical-research-skills/LICENSE",
+      "shared/upstream/aipoch--medical-research-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "discussion-composer": {
+    "name": "discussion-composer",
+    "repo": "aipoch/medical-research-skills",
+    "commit": "e12621d6a3bdc8ef2def65d467bcf0590cbf761a",
+    "commit_date": "2026-11-20",
+    "upstream_entry": "awesome-med-research-skills/Academic Writing/discussion-composer/SKILL.md",
+    "url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/awesome-med-research-skills/Academic%20Writing/discussion-composer/SKILL.md",
+    "entry": "skills/discussion-composer/SKILL.md",
+    "files": 4,
+    "entry_sha256": "62646182a93e3071edc1f96ff167bb05924c533bebde1ab55997cb9d3cbe2948",
+    "entry_git_oid": "72ba140b11c09ec443aacae2bb3caca9594a574f",
+    "license": "MIT",
+    "license_url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/LICENSE",
+    "source_docs": [
+      "shared/upstream/aipoch--medical-research-skills/LICENSE",
+      "shared/upstream/aipoch--medical-research-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "figure-legend-writer": {
+    "name": "figure-legend-writer",
+    "repo": "aipoch/medical-research-skills",
+    "commit": "e12621d6a3bdc8ef2def65d467bcf0590cbf761a",
+    "commit_date": "2026-11-20",
+    "upstream_entry": "awesome-med-research-skills/Academic Writing/figure-legend-writer/SKILL.md",
+    "url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/awesome-med-research-skills/Academic%20Writing/figure-legend-writer/SKILL.md",
+    "entry": "skills/figure-legend-writer/SKILL.md",
+    "files": 6,
+    "entry_sha256": "75694893a34247e25920678ceb6c58425534eb143c75dbbe734b5862200206cb",
+    "entry_git_oid": "5935aa42f7d318c656e0b74996a2f4190defc571",
+    "license": "MIT",
+    "license_url": "https://github.com/aipoch/medical-research-skills/blob/e12621d6a3bdc8ef2def65d467bcf0590cbf761a/LICENSE",
+    "source_docs": [
+      "shared/upstream/aipoch--medical-research-skills/LICENSE",
+      "shared/upstream/aipoch--medical-research-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "scientific-visualization": {
+    "name": "scientific-visualization",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "commit_date": "2026-12-21",
+    "upstream_entry": "skills/scientific-visualization/SKILL.md",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/scientific-visualization/SKILL.md",
+    "entry": "skills/scientific-visualization/SKILL.md",
+    "files": 18,
+    "entry_sha256": "8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3",
+    "entry_git_oid": "44ea38c24fb5015535254bfd9b5ae9a856195408",
+    "license": "MIT",
+    "license_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/LICENSE.md",
+    "source_docs": [
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/LICENSE.md",
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "academic-writing-skills-zh-cn": {
+    "name": "academic-writing-skills-zh-cn",
+    "repo": "WenyuChiou/academic-writing-skills",
+    "commit": "1878310b5fa51afabdcd1757154852a4f3e8b8cd",
+    "commit_date": "2026-12-23",
+    "upstream_entry": "skills/academic-writing-skills-zh-cn/SKILL.md",
+    "url": "https://github.com/WenyuChiou/academic-writing-skills/blob/1878310b5fa51afabdcd1757154852a4f3e8b8cd/skills/academic-writing-skills-zh-cn/SKILL.md",
+    "entry": "skills/academic-writing-skills-zh-cn/SKILL.md",
+    "files": 60,
+    "entry_sha256": "4c65fd09bfdaee72fb0a1a2382776f1658f1b3d62a87017fd417fe8a091950f3",
+    "entry_git_oid": "ee4e2a2f75b0b49b301b1545a5be1eabb56e5b9c",
+    "license": "MIT",
+    "license_url": "https://github.com/WenyuChiou/academic-writing-skills/blob/1878310b5fa51afabdcd1757154852a4f3e8b8cd/LICENSE",
+    "source_docs": [
+      "shared/upstream/WenyuChiou--academic-writing-skills/LICENSE",
+      "shared/upstream/WenyuChiou--academic-writing-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "thesis-polish": {
+    "name": "thesis-polish",
+    "repo": "lmcggg/graduate-thesis-polish-and-write-skill",
+    "commit": "dc35ec5561a525742ee9b6ca2a475ad6980492d0",
+    "commit_date": "2026-04-22",
+    "upstream_entry": "thesis-polish/SKILL.md",
+    "url": "https://github.com/lmcggg/graduate-thesis-polish-and-write-skill/blob/dc35ec5561a525742ee9b6ca2a475ad6980492d0/thesis-polish/SKILL.md",
+    "entry": "skills/thesis-polish/SKILL.md",
+    "files": 9,
+    "entry_sha256": "5be5d6d5c5a00e3b4b9c617b4b68b42a54715faf82c08a1f88a5b0b5941b789c",
+    "entry_git_oid": "5f800a91a4d27a720d3d78068b9cb0302824297d",
+    "license": "MIT",
+    "license_url": "https://github.com/lmcggg/graduate-thesis-polish-and-write-skill/blob/dc35ec5561a525742ee9b6ca2a475ad6980492d0/LICENSE",
+    "source_docs": [
+      "shared/upstream/lmcggg--graduate-thesis-polish-and-write-skill/LICENSE",
+      "shared/upstream/lmcggg--graduate-thesis-polish-and-write-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "sciwrite": {
+    "name": "sciwrite",
+    "repo": "labarba/sciwrite",
+    "commit": "5b2ef3bb4477d69c61e0480359894ac04136bb32",
+    "commit_date": "2026-11-07",
+    "upstream_entry": "skills/sciwrite/SKILL.md",
+    "url": "https://github.com/labarba/sciwrite/blob/5b2ef3bb4477d69c61e0480359894ac04136bb32/skills/sciwrite/SKILL.md",
+    "entry": "skills/sciwrite/SKILL.md",
+    "files": 13,
+    "entry_sha256": "609e408ce01898fdb663ac4b3833ac4d626c0a8b2f33180c6760b109a76143df",
+    "entry_git_oid": "6caf9b01bc3877d7437768517824f539fdf12668",
+    "license": "CC BY 4.0 / BSD-3-Clause",
+    "license_url": "https://github.com/labarba/sciwrite/blob/5b2ef3bb4477d69c61e0480359894ac04136bb32/LICENSE",
+    "source_docs": [
+      "shared/upstream/labarba--sciwrite/LICENSE",
+      "shared/upstream/labarba--sciwrite/LICENSE-CODE",
+      "shared/upstream/labarba--sciwrite/README.md"
+    ],
+    "dependencies": []
+  },
+  "sci-paper-translation": {
+    "name": "sci-paper-translation",
+    "repo": "mjh0906/sci-paper-translation-skill",
+    "commit": "cdbb387431fb2ed0258b6e72127f9313406d2ef8",
+    "commit_date": "2026-08-21",
+    "upstream_entry": "sci-paper-translation/SKILL.md",
+    "url": "https://github.com/mjh0906/sci-paper-translation-skill/blob/cdbb387431fb2ed0258b6e72127f9313406d2ef8/sci-paper-translation/SKILL.md",
+    "entry": "skills/sci-paper-translation/SKILL.md",
+    "files": 4,
+    "entry_sha256": "7924886fbfdda2d68e23cb20c40bb806604d9f28e056684f9c746700d64f21d0",
+    "entry_git_oid": "8205fecb7513bd99ed03c84e57dcb8cb925f134d",
+    "license": "MIT",
+    "license_url": "https://github.com/mjh0906/sci-paper-translation-skill/blob/cdbb387431fb2ed0258b6e72127f9313406d2ef8/LICENSE",
+    "source_docs": [
+      "shared/upstream/mjh0906--sci-paper-translation-skill/LICENSE",
+      "shared/upstream/mjh0906--sci-paper-translation-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "manuscript-structure-auditor": {
+    "name": "manuscript-structure-auditor",
+    "repo": "UCL-ERL/skills",
+    "commit": "2a98a75131f0db31aeda167407dd93e19dca4f2e",
+    "commit_date": "2026-12-18",
+    "upstream_entry": "skills/writing/manuscript-structure-auditor/SKILL.md",
+    "url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/manuscript-structure-auditor/SKILL.md",
+    "entry": "skills/manuscript-structure-auditor/SKILL.md",
+    "files": 2,
+    "entry_sha256": "70362dda62270e4c65d55bb4c6680c61f319d8441bfa44b95937145c5e2f3e08",
+    "entry_git_oid": "a86606ad2b6717f6dcdbfd757beba6aac3b157c3",
+    "license": "MIT",
+    "license_url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/LICENSE",
+    "source_docs": [
+      "shared/upstream/UCL-ERL--skills/LICENSE",
+      "shared/upstream/UCL-ERL--skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "citation-management": {
+    "name": "citation-management",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "commit_date": "2026-12-21",
+    "upstream_entry": "skills/citation-management/SKILL.md",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/citation-management/SKILL.md",
+    "entry": "skills/citation-management/SKILL.md",
+    "files": 22,
+    "entry_sha256": "dc79fe1e8438dcf598040615d5323360c6a7ed0b868fc3ffc82512c871a1e3ff",
+    "entry_git_oid": "b63b589d4d423969a63e032e62c2b74969147c1c",
+    "license": "MIT",
+    "license_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/LICENSE.md",
+    "source_docs": [
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/LICENSE.md",
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "reference-manager-interop": {
+    "name": "reference-manager-interop",
+    "repo": "KalarisLabs/research-agent-skills",
+    "commit": "711958a81e638bc8fcc16371d18f07a6193d6c47",
+    "commit_date": "2026-12-27",
+    "upstream_entry": "skills/reference-manager-interop/SKILL.md",
+    "url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/skills/reference-manager-interop/SKILL.md",
+    "entry": "skills/reference-manager-interop/SKILL.md",
+    "files": 4,
+    "entry_sha256": "069d2473596911bbfde43c4c7e5baf2ee877c7276de9948cd6f6af2d3bf3c0db",
+    "entry_git_oid": "bcaf9f6917d09a53264351c2f3f145fe0a359bb3",
+    "license": "MIT",
+    "license_url": "https://github.com/KalarisLabs/research-agent-skills/blob/711958a81e638bc8fcc16371d18f07a6193d6c47/LICENSE",
+    "source_docs": [
+      "shared/upstream/KalarisLabs--research-agent-skills/LICENSE",
+      "shared/upstream/KalarisLabs--research-agent-skills/README.md",
+      "shared/upstream/KalarisLabs--research-agent-skills/THIRD_PARTY_NOTICES.md"
+    ],
+    "dependencies": []
+  },
+  "chinese-reference-formatter-skill": {
+    "name": "chinese-reference-formatter-skill",
+    "repo": "Zechang-Xiong/chinese-reference-formatter-skill",
+    "commit": "85ff8fb75334bd16fb2280e18c709764eaf5abfd",
+    "commit_date": "2026-09-15",
+    "upstream_entry": "SKILL.md",
+    "url": "https://github.com/Zechang-Xiong/chinese-reference-formatter-skill/blob/85ff8fb75334bd16fb2280e18c709764eaf5abfd/SKILL.md",
+    "entry": "skills/chinese-reference-formatter-skill/SKILL.md",
+    "files": 16,
+    "entry_sha256": "a41f5389e5e30cc7f794154935261810045b325e95a6596ef818d484dcdb1650",
+    "entry_git_oid": "e5c4921dae04a91d09a180a7299b24bd86f17e77",
+    "license": "MIT",
+    "license_url": "https://github.com/Zechang-Xiong/chinese-reference-formatter-skill/blob/85ff8fb75334bd16fb2280e18c709764eaf5abfd/LICENSE",
+    "source_docs": [
+      "shared/upstream/Zechang-Xiong--chinese-reference-formatter-skill/LICENSE",
+      "shared/upstream/Zechang-Xiong--chinese-reference-formatter-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "reference-checker": {
+    "name": "reference-checker",
+    "repo": "Liuxiangjian-ai/reference-checker-skill",
+    "commit": "f30bd18b79f38bb24e57cad6ea0132323e329c94",
+    "commit_date": "2026-06-03",
+    "upstream_entry": "SKILL.md",
+    "url": "https://github.com/Liuxiangjian-ai/reference-checker-skill/blob/f30bd18b79f38bb24e57cad6ea0132323e329c94/SKILL.md",
+    "entry": "skills/reference-checker/SKILL.md",
+    "files": 8,
+    "entry_sha256": "c16bf43cbdcea73c6d0423b767cd805ddfbb6a31ffa0524fae8ef431b767f63f",
+    "entry_git_oid": "f34becaac60b835e3b0f88870a36b6aa7b2eee97",
+    "license": "MIT",
+    "license_url": "https://github.com/Liuxiangjian-ai/reference-checker-skill/blob/f30bd18b79f38bb24e57cad6ea0132323e329c94/LICENSE",
+    "source_docs": [
+      "shared/upstream/Liuxiangjian-ai--reference-checker-skill/LICENSE",
+      "shared/upstream/Liuxiangjian-ai--reference-checker-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "rw-claim-audit": {
+    "name": "rw-claim-audit",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-claim-audit/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-claim-audit/SKILL.md",
+    "entry": "skills/rw-claim-audit/SKILL.md",
+    "files": 15,
+    "entry_sha256": "859d51c3699ccf061b0c381ea134d3911ad2b5a2289e56435a577f88cb39ded7",
+    "entry_git_oid": "ea4deba9ec652a0a076d0fe2f72abdfa855bf9b9",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "rw-statistics-audit": {
+    "name": "rw-statistics-audit",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-statistics-audit/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-statistics-audit/SKILL.md",
+    "entry": "skills/rw-statistics-audit/SKILL.md",
+    "files": 16,
+    "entry_sha256": "49e6de53282617ff52ad93ad6aa4d1bac41ff809588eaf69efc799070c485a53",
+    "entry_git_oid": "1d564589986a4d03deb5bd918f78772d3bd26a09",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "venue-templates": {
+    "name": "venue-templates",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "commit_date": "2026-12-21",
+    "upstream_entry": "skills/venue-templates/SKILL.md",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/venue-templates/SKILL.md",
+    "entry": "skills/venue-templates/SKILL.md",
+    "files": 32,
+    "entry_sha256": "8607993327f451cc6b9d7ca7502c0e7d5f5060954fec12e2ea779d96841e78b5",
+    "entry_git_oid": "74e9d03ff7d3cc4029cbafadf9ab93a27cb66712",
+    "license": "MIT",
+    "license_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/LICENSE.md",
+    "source_docs": [
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/LICENSE.md",
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "journal-formatting": {
+    "name": "journal-formatting",
+    "repo": "tzc-abc/journal-formatting-skill",
+    "commit": "69c80fd3970fdf645b85351c7c606e1bb441197e",
+    "commit_date": "2026-06-17",
+    "upstream_entry": "journal-formatting/SKILL.md",
+    "url": "https://github.com/tzc-abc/journal-formatting-skill/blob/69c80fd3970fdf645b85351c7c606e1bb441197e/journal-formatting/SKILL.md",
+    "entry": "skills/journal-formatting/SKILL.md",
+    "files": 15,
+    "entry_sha256": "76aaf63237ce62c2273b40f62fceda7a49fccb42146a07a6892274930a10b515",
+    "entry_git_oid": "469282fe71856fb6dab081a6806b7e331102f8d8",
+    "license": "MIT",
+    "license_url": "https://github.com/tzc-abc/journal-formatting-skill/blob/69c80fd3970fdf645b85351c7c606e1bb441197e/LICENSE",
+    "source_docs": [
+      "shared/upstream/tzc-abc--journal-formatting-skill/LICENSE",
+      "shared/upstream/tzc-abc--journal-formatting-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "journal-adapt": {
+    "name": "journal-adapt",
+    "repo": "WantongC/journal-adapt-writing-skill",
+    "commit": "cc79265b0acc21bc488c4c3004d89113cf19335a",
+    "commit_date": "2026-05-15",
+    "upstream_entry": "skill/SKILL.md",
+    "url": "https://github.com/WantongC/journal-adapt-writing-skill/blob/cc79265b0acc21bc488c4c3004d89113cf19335a/skill/SKILL.md",
+    "entry": "skills/journal-adapt/SKILL.md",
+    "files": 6,
+    "entry_sha256": "97a7ace0299c3e9c713274b5df54f19ecb2a9dcc1df29efa2ce16313832cd457",
+    "entry_git_oid": "8be48f2ddcf0276a43090dbd76047c9b005b1651",
+    "license": "MIT",
+    "license_url": "https://github.com/WantongC/journal-adapt-writing-skill/blob/cc79265b0acc21bc488c4c3004d89113cf19335a/LICENSE",
+    "source_docs": [
+      "shared/upstream/WantongC--journal-adapt-writing-skill/LICENSE",
+      "shared/upstream/WantongC--journal-adapt-writing-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "latex-to-word-workflow": {
+    "name": "latex-to-word-workflow",
+    "repo": "hajimi-kun/latex-to-word-workflow",
+    "commit": "68b80c46444e8720f2807246c01b35efc3727598",
+    "commit_date": "2026-07-23",
+    "upstream_entry": "latex-to-word-workflow/SKILL.md",
+    "url": "https://github.com/hajimi-kun/latex-to-word-workflow/blob/68b80c46444e8720f2807246c01b35efc3727598/latex-to-word-workflow/SKILL.md",
+    "entry": "skills/latex-to-word-workflow/SKILL.md",
+    "files": 12,
+    "entry_sha256": "a80baf4b36837cb502c13211f4bc6b0cddee98013976b6979a79355b25cc078f",
+    "entry_git_oid": "40ae5d953a71a143163036b15c76b4dc6eda75b7",
+    "license": "MIT",
+    "license_url": "https://github.com/hajimi-kun/latex-to-word-workflow/blob/68b80c46444e8720f2807246c01b35efc3727598/LICENSE",
+    "source_docs": [
+      "shared/upstream/hajimi-kun--latex-to-word-workflow/LICENSE",
+      "shared/upstream/hajimi-kun--latex-to-word-workflow/README.md"
+    ],
+    "dependencies": []
+  },
+  "latex-submission-checker": {
+    "name": "latex-submission-checker",
+    "repo": "UCL-ERL/skills",
+    "commit": "2a98a75131f0db31aeda167407dd93e19dca4f2e",
+    "commit_date": "2026-12-18",
+    "upstream_entry": "skills/writing/latex-submission-checker/SKILL.md",
+    "url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/latex-submission-checker/SKILL.md",
+    "entry": "skills/latex-submission-checker/SKILL.md",
+    "files": 2,
+    "entry_sha256": "fc4891fb75cdf9a8c5dfb48cc4146c079389337d988c2d493eb5117258826c31",
+    "entry_git_oid": "97502214114c4ca4f621778de2c3117d9cf77973",
+    "license": "MIT",
+    "license_url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/LICENSE",
+    "source_docs": [
+      "shared/upstream/UCL-ERL--skills/LICENSE",
+      "shared/upstream/UCL-ERL--skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "anonymize-paper": {
+    "name": "anonymize-paper",
+    "repo": "ShaishavMaisuria/research-paper-lifecycle-skills",
+    "commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+    "commit_date": "2026-10-24",
+    "upstream_entry": "skills/anonymize-paper/SKILL.md",
+    "url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/anonymize-paper/SKILL.md",
+    "entry": "skills/anonymize-paper/SKILL.md",
+    "files": 4,
+    "entry_sha256": "195d8703da5f4b4ce9135c0ba71e73cdecc6c744a11daaf89e2cee8548b14d1b",
+    "entry_git_oid": "c3f0d276b4bbbd4d0dc9828a805ef56f4e8d6d79",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/LICENSE",
+    "source_docs": [
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/LICENSE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/NOTICE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "journal-cover-letter-skill": {
+    "name": "journal-cover-letter-skill",
+    "repo": "hujizhou35-cmd/journal-cover-letter-tutorial",
+    "commit": "b1f2fc9e24ef2effd2e6abdf3ef3f2daaac77757",
+    "commit_date": "2026-10-01",
+    "upstream_entry": "skills/journal-cover-letter-skill/SKILL.md",
+    "url": "https://github.com/hujizhou35-cmd/journal-cover-letter-tutorial/blob/b1f2fc9e24ef2effd2e6abdf3ef3f2daaac77757/skills/journal-cover-letter-skill/SKILL.md",
+    "entry": "skills/journal-cover-letter-skill/SKILL.md",
+    "files": 26,
+    "entry_sha256": "9184d3be08028a2c4c4a9a1f799ff2f0c30d326badcd4cd6fbc5269e96be2ea2",
+    "entry_git_oid": "0d08156d675dd40566a91dc03660b0083959ff90",
+    "license": "MIT",
+    "license_url": "https://github.com/hujizhou35-cmd/journal-cover-letter-tutorial/blob/b1f2fc9e24ef2effd2e6abdf3ef3f2daaac77757/LICENSE",
+    "source_docs": [
+      "shared/upstream/hujizhou35-cmd--journal-cover-letter-tutorial/LICENSE",
+      "shared/upstream/hujizhou35-cmd--journal-cover-letter-tutorial/README.md"
+    ],
+    "dependencies": []
+  },
+  "rw-journal-submission": {
+    "name": "rw-journal-submission",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-journal-submission/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-journal-submission/SKILL.md",
+    "entry": "skills/rw-journal-submission/SKILL.md",
+    "files": 24,
+    "entry_sha256": "f9ecbca5a4007773e0481964a03ae0a19f07bac2d5dcec10d908b0d4d982695e",
+    "entry_git_oid": "c5fa3658c987a97663c7140b85aa73d4f8e9fb1a",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "peer-review": {
+    "name": "peer-review",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "commit_date": "2026-12-21",
+    "upstream_entry": "skills/peer-review/SKILL.md",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/peer-review/SKILL.md",
+    "entry": "skills/peer-review/SKILL.md",
+    "files": 24,
+    "entry_sha256": "a042ccdc76d3399431b9a6c4cd4f98968eab964b1c14baeea4d9e73de82c7d19",
+    "entry_git_oid": "d4f3c3e3b5c19fec2518d569ded7e37ac96a964b",
+    "license": "MIT",
+    "license_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/LICENSE.md",
+    "source_docs": [
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/LICENSE.md",
+      "shared/upstream/K-Dense-AI--scientific-agent-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "triage-reviews": {
+    "name": "triage-reviews",
+    "repo": "ShaishavMaisuria/research-paper-lifecycle-skills",
+    "commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+    "commit_date": "2026-10-24",
+    "upstream_entry": "skills/triage-reviews/SKILL.md",
+    "url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/triage-reviews/SKILL.md",
+    "entry": "skills/triage-reviews/SKILL.md",
+    "files": 5,
+    "entry_sha256": "921caf4ee43857183cb30ba954494e82abc5664530cb10b7a73ea8e17521067e",
+    "entry_git_oid": "a175b933cc309f28d13046bb47f41c3daaec5b8c",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/LICENSE",
+    "source_docs": [
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/LICENSE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/NOTICE",
+      "shared/upstream/ShaishavMaisuria--research-paper-lifecycle-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "nature-response": {
+    "name": "nature-response",
+    "repo": "Yuan1z0825/nature-skills",
+    "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+    "commit_date": "2026-12-28",
+    "upstream_entry": "skills/nature-response/SKILL.md",
+    "url": "https://github.com/Yuan1z0825/nature-skills/blob/ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca/skills/nature-response/SKILL.md",
+    "entry": "skills/nature-response/SKILL.md",
+    "files": 38,
+    "entry_sha256": "a8283db56e73879413311cbcde1db4c72dd4390bbe21ab2f62f1f968610b5de1",
+    "entry_git_oid": "bbe80f90ea78f4d2550ee9b2ba6b75d4b66cf087",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Yuan1z0825/nature-skills/blob/ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca/LICENSE",
+    "source_docs": [
+      "shared/upstream/Yuan1z0825--nature-skills/LICENSE",
+      "shared/upstream/Yuan1z0825--nature-skills/README.md"
+    ],
+    "dependencies": [
+      "nature-shared"
+    ]
+  },
+  "rw-revision-patch": {
+    "name": "rw-revision-patch",
+    "repo": "ozrwayne/rw-research-skill",
+    "commit": "d9222371749d3785e22d3d2784316f15f1914c74",
+    "commit_date": "2026-12-05",
+    "upstream_entry": "skills/rw-revision-patch/SKILL.md",
+    "url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/skills/rw-revision-patch/SKILL.md",
+    "entry": "skills/rw-revision-patch/SKILL.md",
+    "files": 15,
+    "entry_sha256": "366ee1e4a9eb1cc8eba099001fd4fa320f2ffa9b66c54853f95e490e8f71f26a",
+    "entry_git_oid": "690fe4f23d2e3a610fd785167b17089c4ed3c442",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ozrwayne/rw-research-skill/blob/d9222371749d3785e22d3d2784316f15f1914c74/LICENSE",
+    "source_docs": [
+      "shared/upstream/ozrwayne--rw-research-skill/LICENSE",
+      "shared/upstream/ozrwayne--rw-research-skill/README.md"
+    ],
+    "dependencies": []
+  },
+  "nature-shared": {
+    "name": "nature-shared",
+    "repo": "Yuan1z0825/nature-skills",
+    "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+    "commit_date": "2026-12-28",
+    "upstream_entry": "skills/nature-shared/SKILL.md",
+    "url": "https://github.com/Yuan1z0825/nature-skills/blob/ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca/skills/nature-shared/SKILL.md",
+    "entry": "skills/nature-shared/SKILL.md",
+    "files": 21,
+    "entry_sha256": "3d914e73f023cab4f247d82f906a948307de8a867fd6c33df999badf67c5d5f2",
+    "entry_git_oid": "4d86c541763dde0bf09d3614731e7091394c73cf",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Yuan1z0825/nature-skills/blob/ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca/LICENSE",
+    "source_docs": [
+      "shared/upstream/Yuan1z0825--nature-skills/LICENSE",
+      "shared/upstream/Yuan1z0825--nature-skills/README.md"
+    ],
+    "dependencies": []
+  }
+}
