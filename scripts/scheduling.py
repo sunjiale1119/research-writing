@@ -82,6 +82,9 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     text=ctx['effective']
     positive=','.join(z for z in re.split(r'[,;。！？!\n]|(?:然后|再|并|同时)(?=核|写|请|改|检|润)',text)
                       if not re.search('禁止|不必|不要|无需|不允许|不得|不核|不查|不检|不写|不做|不分析|跳过|不用|别|do not|without',z))
+    review_request=research_brief.is_review_request(positive)
+    report_request=research_brief.is_report_request(positive)
+    systematic_request=research_brief.is_systematic_request(positive)
     ids=[int(st['id']) for st in plan['steps']]
     previous={int(st['id']):st for st in plan['steps']}
     c=plan['constraints']
@@ -108,6 +111,22 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         topic=intent.paper_topic(text)
     if topic:
         ids=from_topic(reg,ctx,plan,topic,ids,positive,deny_fig)
+    elif (review_request or report_request) and re.search(
+            r'写|起草|生成|完成|整理|做|撰写|准备|产出|形成|综述一下|draft|write', positive, re.I) \
+            and not ctx['read_only']:
+        clarification=research_brief.build('',text,review=review_request,report=report_request,
+                                           systematic=systematic_request)
+        if clarification:
+            key='review-paper' if review_request else 'research-report'
+            guide=reg['workflows'][key]['entry']
+            plan.update(workflow=key,guide=guide,guides=[guide],clarification=clarification,
+                        topic_plan=dict(topic='',writer=None,source='public',conditional=[],
+                                        deliverable='awaiting_clarification'))
+            plan['steps']=[]
+            plan['local_operations']=[]
+            plan['notes'].append('综述或调研报告缺少可执行的任务简报。先向用户确认研究方向、稿型、深度、时间范围和来源范围。')
+            plan['status']='clarify'
+            return plan
     elif full and (materials or workflow in ('research-report','data-paper') or data):
         wanted_review=bool(re.search('综述|meta[ -]?分析|系统评价|prisma|systematic review',positive)) or workflow=='review-paper'
         explicit_research=bool(re.search('实证论文|原创研究|原创论文|研究型论文',positive)) or workflow in ('full-paper','data-paper')

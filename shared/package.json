@@ -20,7 +20,7 @@
   "references/citations.md": "e97ebfb29406bf1647f2f9429b8d5ebbbc7fb8548740c8ce135cb98a95a7fa58",
   "references/depth.md": "ef14f930c10f46dc62ac81520ae3674d604c26d0920c6a89f366d85d783f189b",
   "references/writing.md": "16975393850b25aaee3507e225dbb6c7effffa33e936e11e603dca68bcd470fc",
-  "registry.yaml": "7e59a0443452d67acf5329de65456eeff4fe393e805dbef01386047f5102120a",
+  "registry.yaml": "142f5ae8e340ceb1d5af4383ec9efdc7a407247f50119469c3b20bbfada18574",
   "scripts/acceptance.py": "ac1f6c750f7f7e9cee0037fa0e4f53e7c1320893694a9b9acad741e6c6a72d2f",
   "scripts/article.py": "e8ff39689fdf5aa1a3fae08217174fb71959d6ef4c12ba17cbe18cefa736d971",
   "scripts/citations.py": "0cbbf3e994a98c4b720310afbf00544c64084135c3b1178e79a086f9b9ea01a6",
@@ -37,7 +37,7 @@
   "scripts/quality.py": "2517bd300256dbec627e58ff4c3d866d910ac591a5845aeef9d5b731b1cf3318",
   "scripts/requirements-analysis.txt": "19cabe836e39bd13f81f3873906f279fe026814ec7e20d72411123522b966ca7",
   "scripts/router.py": "e8a0198cffccbc457307c36ad4173ae5b1bf37411dd1cb7a394f5b150663ad8a",
-  "scripts/scheduling.py": "8f847c71bbd0e74d2b38bca174a73b87cde547b8a5a7487e8772d626629ed8d4",
+  "scripts/scheduling.py": "7791873fc5773916c6572c2f39b11e9a1932297ba8fee11a6a84efc71b5e0d32",
   "scripts/screen.py": "c819bfa95052f299ddcd595cf7821958675c114002de8f95ed9cf28f4f7dd77d",
   "scripts/tablefile.py": "d0bfd94ab69cc6e76acb3cba72cd5cc3638ede4360b5e8abe72635036f9a9663",
   "scripts/tables.py": "d5cac6175e2e9e4137ec4ef8112da906d65b1b27709712ea4099eb236e0c9532",
@@ -63,5 +63,6 @@
   "scripts/research_brief.py": "71a6debeed05f60c0d93955109725012d40cb204d8fc9bf7a57a79a81b9a3101",
   "scripts/self_update.py": "8f39e195a4c0c23cb170d9e1956735cf9e52a1851a4c81a2ab5c41cafe9b6bba",
   "shared/self-update.json": "010c2c33ec27103e3027d2b83277e7288bf5dbca3ea5567fbc10b20765b37d86",
-  "workflows/research-report.md": "492622f0d03c2d8da890a9ae0f9cdb91387fa1dc7487674d88261d6d9f12ad97"
+  "workflows/research-report.md": "492622f0d03c2d8da890a9ae0f9cdb91387fa1dc7487674d88261d6d9f12ad97",
+  "README.md": "d9e1dd5d1fea38816cf314b2859d167f704732b69899c52992ce8820d385bed0"
 }
