@@ -4,7 +4,7 @@
 
 [安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [按题写作实测](#一句话成稿实测) · [两组 CSV 实测](#实际测试效果)
 
-**v0.11.1**　1 个主控 · 45 个子入口 · 5 条工作流 · 8 套模板 · 生命周期管理 · 适度展开成稿
+**v0.12.0**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 适度展开成稿
 
 ## 一句话成稿实测
 
@@ -77,6 +77,13 @@ Set-Location "$HOME/.codex/skills/research-writing"
 python scripts/dispatch.py check
 ~~~
 
+已有 Git 安装可以用下面的命令完成首次升级。
+
+~~~powershell
+git -C "$HOME/.codex/skills/research-writing" pull --ff-only origin main
+python "$HOME/.codex/skills/research-writing/scripts/dispatch.py" check
+~~~
+
 **macOS / Linux**
 
 ~~~bash
@@ -84,6 +91,8 @@ git clone https://github.com/sunjiale1119/research-writing.git "$HOME/.codex/ski
 cd "$HOME/.codex/skills/research-writing"
 python3 scripts/dispatch.py check
 ~~~
+
+已有 Git 安装可以运行 `git -C "$HOME/.codex/skills/research-writing" pull --ff-only origin main`，再运行 `python3 "$HOME/.codex/skills/research-writing/scripts/dispatch.py" check`。
 
 没有 Git 时可[下载 ZIP](https://github.com/sunjiale1119/research-writing/archive/refs/heads/main.zip)。解压后将包含 `SKILL.md` 的文件夹重命名为 `research-writing`，放入技能目录。最终路径应为 `research-writing/SKILL.md`，避免多嵌套一层。
 
@@ -113,6 +122,10 @@ python scripts/dispatch.py check
 ### 论文展开程度
 
 用户没有指定字数、页数或精简要求时，完整论文默认采用适度展开模式。主控会补足概念框架、证据比较、限制和结论边界，不把论文压缩成摘要式短稿。用户明确要求深入或长稿时，才进一步增加分类比较、反例分析和有证据支持的实践建议。没有证据的地方会保留待核项，不用重复背景或虚构材料填充篇幅。[展开规范](references/expansion.md)
+
+### 调研报告与文献综述
+
+宽泛主题会先进入任务简报阶段。主控会询问研究方向、综述或报告类型、深度与篇幅、文献时间范围、数据库和来源限制、目标读者及输出格式。回答完成后才开始检索和写作。[任务简报](references/research-brief.md) · [调研报告流程](workflows/research-report.md)
 
 ### 已有实验数据
 
@@ -182,6 +195,22 @@ python scripts/dispatch.py lifecycle rollback
 
 生命周期状态保存在被忽略的 `.lifecycle/` 目录中，不会进入论文项目或 Git 提交。[完整说明](references/lifecycle.md)
 
+### 主 Skill 自动更新
+
+使用 `plan`、`progress`、`inspect`、`accept` 或 `run` 时，主控会在检查间隔到期后检查 GitHub 的稳定版本。候选包会先通过完整校验，再创建本地快照并安全替换。更新失败会恢复旧版本，网络暂时不可用时继续使用当前版本。
+
+自动更新能力从 v0.12.0 开始提供。已经安装 v0.11.1 或更早版本的用户，需要先手动更新一次，之后才会进入自动检查流程。
+
+~~~bash
+python scripts/dispatch.py self-update status
+python scripts/dispatch.py self-update disable
+python scripts/dispatch.py self-update enable
+python scripts/dispatch.py self-update check --force
+python scripts/dispatch.py self-update rollback
+~~~
+
+自动更新状态只保存在安装目录的 `.lifecycle/` 中。论文项目放在 Skill 包外部，不会被更新过程覆盖。
+
 ## 设计理念
 
 **保留完整写作方法，按任务选择合适的入口。** 项目从 25 个上游仓库收录专业技能。适合独立完成整篇论文的流程保留为主笔，擅长图注、核查或返修的技能按需加入。一份正文由一位主笔统筹，减少多套写作规则反复改动同一段的情况。
@@ -242,9 +271,9 @@ python -B docs/examples/science/data/verify.py
 [按步骤复现两组实测](docs/examples/README.md)可生成 Word、360 dpi PNG、SVG、图源数据和统计记录。示例使用已核对的论文正文，脚本重新计算并绑定数值。换成自己的数据时，需要根据新研究的证据重新撰写。
 
 <details>
-<summary><strong>查看 315 项功能检查与运行命令</strong></summary>
+<summary><strong>查看自动化检查与运行命令</strong></summary>
 
-在 Python 3.12 环境安装可选依赖并准备中文字体后，从仓库根目录执行。v0.11.1 通过 120 项调度、48 项扩展、10 组本地操作、24 项数据与证据检查、36 项统计绘图检查、77 项按题写作与交接检查，以及 6 项生命周期测试。这些测试覆盖程序行为，不能用来衡量学术质量。
+在 Python 3.12 环境安装可选依赖并准备中文字体后，从仓库根目录执行。v0.12.0 通过 120 项调度、48 项扩展、10 组本地操作、24 项数据与证据检查、36 项统计绘图检查、77 项按题写作与交接检查，并新增自动更新的关闭、更新、回滚测试和调研报告与综述的澄清测试。这些测试覆盖程序行为，不能用来衡量学术质量。
 
 ~~~bash
 python tests/routing_checks.py .

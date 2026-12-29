@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "repository": "sunjiale1119/research-writing",
+  "ref": "main",
+  "check_interval_seconds": 86400,
+  "auto_update": true,
+  "allow_prerelease": false,
+  "timeout_seconds": 180
+}

@@ -39,7 +39,12 @@ for request,lead in [('围绕降雨径流写一篇中文综述',2),('请以《�
                      ('写一篇关于城市照明的论文',1),('题目：区域史料。写一篇人文社科论文。',4),
                      ('以图学习为题写一篇机器学习论文',5),('Write a paper on urban transport.',1)]:
     q=plan(request)
-    verify(request,q['topic_plan']['writer']==str(lead).zfill(2) and len(q['routing']['owners'])==1)
+    if '综述' in request and '系统综述' not in request:
+        verify(request,q['status']=='clarify' and q['clarification']['blocking'] and not q['steps'])
+    elif '系统综述' in request:
+        verify(request,q['status']=='clarify' and q['clarification']['blocking'] and not q['steps'])
+    else:
+        verify(request,q['topic_plan']['writer']==str(lead).zfill(2) and len(q['routing']['owners'])==1)
 base='以城市热岛为题写一篇论文'
 for tail in ['，不联网','，不要检索','，禁止使用外部资料','，先等我确认再检索','，仅依据我给的文献','，仅限使用我给的资料','，只允许使用附件']:
     verify(tail,not set(ids(plan(base+tail)))&{9,10,11,21,20,31})

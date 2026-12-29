@@ -1,5 +1,7 @@
 # 文献综述
 
+**先完成任务简报。** 对宽泛主题先读取 [调研报告与综述的任务简报](../references/research-brief.md)，确认研究焦点、综述类型、深度与篇幅、时间范围、来源范围和目标读者。计划返回 `clarification` 时先提问，回答后再检索。没有确认范围时不把“知识图谱”“人工智能”等大主题直接展开成全文。
+
 **先判定要交什么。** 只要单篇阅读卡、跨研究对照或解释分歧，分别由 [11](../skills/rw-paper-extractor/SKILL.md)、[12](../skills/evidence-matrix-builder/SKILL.md)、[13](../skills/map-literature-contradictions/SKILL.md) 完成。仅需表格时到表格停止。
 
 - 中文叙述性综述由 [02](../skills/chinese-academic-paper-assistant/SKILL.md) 统筹。已指定的 PDF、文献库或阅读卡优先。它能直接整理矩阵时不重复调用 12。英文叙述性综述可由主控按同一证据规则组织英文分节写作，按需借助 22，再按授权用 24 编辑。

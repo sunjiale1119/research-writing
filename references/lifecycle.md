@@ -47,6 +47,26 @@ python scripts/dispatch.py lifecycle update --skill 01 --source-dir ../upstream-
 
 `--source-dir` 必须包含来源锁定中记录的 `upstream_entry` 路径。更新会拒绝越界路径和缺少入口的目录。
 
+## 主 Skill 自动更新
+
+主控包自身由 `shared/self-update.json` 锁定仓库、分支、检查间隔和默认开关。执行 `plan`、`progress`、`inspect`、`accept` 或 `run` 前，主控会在检查间隔到期后获取远端候选版本。候选包必须通过自己的 `dispatch check`，并且版本号高于本地版本。相同版本出现不同提交时会停止自动更新，要求维护者先增加版本号。
+
+自动更新从 v0.12.0 引入。更早安装包没有自动更新代码，需要先通过 Git 拉取或重新安装一次 v0.12.0。
+
+安全更新流程会先检查本地包、创建 `.lifecycle/self-updates/` 快照、安装候选文件、重新执行 `dispatch check`，失败时恢复快照并继续使用旧版本。网络错误、版本倒退或本地包有未提交改动时会记录状态并保留当前版本。已有 `progress.json` 的进行中项目保持项目记录的版本，不在交接中途更新。Git 克隆安装会保留 Git 提交，直接下载安装会按受管文件集更新。
+
+用户可以在个人安装目录运行下面的命令。
+
+```text
+python scripts/dispatch.py self-update status
+python scripts/dispatch.py self-update disable
+python scripts/dispatch.py self-update enable
+python scripts/dispatch.py self-update check --force
+python scripts/dispatch.py self-update rollback
+```
+
+也可以在单次命令中设置 `RESEARCH_WRITING_AUTO_UPDATE=0`，跳过自动预检。关闭状态写在被忽略的 `.lifecycle/self-update.json`，更新包时会保留。自动更新不会覆盖论文项目目录，论文项目应放在 Skill 包之外。
+
 ## 边界
 
 生命周期检查可以发现文件损坏、版本漂移、依赖缺失和更新失败。它不能判断一段学术论证是否正确，也不能替代人工评估。上游更新默认要求工作区干净。需要在独立测试副本中更新时，可以显式使用 `--allow-dirty`。

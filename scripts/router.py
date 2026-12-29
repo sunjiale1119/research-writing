@@ -288,7 +288,7 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     lk={int(v['id']):key for key,v in reg['skills'].items()}
     picked=[lk[i] for i in ctx["host_ids"]] if semantic is not None else requested
     plan=_candidates(reg,ctx["normalized"],picked,offline,ctx["read_only"],ctx["domain"],ctx["language"],available)
-    if semantic is None and (not requested or workflow in ("full-paper","review-paper","data-paper")):
+    if semantic is None and (not requested or workflow in ("full-paper","review-paper","research-report","data-paper")):
         import scheduling
         scheduling.refine(reg,ctx,profile,available,plan,lk,workflow)
     c=plan["constraints"]

@@ -39,8 +39,8 @@ def paper_topic(text):
                  r'只读|只(?:写|做|生成)(?!一?篇)|仅写(?!一?篇)|(?:论文|文章|稿件)(?:的)?(?:摘要|题[目名]|标题|引言|方法|结果|讨论|结论|某章)|'
                  r'\b(?:outline|abstract only|only the|do not (?:draft|write)|how (?:to|do i|can i|would i) (?:write|draft)|proposal)\b',text):
         return ''
-    paper=r'(?:论文|文章|稿件|综述|全文)'
-    write=r'(?:撰写|起草|写|生成|完成)(?:一?篇|一份|个)?(?:完整|有深度|有一定深度|更有深度|深入|高质量|深度|整篇|中英文|中文|英文|原创|机器学习|计算机|工程|人文社科|研究型?|学术|科学|科研|实证|叙述性|系统性?|文献|综述|性|的)*'
+    paper=r'(?:论文|文章|稿件|综述|全文|调研报告|研究报告|技术报告|专题报告|报告|研究)'
+    write=r'(?:撰写|起草|写|生成|完成|做|开展)(?:一?篇|一份|一个|一项|个)?(?:完整|有深度|有一定深度|更有深度|深入|高质量|深度|整篇|中英文|中文|英文|原创|机器学习|计算机|工程|人文社科|研究型?|学术|科学|科研|实证|叙述性|系统性?|文献|综述|性|的)*'
     if not re.search(write+r'(?:(?:关于|题为|有关)[^,;。\n]{2,160}|《[^》]+》)?'+paper+r'|\b(?:write|draft)\b.{0,36}\b(?:paper|manuscript|review)\b',text):
         return ''
     for pattern in (
@@ -52,6 +52,7 @@ def paper_topic(text):
         hit=re.search(pattern,text)
         if hit:
             subject=hit[1].strip(' 。.')
+            subject=re.sub(r'(?:的)?(?:深度|深入|高质量|系统性|叙述性|文献|研究|综述|调研报告|研究报告|技术报告|专题报告|报告)$','',subject).strip(' 的')
             if len(subject)>=2 and not re.fullmatch(r'这个|那个|相关|这批|这些|上述|该题|这篇|此题|.{0,6}(?:附件|材料|数据表|原稿|手稿)',subject):
                 return subject
     return ''

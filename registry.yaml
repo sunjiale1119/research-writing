@@ -1,5 +1,5 @@
 {
-  "version": "0.11.1",
+  "version": "0.12.0",
   "max_entries": 50,
   "skills": {
     "science-research-writing": {
@@ -915,6 +915,36 @@
         "sci-paper-translation",
         "manuscript-structure-auditor",
         "citation-management",
+        "reference-checker",
+        "rw-claim-audit",
+        "rw-statistics-audit",
+        "venue-templates",
+        "journal-formatting"
+      ]
+    },
+    "research-report": {
+      "name": "调研报告",
+      "entry": "workflows/research-report.md",
+      "primary": "science-research-writing",
+      "alternatives": [
+        "chinese-academic-paper-assistant",
+        "humanities-thesis"
+      ],
+      "optional": [
+        "rw-research-question",
+        "paper-search-pro",
+        "cnki-search",
+        "rw-paper-extractor",
+        "evidence-matrix-builder",
+        "map-literature-contradictions",
+        "locate-review-research-gap",
+        "draft-related-work",
+        "abstract-and-title",
+        "academic-writing-skills-zh-cn",
+        "sciwrite",
+        "manuscript-structure-auditor",
+        "citation-management",
+        "reference-manager-interop",
         "reference-checker",
         "rw-claim-audit",
         "rw-statistics-audit",

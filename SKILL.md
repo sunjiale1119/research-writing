@@ -11,6 +11,8 @@ description: "按研究题目检索证据并撰写、核查完整论文，或根
 
 用户明确给出主题并要求成篇时，先用原话运行 `python scripts/dispatch.py plan --task "原话"`。若返回 `topic_plan` 且允许公开检索，按[逐步交接](shared/commands.md#按题写作)运行 `progress`，读取当前入口、实际完成工作并提交本步文件，直至完成或出现缺证据等真实阻断。不得先写后补计划。只问用法、只交提纲或单个章节、只查不改、要求等待确认时，以本轮边界为准。
 
+涉及调研报告、深度研究或文献综述的宽泛主题，先检查计划中的 `clarification`。如果 `status` 是 `clarify`，必须先向用户询问研究方向、交付类型、深度与篇幅、时间范围、来源范围以及必要的读者和格式信息。收到回答后保存 `research-brief.json`，再重新运行计划。没有得到回答前不检索、不生成正文、不把默认值当作用户选择。[调研报告与综述的任务简报](references/research-brief.md)
+
 按题写作时按[研究深度与交接要求](references/depth.md)界定竞争解释、定位证据空白、实测替代条件、评估贡献并进行模拟同行评审。若 41 退修，先按退回意见另存新稿和带键文本，复审后再核查。
 
 ## 默认的完整程度
@@ -43,7 +45,7 @@ description: "按研究题目检索证据并撰写、核查完整论文，或根
 
 ## Skill 生命周期
 
-使用 [生命周期管理](references/lifecycle.md) 检查收录入口的来源 Commit、文件指纹、依赖和健康状态。`plan` 会跳过已停用或结构检查失败的入口，并从预先登记的备用入口中选择兼容替代。更新必须经过快照、来源锁定、文件指纹和 `dispatch check`，失败会恢复快照。需要更新或停用入口时，保留生命周期事件和回滚 ID，不把状态文件放进论文项目。
+每次开始新的 `plan`、`progress`、`inspect`、`accept` 或 `run` 前，主控会按本地策略检查 GitHub 上的主 Skill 版本。发现较新稳定版本且自动更新开启时，先验证候选包，再创建快照、替换文件并运行 `dispatch check`。失败会恢复原版本。已有 `progress.json` 的进行中项目保持原版本，直到本轮交接完成。检查间隔、更新状态和快照保存在被忽略的 `.lifecycle/` 目录中。可以用 `python scripts/dispatch.py self-update disable` 关闭，之后用 `self-update enable` 恢复。使用 [生命周期管理](references/lifecycle.md) 检查收录入口的来源 Commit、文件指纹、依赖和健康状态。`plan` 会跳过已停用或结构检查失败的入口，并从预先登记的备用入口中选择兼容替代。子 Skill 更新仍使用生命周期命令，主 Skill 自动更新和子 Skill 更新分别保留版本记录。
 
 ## 编辑与复验
 

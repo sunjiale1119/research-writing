@@ -3,14 +3,28 @@ from __future__ import annotations
 import re
 import intent
 import depth
+import research_brief
 
 
 def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
     """Expand a topic into evidence collection, one writer, and independent checks."""
     c=plan['constraints']
     text=ctx['effective']
-    review=bool(re.search(r'综述|系统评价|meta[ -]?分析|\breview\b',positive))
-    systematic=bool(re.search(r'系统(?:性)?(?:文献)?综述|系统评价|meta[ -]?分析|prisma|systematic review',positive))
+    review=research_brief.is_review_request(positive)
+    report=research_brief.is_report_request(positive)
+    systematic=research_brief.is_systematic_request(positive)
+    clarification=research_brief.build(topic,text,review=review,report=report,systematic=systematic) if (review or report) else None
+    if clarification:
+        key='review-paper' if review else 'research-report' if report else 'full-paper'
+        guide=reg['workflows'][key]['entry']
+        plan.update(workflow=key,guide=guide,guides=[guide],clarification=clarification,
+                    topic_plan=dict(topic=topic,writer=None,source='public',conditional=[],
+                                    deliverable='awaiting_clarification'))
+        plan['steps']=[]
+        plan['local_operations']=[]
+        plan['notes'].append('主题范围、稿型、深度、时间范围或来源范围尚未确定。先向用户提问，收到回答后再检索和写作。')
+        plan['status']='clarify'
+        return []
     if c['language']=='unknown':
         c['language']='zh' if re.search(r'[\u4e00-\u9fff]',text) else 'en'
         ctx['language_basis']='request_text'
@@ -21,7 +35,7 @@ def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
         lead=22 if c['language']=='en' else 2
     else:
         lead={'cs':5,'humanities':4}.get(c['domain'],1)
-    key='review-paper' if review else 'full-paper'
+    key='review-paper' if review else 'research-report' if report else 'full-paper'
     guide=reg['workflows'][key]['entry']
     c.update(scope=[],draft_mode='new_copy')
     plan.update(workflow=key,guide=guide,guides=[guide])
@@ -60,7 +74,7 @@ def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
     return order
 
 def refine(reg,ctx,profile,available,plan,lk,workflow=None):
-    if not profile and 'data' not in available and workflow!='data-paper' and not ctx.get("effective"):return
+    if not profile and 'data' not in available and workflow not in ('data-paper','research-report') and not ctx.get("effective"):return
     source=profile or {}
     materials=source.get('items',[source] if source else [])
     papers={d['sha256']:d for d in materials if 'fulltext' in d.get('available',[])}
@@ -71,7 +85,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     ids=[int(st['id']) for st in plan['steps']]
     previous={int(st['id']):st for st in plan['steps']}
     c=plan['constraints']
-    full=bool(workflow in ('full-paper','review-paper','data-paper') or re.search(
+    full=bool(workflow in ('full-paper','review-paper','research-report','data-paper') or re.search(
         r'(?:写|起草|生成|完成|输出|撰|做成|整理成)(?:带图|图文)(?:论文|文章)|(?:写|起草|生成|完成|撰|做成|整理成).{0,22}(?:篇|完整|整篇|研究|学术|科研|原创|中文|英文|实证|综述).{0,15}(?:论文|综述|文章|稿件)|(?:写|完成|起草|生成)(?:论文|文章|全文|初稿)|\b(?:write|draft).{0,24}(?:paper|manuscript)',positive))
     full=full and not (ctx['read_only'] or (set(ctx['write_targets'])-{'body'} and not re.search('完整.{0,4}论文|整篇论文|撰写全文',positive)) or re.search('只改|只写|只润色|只检查|只核|仅修改|仅写|仅润色|只读|仅检查|只需检查',text))
     refs=bool(re.search(r'核[查对实验]|检查|是否|verify|check',positive) and
@@ -94,7 +108,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         topic=intent.paper_topic(text)
     if topic:
         ids=from_topic(reg,ctx,plan,topic,ids,positive,deny_fig)
-    elif full and (materials or workflow=='data-paper' or data):
+    elif full and (materials or workflow in ('research-report','data-paper') or data):
         wanted_review=bool(re.search('综述|meta[ -]?分析|系统评价|prisma|systematic review',positive)) or workflow=='review-paper'
         explicit_research=bool(re.search('实证论文|原创研究|原创论文|研究型论文',positive)) or workflow in ('full-paper','data-paper')
         sysrev=bool(re.search('系统(?:性)?综述|系统评价|meta[ -]?分析|prisma|systematic review',positive))
@@ -105,7 +119,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         if sysrev or inferred=='系统综述':lead=3
         elif review:lead=2 if c['language']!='en' else 22
         else:lead={'cs':5,'humanities':4}.get(c['domain'],1)
-        key='review-paper' if review else 'data-paper' if data else 'full-paper'
+        key='review-paper' if review else 'research-report' if workflow=='research-report' else 'data-paper' if data else 'full-paper'
         plan['guides']=[reg['workflows'][key]['entry']]
         plan['workflow']=key
         plan['guide']=plan['guides'][0]

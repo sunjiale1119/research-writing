@@ -5,6 +5,7 @@ import argparse
 import contextlib
 import hashlib
 import io
+import os
 import re
 import subprocess
 import sys
@@ -17,11 +18,13 @@ import citations
 import library as db
 import template
 import lifecycle
+import self_update
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry.yaml"
 KEY = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ACTIONS = ("blank", "library", "audit", "format", "diff", "data")
+AUTO_UPDATE_COMMANDS = {"plan", "progress", "inspect", "accept", "run"}
 
 
 def digest(path):
@@ -358,6 +361,19 @@ def arguments():
     rollback = life_commands.add_parser("rollback", help="恢复最近一次或指定的版本快照")
     rollback.add_argument("--release", help="版本快照 ID，省略时使用最近一次")
     rollback.add_argument("--dry-run", action="store_true", help="只显示将要回滚的快照")
+    updater = commands.add_parser("self-update", help="检查并安全更新主控 Skill")
+    updater_commands = updater.add_subparsers(dest="self_update_action", required=True)
+    for name, help_text in (("status", "查看自动更新状态"), ("enable", "开启自动更新"),
+                            ("disable", "关闭自动更新"), ("rollback", "回滚最近一次自动更新")):
+        updater_commands.add_parser(name, help=help_text)
+    check_update = updater_commands.add_parser("check", help="只检查是否有新版本，不安装")
+    check_update.add_argument("--force", action="store_true", help="忽略检查间隔")
+    update_now = updater_commands.add_parser("update", help="检查并安装新版本")
+    update_now.add_argument("--force", action="store_true", help="忽略检查间隔")
+    update_now.add_argument("--source-dir", type=Path, help="本地更新源，用于离线测试")
+    update_now.add_argument("--ref", default=None, help="远端分支或标签")
+    update_now.add_argument("--allow-dirty", action="store_true", help="允许 Skill 目录有未提交改动")
+    update_now.add_argument("--dry-run", action="store_true", help="只显示候选版本")
     p = commands.add_parser("plan", help="选择本次步骤，不改稿")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--skill", action="append", help="可重复，按次序填写编号或名称，手选时仍需核实前提")
@@ -412,8 +428,27 @@ def arguments():
     return ap.parse_args()
 
 
+def _auto_update_allowed(args):
+    if args.command not in AUTO_UPDATE_COMMANDS:
+        return False
+    if os.environ.get("RESEARCH_WRITING_AUTO_UPDATE", "").lower() in {
+            "0", "false", "off", "no", "disable", "disabled"}:
+        return False
+    # An active progress project keeps its recorded package version until the
+    # handoff is complete.  A new project can still receive the latest package.
+    if args.command == "progress" and getattr(args, "project", None):
+        if (args.project / "progress.json").is_file():
+            return False
+    return not os.environ.get("RW_SELF_UPDATE_REEXEC")
+
+
 def main():
     args = arguments()
+    if _auto_update_allowed(args):
+        outcome = self_update.check_and_update()
+        if outcome.get("status") == "updated":
+            os.environ["RW_SELF_UPDATE_REEXEC"] = "1"
+            os.execv(sys.executable, [sys.executable, __file__, *sys.argv[1:]])
     reg = db.load(REG)
     if args.command == "list":
         for section in ("skills", "workflows"):
@@ -438,6 +473,24 @@ def main():
         value=progress.run(reg,args,ROOT,entry,digest)
     elif args.command == "lifecycle":
         value=lifecycle.cli(reg,args)
+    elif args.command == "self-update":
+        action = args.self_update_action
+        if action == "status":
+            value = self_update.status()
+        elif action == "enable":
+            value = self_update.set_enabled(value=True)
+        elif action == "disable":
+            value = self_update.set_enabled(value=False)
+        elif action == "rollback":
+            value = self_update.rollback()
+        elif action == "check":
+            value = self_update.check_and_update(force=args.force, dry_run=True)
+        elif action == "update":
+            value = self_update.check_and_update(source_dir=args.source_dir, ref=args.ref, force=args.force,
+                                                 auto_update=True, dry_run=args.dry_run,
+                                                 allow_dirty=args.allow_dirty)
+        else:
+            raise ValueError(f"未知自动更新操作 {action}")
     else:
         with contextlib.redirect_stdout(io.StringIO()):
             value = run(reg, args)

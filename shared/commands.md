@@ -31,9 +31,12 @@ python scripts/dispatch.py plan --task "只写讨论" --domain biomed --have dat
 python scripts/dispatch.py plan --task "用给定论文写中文综述" --offline --have notes
 python scripts/dispatch.py plan --task "对照期刊模板检查版式" --read-only --have template
 python scripts/dispatch.py plan --workflow review-paper
+python scripts/dispatch.py plan --workflow research-report
 python scripts/dispatch.py plan --skill 30 --skill rw-claim-audit
 python scripts/dispatch.py open 14
 ```
+
+调研报告或宽泛文献综述先查看 `plan` 返回的 `clarification`。只要状态是 `clarify`，先向用户确认研究方向、稿型、深度与篇幅、时间范围、来源范围和读者，再把答案保存为项目下的 `research-brief.json` 重新规划。未完成确认时不执行外部检索或正文写作。
 
 ## Skill 生命周期
 
@@ -45,6 +48,17 @@ python scripts/dispatch.py lifecycle rollback
 ```
 
 `health` 检查入口文件、来源锁定、文件数、元数据和依赖。`fail` 会停用指定入口，下一次 `plan` 根据生命周期策略切换到健康备用入口。`update` 会创建快照并在更新后运行 `check`，失败会自动回滚。`recover` 清除停用状态。[生命周期说明](../references/lifecycle.md)
+
+主 Skill 的自动更新命令如下。新的 `plan`、`progress`、`inspect`、`accept` 和 `run` 会按检查间隔自动执行同样的安全预检，已有 `progress.json` 的进行中项目会保持原版本。网络不可用时沿用当前版本并记录状态。
+
+```text
+python scripts/dispatch.py self-update status
+python scripts/dispatch.py self-update check --force
+python scripts/dispatch.py self-update update --force
+python scripts/dispatch.py self-update disable
+python scripts/dispatch.py self-update enable
+python scripts/dispatch.py self-update rollback
+```
 
 - `check` 校验本版本的入口、依赖、工作流、模板和文件指纹，无法判定学术质量或软件可用性。`list` 列目录。`open` 查看某一入口原文。
 - `plan` 三种选法互斥。`--task` 根据简短的任务文本选择，`--workflow` 选择 full-paper、review-paper、submission、revision 的默认主责，`--skill` 依次指定编号或名称。`--read` 会额外附上所选入口全文，适合需要查阅时使用。`--offline` 和 `--read-only` 指定附加约束。`--language zh/en` 标注稿件语言。`--domain` 接受 general、biomed、cs、humanities。`--have` 可重复，运行 `plan --help` 查看材料标记。
