@@ -52,15 +52,15 @@
 
 ### 在 Codex 中安装
 
-在对话框发送下面这句话。根目录的 `SKILL.md` 是主控入口，内部的 `skills/` 由主控按需读取。
+在对话框粘贴下面的提示词。根目录的 `SKILL.md` 是唯一主控入口，`skills/`、`workflows/`、`shared/`、`references/`、`scripts/` 和 `assets/` 由主控按需读取，不需要分别安装。
 
 ~~~text
 请用 $skill-installer 从 GitHub 安装 sunjiale1119/research-writing。
 源路径为仓库根目录（--path .），安装名为 research-writing。
-只安装根目录这一个 Skill。
+只注册根目录中的主控 Skill，保留 skills/ 下的子 Skill 作为内部模块，不要逐个注册为顶层 Skill。
 ~~~
 
-安装后，在下一轮对话中输入 `$research-writing`，写明研究题目或附上已有材料。也可以先试一个局部任务。
+安装完成后重新开始一轮对话。推荐在第一次使用时输入 `$research-writing` 并写明研究题目或附上已有材料。之后也可以直接使用自然语言，主控会根据任务描述自动调度合适的子 Skill，不要求每次都写出 Skill 名称。
 
 > $research-writing 只润色下面这段英文摘要。逐句列出原文、改写和理由，保留数字、缩写和引文。
 
