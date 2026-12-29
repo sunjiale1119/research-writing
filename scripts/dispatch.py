@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 import citations
 import library as db
 import template
+import lifecycle
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry.yaml"
@@ -66,6 +67,7 @@ def entry(reg, key):
 
 
 def validate(reg):
+    lifecycle.validate_definition(reg)
     skills = reg["skills"]
     lock = db.load(inside("shared/sources.lock.json"))
     if set(skills) != set(lock) or len(skills) + 1 > min(50, reg["max_entries"]):
@@ -75,7 +77,8 @@ def validate(reg):
     files = db.load(inside("shared/files.json"))
     core = db.load(inside("shared/package.json"))
     actual = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
-              if p.is_file() and "__pycache__" not in p.parts and p.name.lower() == "skill.md"}
+              if p.is_file() and "__pycache__" not in p.parts and ".lifecycle" not in p.parts
+              and p.name.lower() == "skill.md"}
     expected = {"SKILL.md"} | {v["entry"] for v in skills.values()}
     if actual != expected or len(expected) != len(skills) + 1:
         raise ValueError(f"存在遗漏或多余的入口 {actual ^ expected}")
@@ -125,11 +128,13 @@ def validate(reg):
         for lang in ("zh","en"):
             for ext in ("tex","docx"):
                 inside(f"assets/templates/{kind}-{lang}.{ext}")
+    health = lifecycle.health(reg)
     return dict(status="ok",version=reg["version"],total_entries=len(actual),
                 tasks=len(skills)-len(uses),dependencies=len(uses),
                 workflows=len(reg["workflows"]),templates=8,
                 repositories=len({s["repo"] for s in lock.values()}),
-                verified_upstream_files=len(files),verified_local_files=len(core))
+                verified_upstream_files=len(files),verified_local_files=len(core),
+                lifecycle={"status":health["status"],"healthy":health["healthy"],"degraded":health["degraded"]})
 
 
 def plan(reg, args):
@@ -147,6 +152,7 @@ def plan(reg, args):
     result = router.suggest(reg, args.task or "", requested, args.offline, args.read_only,
                             args.domain, args.language, set(args.have or []), profile,
                             db.load(args.intent) if args.intent else None,workflow=wf)
+    result = lifecycle.apply_failover(result, reg)
     selected = result["steps"]
     if wf and not result.get("guide"):
         result["guide"] = reg["workflows"][wf]["entry"]
@@ -331,6 +337,27 @@ def arguments():
     handoff.add_argument("--task",help="仅在初次启动时传入用户原话")
     handoff.add_argument("--submit",nargs="+",type=Path,help="本步已完成的文件，路径相对项目目录")
     flow.add_argument("--read",action="store_true",help="只加载下一步的指令和依赖")
+    life = commands.add_parser("lifecycle", help="管理子 Skill 的版本、健康状态、故障转移和回滚")
+    life_commands = life.add_subparsers(dest="lifecycle_action", required=True)
+    for name, help_text in (("status", "查看生命周期状态"), ("health", "执行结构和依赖健康检查")):
+        sub = life_commands.add_parser(name, help=help_text)
+        sub.add_argument("--skill", action="append", help="可重复填写 Skill 编号或名称")
+        if name == "health":
+            sub.add_argument("--record", action="store_true", help="把健康结果写入生命周期状态")
+    fail = life_commands.add_parser("fail", help="停用异常入口，后续计划自动尝试备用入口")
+    fail.add_argument("--skill", required=True)
+    fail.add_argument("--reason", default="手动停用")
+    recover = life_commands.add_parser("recover", help="恢复入口并清除失败状态")
+    recover.add_argument("--skill", required=True)
+    update = life_commands.add_parser("update", help="检查或安装上游更新，失败时自动回滚")
+    update.add_argument("--skill", action="append", help="可重复填写 Skill 编号或名称，省略时检查全部入口")
+    update.add_argument("--source-dir", type=Path, help="本地上游仓库根目录，用于离线更新和测试")
+    update.add_argument("--ref", default="main", help="上游分支或标签，默认 main")
+    update.add_argument("--dry-run", action="store_true", help="只比较版本，不写入文件")
+    update.add_argument("--allow-dirty", action="store_true", help="允许当前 Git 工作区有未提交改动")
+    rollback = life_commands.add_parser("rollback", help="恢复最近一次或指定的版本快照")
+    rollback.add_argument("--release", help="版本快照 ID，省略时使用最近一次")
+    rollback.add_argument("--dry-run", action="store_true", help="只显示将要回滚的快照")
     p = commands.add_parser("plan", help="选择本次步骤，不改稿")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--skill", action="append", help="可重复，按次序填写编号或名称，手选时仍需核实前提")
@@ -409,11 +436,13 @@ def main():
     elif args.command == "progress":
         import progress
         value=progress.run(reg,args,ROOT,entry,digest)
+    elif args.command == "lifecycle":
+        value=lifecycle.cli(reg,args)
     else:
         with contextlib.redirect_stdout(io.StringIO()):
             value = run(reg, args)
     print(db.dump(value), end="")
-    return 3 if value.get("status") in ("needs-review","blocked","repair-required") else 0
+    return 3 if value.get("status") in ("needs-review","blocked","repair-required","degraded") else 0
 
 
 if __name__ == "__main__":

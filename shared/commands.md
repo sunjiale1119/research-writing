@@ -35,6 +35,17 @@ python scripts/dispatch.py plan --skill 30 --skill rw-claim-audit
 python scripts/dispatch.py open 14
 ```
 
+## Skill 生命周期
+
+```text
+python scripts/dispatch.py lifecycle health
+python scripts/dispatch.py lifecycle status
+python scripts/dispatch.py lifecycle update --skill 01 --dry-run
+python scripts/dispatch.py lifecycle rollback
+```
+
+`health` 检查入口文件、来源锁定、文件数、元数据和依赖。`fail` 会停用指定入口，下一次 `plan` 根据生命周期策略切换到健康备用入口。`update` 会创建快照并在更新后运行 `check`，失败会自动回滚。`recover` 清除停用状态。[生命周期说明](../references/lifecycle.md)
+
 - `check` 校验本版本的入口、依赖、工作流、模板和文件指纹，无法判定学术质量或软件可用性。`list` 列目录。`open` 查看某一入口原文。
 - `plan` 三种选法互斥。`--task` 根据简短的任务文本选择，`--workflow` 选择 full-paper、review-paper、submission、revision 的默认主责，`--skill` 依次指定编号或名称。`--read` 会额外附上所选入口全文，适合需要查阅时使用。`--offline` 和 `--read-only` 指定附加约束。`--language zh/en` 标注稿件语言。`--domain` 接受 general、biomed、cs、humanities。`--have` 可重复，运行 `plan --help` 查看材料标记。
 - `status=clarify` 表示本次没有可推荐的任务，结合前文判断。`executed=false` 说明只是候选。`--skill 45` 会被拒绝，43 自动关联 45。具体边界见 [调度规则](routing.md)。

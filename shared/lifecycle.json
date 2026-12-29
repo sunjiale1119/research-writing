@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "failure_threshold": 1,
+  "max_failover_hops": 2,
+  "fallbacks": {
+    "science-research-writing": [
+      "research-paper-writing",
+      "humanities-thesis"
+    ],
+    "research-paper-writing": [
+      "science-research-writing"
+    ],
+    "rw-statistics-audit": [
+      "manuscript-structure-auditor"
+    ],
+    "scientific-visualization": [
+      "figure-legend-writer"
+    ],
+    "figure-legend-writer": [
+      "scientific-visualization"
+    ],
+    "rw-claim-audit": [
+      "reference-checker"
+    ],
+    "reference-checker": [
+      "rw-claim-audit"
+    ],
+    "peer-review": [
+      "manuscript-structure-auditor"
+    ]
+  }
+}

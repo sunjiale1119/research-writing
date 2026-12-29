@@ -2,9 +2,9 @@
 
 **给一个研究题目，查文献、做分析、写出带图表的论文工作稿。** 也可以从 CSV、论文初稿或审稿意见开始，只完成你指定的部分。
 
-[安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [按题写作实测](#一句话成稿实测) · [两组 CSV 实测](#实际测试效果)
+[安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [按题写作实测](#一句话成稿实测) · [两组 CSV 实测](#实际测试效果)
 
-**v0.10.0**　1 个主控 · 45 个子入口 · 5 条工作流 · 8 套模板
+**v0.11.0**　1 个主控 · 45 个子入口 · 5 条工作流 · 8 套模板 · 生命周期管理
 
 ## 一句话成稿实测
 
@@ -150,6 +150,34 @@ python scripts/dispatch.py check
 
 **模板可以后选。** [8 套内置模板](assets/templates)覆盖原创研究与综述、中文与英文、Word 与 LaTeX 的全部组合。也可以上传期刊 Word 模板、LaTeX 工程、作者指南或 CSL 文件。复杂 Word 动态域和多文件 LaTeX 工程需在原生工具中复核。[期刊适配说明](references/adapt.md)
 
+## Skill 生命周期管理
+
+每个收录入口都有来源 Commit、入口指纹、文件指纹和许可证记录。运行下面的命令可以检查当前包和全部子 Skill。
+
+~~~bash
+python scripts/dispatch.py check
+python scripts/dispatch.py lifecycle health
+python scripts/dispatch.py lifecycle status
+~~~
+
+发现入口异常时，可以先停用它。主控在下一次 `plan` 中会从预先登记的兼容入口中选择备用 Skill，并在计划的 `failover` 字段记录原因。
+
+~~~bash
+python scripts/dispatch.py lifecycle fail --skill 32 --reason "统计入口暂不可用"
+python scripts/dispatch.py plan --task "检查论文的统计分析"
+python scripts/dispatch.py lifecycle recover --skill 32
+~~~
+
+更新命令支持上游 GitHub 仓库，也支持本地镜像。更新前会创建快照，更新后重新执行包检查。更新失败会自动恢复快照。
+
+~~~bash
+python scripts/dispatch.py lifecycle update --skill 32 --dry-run
+python scripts/dispatch.py lifecycle update --skill 32
+python scripts/dispatch.py lifecycle rollback
+~~~
+
+生命周期状态保存在被忽略的 `.lifecycle/` 目录中，不会进入论文项目或 Git 提交。[完整说明](references/lifecycle.md)
+
 ## 设计理念
 
 **保留完整写作方法，按任务选择合适的入口。** 项目从 25 个上游仓库收录专业技能。适合独立完成整篇论文的流程保留为主笔，擅长图注、核查或返修的技能按需加入。一份正文由一位主笔统筹，减少多套写作规则反复改动同一段的情况。
@@ -212,7 +240,7 @@ python -B docs/examples/science/data/verify.py
 <details>
 <summary><strong>查看 315 项功能检查与运行命令</strong></summary>
 
-在 Python 3.12 环境安装可选依赖并准备中文字体后，从仓库根目录执行。v0.10.0 通过 120 项调度、48 项扩展、10 组本地操作、24 项数据与证据检查、36 项统计绘图检查，以及 77 项按题写作与交接检查。这些测试覆盖程序行为，不能用来衡量学术质量。
+在 Python 3.12 环境安装可选依赖并准备中文字体后，从仓库根目录执行。v0.11.0 通过 120 项调度、48 项扩展、10 组本地操作、24 项数据与证据检查、36 项统计绘图检查、77 项按题写作与交接检查，以及 6 项生命周期测试。这些测试覆盖程序行为，不能用来衡量学术质量。
 
 ~~~bash
 python tests/routing_checks.py .
@@ -221,6 +249,7 @@ python tests/local_checks.py .
 python tests/regression07.py .
 python tests/regression08.py .
 python tests/regression09.py .
+python tests/regression10.py .
 ~~~
 
 两组公开数据另行复算。简历案例由四个分组的计数重新求解回归，织机案例按平衡设计公式复核交互和 HC3 检验。程序检查和数值复核的范围有限，研究设计、论文论证和投稿条件仍需研究者确认。

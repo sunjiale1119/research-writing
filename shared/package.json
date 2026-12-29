@@ -1,5 +1,5 @@
 {
-  "SKILL.md": "2c3305c1897f94173ebc5d226fc3af3081cbb4ef2655c3c17616c3702e3f805d",
+  "SKILL.md": "a3fd336cde45ff9871b50e8d4f5e7d759160e2deb0d02cab0988a5116b56e78d",
   "agents/openai.yaml": "491b88e594e2786b24ce879a82f9a04d5c4d9314a19adcfc9a142f6c562e8afd",
   "assets/example/claims.json": "6254f4941e7bb09e1a8f6b6bd29f3526e05df2bbad8702fa7ac90b307ebd7fe2",
   "assets/example/draft.md": "30df09faafc9eca237e717f3942559360629c065714b319c26cba8ba82d8108e",
@@ -20,12 +20,12 @@
   "references/citations.md": "e97ebfb29406bf1647f2f9429b8d5ebbbc7fb8548740c8ce135cb98a95a7fa58",
   "references/depth.md": "ef14f930c10f46dc62ac81520ae3674d604c26d0920c6a89f366d85d783f189b",
   "references/writing.md": "ee0358cb10d25685d9c731cd82dade3b9df785f774595b19feeeb58ad3669317",
-  "registry.yaml": "301560556423359b77edf631c865006e624dc501bd8147da261f1ad923a84276",
+  "registry.yaml": "67ec28f9f6ea51a3c956182e6ec61791a35c71e8962db4babd41e51dc19cb694",
   "scripts/acceptance.py": "ac1f6c750f7f7e9cee0037fa0e4f53e7c1320893694a9b9acad741e6c6a72d2f",
   "scripts/article.py": "e8ff39689fdf5aa1a3fae08217174fb71959d6ef4c12ba17cbe18cefa736d971",
   "scripts/citations.py": "0cbbf3e994a98c4b720310afbf00544c64084135c3b1178e79a086f9b9ea01a6",
   "scripts/depth.py": "c6686c5369357dc86cd23e1d849a644f60d1b6d91354e855117339571096468a",
-  "scripts/dispatch.py": "102764e1f00c47e2c357cbfd0cf4b69b63a96b1769bbc110ab65215f318247a9",
+  "scripts/dispatch.py": "47c0a474662d63ca5c4f6ec843b3113e8a096c0ae283b7cd01a2b284ccc59ea8",
   "scripts/evidence.py": "67e8402ac9eb63292bccf5e04d4165d3386ee7a72ced48067106e052a713293c",
   "scripts/figures.py": "953bb62b8e53a2a8f43e3b4643f4a03893cb1852b9e27d862a09d74ecad68c3d",
   "scripts/intent.py": "86d5a28c9a92c149ba8e72bd14d86837051665a2c464e3e92bda2c58343dc91f",
@@ -43,7 +43,7 @@
   "scripts/tables.py": "d5cac6175e2e9e4137ec4ef8112da906d65b1b27709712ea4099eb236e0c9532",
   "scripts/template.py": "9b807494f36d8ee077a8adb69c583f65226bd230ee67faf3a8fcc3ee1c222a2c",
   "shared/ATTRIBUTION.md": "277842a944675e1ef1c82b84039050107fc60be70a89eb5cc3eb87c2ebb9ab41",
-  "shared/commands.md": "70832d15ecb767c0b99563a244709cc4bb348d05416bea5f632f03e32c52cae9",
+  "shared/commands.md": "f8040fc7fa22305f8d1a7c955721ee6e62441cae801861b6f1c90adc7a8315ff",
   "shared/files.json": "3ef53576286b89b9b072f1fccc92c1bdc86272c0a0c3218b91de36a3f7f9b090",
   "shared/index.md": "16a77aaf568f075c849bb8401d48e5c379830d79518cbdf292f6a53a7cd0ebbc",
   "shared/intent.md": "20344ebb0c69ff5968d36604f706110615de4676660052be357a2e6e23166342",
@@ -54,5 +54,8 @@
   "workflows/full-paper.md": "89c621eb3d9638439e65ce830807a2bba98cb3bde78be1868c5ee1a3e0cb1daa",
   "workflows/review-paper.md": "5854701d6c76238a93559772953e4b70488391303f28a1ad9e6293dac06fd75e",
   "workflows/revision.md": "47ccf3aaabf93046334d7974f21c1e48a838318cdccfe72e0417bad14b1e0448",
-  "workflows/submission.md": "1bba0168810366d77944a4f75f2656157ffc22fd131e89ba0094a633b95a872d"
+  "workflows/submission.md": "1bba0168810366d77944a4f75f2656157ffc22fd131e89ba0094a633b95a872d",
+  "scripts/lifecycle.py": "de40470675b17c14e635a95d76527c0a5dfa8421b86b3e70936b2b5bdf11f048",
+  "shared/lifecycle.json": "1df2967aad2731e54704e853682ade7d4c4f3b404ab45c54a5c5ebbe6636beca",
+  "references/lifecycle.md": "281967c62ae78db5f43db565e7dd0a3796e692a0c9ea5c2f8e07ed0d12278e8c"
 }
