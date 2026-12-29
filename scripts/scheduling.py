@@ -101,6 +101,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         infer=len(papers)==1 and not data and not explicit_research and not re.search('叙述|范围综述|narrative',positive)
         inferred=next(iter(papers.values()))['structure'] if infer else ''
         review=sysrev or wanted_review or inferred in ('系统综述','综述')
+        depth.configure_length(plan, text, review=review, topic=False)
         if sysrev or inferred=='系统综述':lead=3
         elif review:lead=2 if c['language']!='en' else 22
         else:lead={'cs':5,'humanities':4}.get(c['domain'],1)

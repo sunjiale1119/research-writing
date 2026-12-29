@@ -5,6 +5,7 @@ import re
 import library as db
 
 GUIDE = 'references/depth.md'
+LENGTH_GUIDE = 'references/expansion.md'
 BRIEF = {
     '06': '研究问题深化。将主题落成相互竞争的解释，说明什么观察会改变判断。',
     '08': '从证据矩阵界定研究空白。对照已完成的最近工作，先确定能挑战结论的检验。',
@@ -30,7 +31,45 @@ def wants_review(text):
     return enabled
 
 
+def length_mode(text, *, review=False, topic=False):
+    """Choose a content expansion level without inventing a page target."""
+    s = text.lower()
+    if re.search(r'摘要|提纲|大纲|短文|简短|精简|压缩|限字|字以内|'
+                 r'\b(?:brief|concise|short|outline)\s+(?:paper|draft|report|version|summary)\b|'
+                 r'\babstract\s+(?:only|section)\b', s):
+        return 'compact'
+    if re.search(r'深入|深度|详细|充分展开|长稿|完整综述|deep|detailed|extended|long.form', s):
+        return 'extended'
+    if review or topic or re.search(r'完整(?:论文|全文|初稿)|整篇(?:论文|文章)|full paper|manuscript', s):
+        return 'moderate'
+    return 'compact'
+
+
+def configure_length(plan, text, *, review=False, topic=False):
+    mode = length_mode(text, review=review, topic=topic)
+    plan['draft_length'] = {
+        'mode': mode,
+        'guide': LENGTH_GUIDE,
+        'reason': {
+            'compact': '用户要求短交付或明确限字，保留必要证据和边界，不主动扩展。',
+            'moderate': '完整论文默认适度展开，补足概念、证据比较、限制和结论边界。',
+            'extended': '用户要求深入或长稿，在证据允许时增加框架、分类、比较、反例和实践建议。',
+        }[mode],
+    }
+    if LENGTH_GUIDE not in plan.get('guides', []):
+        plan.setdefault('guides', []).append(LENGTH_GUIDE)
+    note = {
+        'compact': '按短交付模式写作，不用重复背景增加篇幅。',
+        'moderate': '完整论文采用适度展开，优先补足概念、证据比较、限制和结论边界。',
+        'extended': '按深度展开，增加有证据支撑的框架、分类、比较、反例和实践建议，不用空泛重复扩充。',
+    }[mode]
+    if note not in plan.setdefault('notes', []):
+        plan['notes'].append(note)
+    return plan['draft_length']
+
+
 def configure(plan, text, *, topic):
+    configure_length(plan, text, review=True, topic=topic)
     opts = dict(guide=GUIDE, mode='checked' if topic else 'guided',
                 review=wants_review(text),
                 robustness='evidence' if re.search(
