@@ -66,5 +66,5 @@
   "shared/self-update.json": "010c2c33ec27103e3027d2b83277e7288bf5dbca3ea5567fbc10b20765b37d86",
   "workflows/research-report.md": "2196841f451f7d87c2d6a8922588f50f54350e4b08271aef0c25691d8b7f676a",
   "README.md": "610bc4c57f310b04076a404b4a4875b41cfbc588c2ab9a89a3890b18817358da",
-  "scripts/render_pdf.py": "4477de86d8fcaf006223012c03ba51a8ad979cd42599a828548d5f4624acf5f4"
+  "scripts/render_pdf.py": "7d86497b23ab8ae6da8f4dc7053dcadb2602dae4ae2c95eba2ae781a778bdaa6"
 }
