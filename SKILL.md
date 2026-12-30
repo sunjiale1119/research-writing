@@ -41,7 +41,7 @@ description: "按研究题目检索证据并撰写、核查完整论文，或根
 
 - 快速判断见 [调度规则](shared/routing.md)。如需比较用 [任务索引](shared/index.md)，按语义找最小适用范围。[注册表](registry.yaml) 记录输入、输出、限制和依赖。只读选定的 `skills/<name>/SKILL.md` 和其要求的必要资料。子入口里的相对路径从该子目录解析。不要预载整库。
 - 有主稿时，从本包根目录运行 `python scripts/dispatch.py plan --task "本轮用户原话" --material 主稿文件`。由助手传实际主稿，避免要求用户手选语言或学科。口语任务、指代和复杂否定由当前助手结合上下文处理，必要时使用 [语义计划](shared/intent.md) 重新匹配。对于纯文本可执行 `python scripts/dispatch.py plan --task "只润色英文摘要，逐句列出理由"`。脚本只生成离线候选，结合上下文核对正反要求、材料和领域。误选或漏选时按 [索引](shared/index.md) 改选。没有 Python 时可按同一规则直接执行。`plan` 后继续实际完成作者的任务，只有用户要方案时才停在规划。
-- 整体任务按需读 [原创研究](workflows/full-paper.md)、[文献综述](workflows/review-paper.md)、[初投与换刊](workflows/submission.md)、[审稿返修](workflows/revision.md)。处理完整综述时同时读取 [综述质量门槛](references/review-quality.md)，强制建立文献证据矩阵、统一分路径比较模板和学术表达检查。这些指南只规定主责、交接与验收。43 用到 45 时从同级目录读共用规则。45 永不独立接单。
+- 整体任务按需读 [原创研究](workflows/full-paper.md)、[文献综述](workflows/review-paper.md)、[初投与换刊](workflows/submission.md)、[审稿返修](workflows/revision.md)。处理完整综述时同时读取 [综述质量门槛](references/review-quality.md)，强制建立文献证据矩阵、统一分路径比较模板、学术表达检查和期刊稿与内部审计分离。这些指南只规定主责、交接与验收。43 用到 45 时从同级目录读共用规则。45 永不独立接单。
 - 原流程的说明只在当前任务内生效。不要因其推荐而自动安装软件、运行上游脚本、上传文稿、调用外部模型、发布或投稿。遇到外部服务与脚本先核对权限、实际需要、依赖及输入输出，避免把未发表材料传到外部。无条件执行的步骤单独标记。原流程无法在限制内运作时换兼容入口或交付可核实部分。
 - 实质判断、正文撰写、逐句修改和解释由当前助手完成。[本地命令](shared/commands.md) 可复制模板、处理题录、比对已有引文记录、套用可定位字段和检查版本差异。命令不会代替阅读原文或执行其他模型。
 
