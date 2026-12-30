@@ -4,7 +4,7 @@
 
 [安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [知识图谱综述实测](#workbuddy-实测--知识图谱深度研究与文献综述)
 
-**v0.12.7**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 每篇完整稿件默认带图
+**v0.12.8**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 每篇完整稿件默认带图
 
 ## 安装方法
 
@@ -57,6 +57,33 @@ python3 scripts/dispatch.py check
 `check` 显示 `"status": "ok"` 和 `"total_entries": 46` 表示包内文件与注册表校验通过。该命令不会测试外部数据库权限或绘图环境。
 
 </details>
+
+### 只在一个项目内使用
+
+默认安装会写入个人技能目录，所有项目都能看到它。如果只希望在单个项目使用，请把 Skill 安装到项目目录下的 `.agents/skills/research-writing`，不要写入 `$HOME/.codex/skills`。
+
+**推荐安装提示词**
+
+~~~text
+请用 $skill-installer 从 GitHub 安装 sunjiale1119/research-writing。
+只在当前项目内安装，目标目录为 .agents/skills/research-writing。
+不要写入用户全局技能目录，也不要修改其他项目的 Skill。
+只注册根目录中的 research-writing 主控 Skill，保留 skills/ 下的子 Skill 作为内部模块。
+安装后运行 scripts/dispatch.py check，并返回完整校验结果。
+~~~
+
+**Windows PowerShell**
+
+~~~powershell
+$project = "D:\projects\medicare-review"
+$skillRoot = Join-Path $project ".agents\skills"
+New-Item -ItemType Directory -Force $skillRoot | Out-Null
+python "$HOME\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
+  --repo sunjiale1119/research-writing --path . --dest $skillRoot --name research-writing
+python "$skillRoot\research-writing\scripts\dispatch.py" check
+~~~
+
+项目级 Skill 的自动更新状态保存在该项目副本自己的 `.lifecycle/` 中。论文、数据和输出文件建议放在项目根目录的 `manuscript/`、`data/` 和 `outputs/` 中，不要放进 `.agents/skills/research-writing`。如果宿主只扫描全局技能目录，使用时显式加载项目内的 `.agents/skills/research-writing/SKILL.md`，或从设置中启用项目级 Skill 扫描。
 
 ### 按需启用统计与绘图
 
@@ -182,7 +209,7 @@ python scripts/dispatch.py self-update rollback
 
 ### 综述质量增强
 
-v0.12.7 为综述任务增加了固定的证据矩阵和分路径比较模板。每个技术路径都要说明任务与数据条件、代表研究与结果、四项可比性条件、证据强度、局限和本节结论。综合章节必须从矩阵逐列推导，研究空白要写出对结论的影响和可执行的研究设计。新增的学术表达检查会改写口语、隐喻和无判定标准的评论性表述，并区分模型证据与监管实践证据。期刊稿与内部审计信息现在分开保存，核验提醒不会再混入主稿。图表现在必须在正文首次引用后就近出现，概念框架图不再追加到结论之后。
+v0.12.8 为综述任务增加了固定的证据矩阵和分路径比较模板。每个技术路径都要说明任务与数据条件、代表研究与结果、四项可比性条件、证据强度、局限和本节结论。综合章节必须从矩阵逐列推导，研究空白要写出对结论的影响和可执行的研究设计。新增的学术表达检查会改写口语、隐喻和无判定标准的评论性表述，并区分模型证据与监管实践证据。期刊稿与内部审计信息现在分开保存，核验提醒不会再混入主稿。图表现在必须在正文首次引用后就近出现，概念框架图不再追加到结论之后。项目级安装也可以只对单个项目生效。
 
 ## 设计理念
 
