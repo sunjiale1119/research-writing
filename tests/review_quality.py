@@ -22,7 +22,7 @@ def main():
     for marker in ("综述质量门槛", "分路径必须同构", "综合必须回到问题"):
         assert marker in workflow, marker
     registry = json.loads((ROOT / "registry.yaml").read_text(encoding="utf-8"))
-    assert registry["version"] == "0.12.8"
+    assert registry["version"] == "0.12.9"
     print(json.dumps({"passed": len(required_quality) + 3,
                       "checks": ["review quality reference", "review workflow routing", "version"]},
                      ensure_ascii=False, indent=2))

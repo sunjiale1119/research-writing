@@ -17,7 +17,8 @@ python scripts/dispatch.py progress --project ../paper --submit refs/library/lib
 - 06、08、07、41 的交接格式见[五项交接](../references/depth.md)。12 后用 08 确立证据缺口和检验条件，再由 07 提交主结果与反例或实算表。41 紧接主笔，有必须修改的意见时保留旧稿并自动回到原主笔。不得跳过复审。
 - 完成题录身份核查后，11 先交阅读记录。可复算的测量表放在项目下的 data/，作为本步后续文件显式提交。仅有题录、阅读卡或证据矩阵时不提交观测表，自动跳过有条件的定量环节。
 - 12 交证据矩阵。定量项目按原表运行 run data，附每张原表的 trace.json 和分析结果，必要时另附计算脚本。21 交图和依据，20 交图注。程序不会主动执行附件中的代码。
-- 主笔先交可编辑定稿，再交带引用键的 Markdown 主稿。如主稿本身即定稿，只提交一次。26、32 分别交 JSON，包含定稿的 SHA-256 字段 document_hash、非空的 findings 和结论 status。核实无阻断才写 pass。
+- 主笔先交可编辑定稿，再交带引用键的 Markdown 主稿。如主稿本身即定稿，只提交一次。
+- 完整论文、综述、调研报告和数据论文在未指定格式时，默认再交 `manuscript.docx` 与从同一主稿生成的 `manuscript.pdf`。Word 先作为可编辑定稿，PDF 再渲染并逐页检查。可运行 `python scripts/render_pdf.py manuscript.docx --output manuscript.pdf`，命令会写出输入和输出指纹。渲染失败时保留 Word、记录错误并标记待渲染，不能把 PDF 缺失隐藏在“已交付”状态中。26、32 分别交 JSON，包含定稿的 SHA-256 字段 document_hash、非空的 findings 和结论 status。核实无阻断才写 pass。
 - 31 提交与定稿绑定的论断核查 JSON 及逐处阅读记录。程序重跑 31 的 gate，并将 Markdown 原稿与项目文献库、阅读记录交叉匹配。证据文件用相对核查表的本地路径。遇到资料不足、哈希变化或未通过，先报告实际问题。修订交过的成果时用独立版本目录，复用经核对的上游材料，重跑受影响的核查。
 - progress.json 保留顺序、文件、时间和指纹。handed-off 仅表示文件已按序交接并通过适用的本地检查。文献检索、阅读、写作及审查由宿主按指令完成，脚本不验证每句话的学术真伪。
 - 最终回复必须附 Skill 使用清单。优先复制 `progress` 返回的 `skill_usage.used`，再补充实际读取但尚未交接的入口。`skill_usage.planned_not_run` 和 `skill_usage.skipped` 要分别列出，不能把计划步骤写成已使用。短任务没有 progress 文件时，按实际读取的 `skills/<name>/SKILL.md` 和完成的本地操作人工填写。
