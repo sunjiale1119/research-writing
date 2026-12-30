@@ -1,52 +1,10 @@
 # Research Writing Skill
 
-**给一个研究题目，查文献、做分析、写出带图表的论文工作稿。** 也可以从 CSV、论文初稿或审稿意见开始，只完成你指定的部分。
+**你可以给它一个研究题目、一张 CSV，或者一篇还没写完的论文。** 它会帮你把问题理清、证据找齐、正文写出来，再把引用、统计和结构逐项检查一遍。你也可以只让它做其中一步。
 
-[安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [按题写作实测](#一句话成稿实测) · [两组 CSV 实测](#实际测试效果)
+[安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [知识图谱综述实测](#workbuddy-实测--知识图谱深度研究与文献综述)
 
 **v0.12.1**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 适度展开成稿
-
-## 一句话成稿实测
-
-本次只给主控一句话，没有上传数据、文献或提纲，也没有指定子 Skill。
-
-> 你以大模型科学能力评测这个为题写一篇论文，用那个skill
-
-主控从题目开始安排检索。助手把选题收窄到一个可检验的问题，**用一半任务为每个模型挑选执行框架，能否提高另一半任务的通过率？** 找到公开逐题成绩后，流程启用了统计核查、绘图和图注步骤。
-
-<p align="center"><a href="docs/examples/science/paper.pdf"><img src="docs/examples/science/page-1.png" width="24%" alt="第 1 页，研究问题与摘要"></a> <a href="docs/examples/science/paper.pdf"><img src="docs/examples/science/page-3.png" width="24%" alt="第 3 页，组合计数与留出期望的推导"></a> <a href="docs/examples/science/paper.pdf"><img src="docs/examples/science/page-5.png" width="24%" alt="第 5 页，试做与留出成绩及反例"></a> <a href="docs/examples/science/paper.pdf"><img src="docs/examples/science/page-8.png" width="24%" alt="第 8 页，补充对照、模拟分布与限制"></a></p>
-
-**[阅读 10 页论文](docs/examples/science/paper.pdf)** · [下载 Word](docs/examples/science/paper.docx) · [在线读全文](docs/examples/science/paper.md) · [两版对比报告](docs/examples/science/comparison.pdf) · [数据和复算方法](docs/examples/science/README.md)
-
-| 这次实际完成了什么 | 可核对的记录 |
-| --- | --- |
-| 15 个不同子 Skill，17 次交接 | [完整调用顺序](docs/examples/science/run.json)含主笔重写和模拟复审 |
-| 1,440 个逐题配对，3 图、5 表 | [计算复现 19 × 45，科学编程 9 × 65](docs/examples/science/data/pairs.csv) |
-| 1 轮退修，5 条意见 | [逐条对照原句和改稿](docs/examples/science/review/README.md) |
-| 12 条参考文献，13 处引用，95 条核查记录 | [文献库](docs/examples/science/references.bib) · [引文定位](docs/examples/science/review/citations.json) · [论断核查表](docs/examples/science/review/claims.csv) |
-
-### 退修改变了什么
-
-初稿把看完整套题后才知道的较优框架当作参照。模拟审稿追问，研究者在做剩余任务之前，怎么知道该选哪个框架？主笔补做了一个公平的比较。两种方法都只能看试做成绩，一种为每个模型配置分别选框架，另一种把所有配置的成绩加起来，统一选一套。
-
-**这次补做的比较显示，换一批配置，结论会反转。** 在计算复现任务中，沿用上次论文的 7 个配置，分别选择平均高出 **1.94 个百分点**。扩大到全部 19 个配置，反而低了 **1.83 个百分点**。[查看六组精确对照](docs/examples/science/data/comparison.csv)
-
-<details>
-<summary><strong>查看 v0.10 的五项改动和本次调度顺序</strong></summary>
-
-| 写作环节 | 这次怎么做 |
-| --- | --- |
-| 06 深化问题 | 写下两种竞争解释，以及什么结果会削弱各自的判断。[研究问题](docs/examples/science/question.json) |
-| 08 定位文献空白 | 在 09、27、30、11、12 完成检索、整理、核验和阅读后，对照三项相关工作，区分恢复榜单排名与预测余下任务的胜者。[研究设计](docs/examples/science/gap.json) |
-| 07 检验稳健性 | 改变校准题量、平局处理和模型样本，逐一删除题目或配置。[统计复核](docs/examples/science/review/statistics.json) |
-| 07 评估贡献 | 结合反例缩小主张，限定到已观测的任务和模型。由 21 制图、20 写图注、01 统稿。[贡献与边界](docs/examples/science/contribution.json) |
-| 41 模拟审稿 | 41 退回 01 改稿，41 复审通过后，26 查结构、32 查统计、31 查论断与引文。 |
-
-[研究深度与交接要求](references/depth.md) · [按题写作命令](shared/commands.md#按题写作)
-
-</details>
-
-本次复用了已知的 [CORE-Bench Hard](https://hal.cs.princeton.edu/corebench_hard) 和 [SciCode](https://hal.cs.princeton.edu/scicode) 公开基准，重新取数并做探索性分析，未重新运行参评模型。助手了解旧稿，也承担了本次写作与模拟审稿。结果仅展示一次实际运行，尚未经独立同行评审。
 
 ## 安装方法
 
@@ -117,7 +75,7 @@ python scripts/dispatch.py check
 
 > $research-writing 以城市热岛与夜间用电为题写一篇中文论文。说明哪些结论有数据支持，哪些还需要验证。
 
-助手先明确问题，再检索和阅读允许使用的材料。证据齐备后，主笔写出初稿。模拟审稿提出必须修改的问题时，调度器将任务退回主笔，保留初稿，逐条复审新版。没有可核查的测量表时，流程会跳过依赖数据的计算与作图。也可以明确要求“只写提纲”“不联网”或“跳过模拟审稿”。[一次实际交接](docs/examples/science/run.json)
+助手先明确问题，再检索和阅读允许使用的材料。证据齐备后，主笔写出初稿。模拟审稿提出必须修改的问题时，调度器将任务退回主笔，保留初稿，逐条复审新版。没有可核查的测量表时，流程会跳过依赖数据的计算与作图。你也可以直接说“只写提纲”“不联网”或“跳过模拟审稿”。
 
 ### 论文展开程度
 
@@ -125,7 +83,7 @@ python scripts/dispatch.py check
 
 ### 调研报告与文献综述
 
-宽泛主题会先进入任务简报阶段。主控会询问研究方向、综述或报告类型、深度与篇幅、文献时间范围、数据库和来源限制、目标读者及输出格式。回答完成后才开始检索和写作。[任务简报](references/research-brief.md) · [调研报告流程](workflows/research-report.md)
+如果你只说“帮我做一个知识图谱综述”，主控不会直接猜。它会先问你想研究哪个方向、写成什么类型、做到什么深度、看哪些年份和资料，以及最后给谁使用。你回答清楚后，它才开始检索和写作。[任务简报](references/research-brief.md) · [调研报告流程](workflows/research-report.md)
 
 ### 已有实验数据
 
@@ -231,63 +189,35 @@ python scripts/dispatch.py self-update rollback
 
 ## 实际测试效果
 
-<p align="center"><a href="docs/examples/weaving/paper.pdf"><img src="docs/examples/weaving/page-1.png" width="24%" alt="论文第 1 页，摘要、引言、数据与方法"></a> <a href="docs/examples/weaving/paper.pdf"><img src="docs/examples/weaving/page-2.png" width="24%" alt="论文第 2 页，分组统计表和 54 个原始观测点"></a> <a href="docs/examples/weaving/paper.pdf"><img src="docs/examples/weaving/page-3.png" width="24%" alt="论文第 3 页，交互检验、分层比较和置信区间图"></a> <a href="docs/examples/weaving/paper.pdf"><img src="docs/examples/weaving/page-4.png" width="24%" alt="论文第 4 页，讨论、结论、声明及参考文献"></a></p>
+### WorkBuddy 实测 · 知识图谱深度研究与文献综述
 
-上图为 54 条织机记录的实测稿。对比[只提供 CSV 的两页结果稿](docs/examples/weaving/results.pdf)与[补查资料后的四页论文](docs/examples/weaving/paper.pdf)，可以看到哪些内容来自计算，哪些需要研究背景和文献支持。
+这次我们没有给它现成提纲，也没有指定某个子 Skill。WorkBuddy 使用 **DeepSeekV4.1-Flash-1214**，只收到用户的一句话：
 
-除[按题写作实测](#一句话成稿实测)外，下面两组公开数据各跑两次。第一次只给 CSV 和分析参数，第二次补查字段定义、实验背景和方法文献。两篇完整工作稿各有 **2 张科研图、2 张可编辑表格**，并包含摘要、引言、方法、结果、讨论、结论和参考文献。
+> 帮我做一个关于知识图谱的主题的深度研究/文献综述。
 
-| 案例 | 只给 CSV | 补查资料后 | 可检查的写作输入 |
-| --- | --- | --- | --- |
-| 劳动经济学 · 4,870 份虚构简历 | [两页结果稿](docs/examples/resumes/results.pdf) | [四页论文](docs/examples/resumes/paper.pdf) | [字段标签](docs/examples/resumes/labels.json) · [文稿与数值引用](docs/examples/resumes/paper.json) |
-| 纺织工程 · 54 条织机记录 | [两页结果稿](docs/examples/weaving/results.pdf) | [四页论文](docs/examples/weaving/paper.pdf) | [字段标签](docs/examples/weaving/labels.json) · [文稿与数值引用](docs/examples/weaving/paper.json) |
+它先停下来询问研究方向、稿型、深度与篇幅、时间范围、来源范围、目标读者和输出格式。信息补齐后，才开始检索、整理证据和写作，最后按下面的交接链完成核查：
 
-### 案例一 · 如何处理复算值与原论文不一致的情况？
+`06 → 10 → 27 → 30 → 11 → 12 → 08 → 07 → 22 → 41 → 26 → 31`
 
-按[数据字典](https://cran.r-project.org/web/packages/AER/refman/AER.html#topic+ResumeNames)，两组姓名传递不同的族裔信号，观察结局为雇主回电。两组各有 2,435 份简历，分别收到 235 次和 157 次回电。回电率为 **9.65% 和 6.45%，相差 3.20 个百分点**。
+| 项目 | 本次结果 |
+| --- | --- |
+| 研究题目 | 知识图谱在科技情报场景中的研究与应用：2023—2026 年文献综述 |
+| 论文规模 | 18 页，正文约 9,700 汉字，表内文字另计 |
+| 论证主线 | 情报工作转向态势感知、技术识别和知识服务，进一步检验图谱与大模型的互补边界 |
+| 文章结构 | 摘要、引言、概念框架、文献范围、五类情报环节、反例检验、研究地图、研究空白、结论和参考文献 |
+| 图表 | 2 幅图和 3 张表，包含情报链条分析框架、研究地图和证据结构表 |
+| 文献库 | 53 条题录，41 条取得全文，17 条题录信息完成勘误 |
+| 参考文献 | 41 条被引文献，按出现顺序编号，采用 GB/T 7714 风格 |
+| 文件交付 | `manuscript.docx`、`manuscript-preview.pdf`、`manuscript.md`，以及审查记录 JSON 文件 |
 
-<img src="docs/examples/resumes/callback-rates.png" width="720" alt="分组回电率及 Wilson 95% 置信区间。波士顿为 11.63% 与 7.76%，芝加哥为 8.06% 与 5.40%。">
+跑完以后，我们又检查了它有没有把证据、引用和修改过程交代清楚。结果如下：
 
-单看波士顿，按原始计数计算，`(126 − 84) / 1,083 × 100` 得 **3.88 个百分点**。[原论文表 1](https://jenni.uchicago.edu/econ341/readings/Bertrand_Mullainathan_2004_AER_v94_n4.pdf#page=7)的差值栏列出 **4.05**。工作稿保留两个数字和计算依据，注明原因待核。由于同一招聘广告可能对应多份简历，公开表又缺少广告编号，图示区间未按广告聚类校正。
+- 6 条模拟评审意见覆盖方法、证据和结论边界，4 条已处理，2 条保留为作者明确说明的限制。
+- 结构诊断发现 1 条 major 和 3 条 minor，均有位置锚点，没有阻塞问题。
+- 72 条论断均标记为 VERIFIED，并绑定 41 份 PDF 或 HTML 的原文快照和 SHA-256 校验值。
+- 78+1 处文献关联均标记为直接支持，没有未解析引用、疑似缺引或孤立证据。
 
-### 案例二 · 整体交互能说明某一档材料更好吗？
-
-[织机数据](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/warpbreaks.html)包含两类羊毛和三档张力，每个组合 9 条记录。按 A 类减 B 类计算，低、中、高张力的平均断经次数分别相差 **16.33、−4.78、5.78 次**。
-
-<img src="docs/examples/weaving/mean-differences.png" width="720" alt="低、中、高张力下 A 类减 B 类的均值差和逐档 Welch 95% 区间，低张力的未校正区间不跨零。">
-
-整体交互检验 p = 0.0210，采用 HC3 稳健协方差后 p = 0.0423。图中显示的是未经多重校正的逐档区间。三个档位一起做 Holm 校正后，最小 p 值为 **0.103**。因此，论文可以讨论组间差距随张力变化的模式，尚不能据此推荐某一档的材料。
-
-两例的推断都以逐行独立为工作假设，交付状态均为 `needs-review`。第二例还需确认不同组合是否复用同一织机。配对、重复测量或聚类数据应另选匹配设计的模型。当前内置模型面向两组和至多一个分类分层因素。
-
-### 自己跑一次
-
-最新的论文案例可以[离线复核两版结果](docs/examples/science/README.md#一条命令离线核对)。以下命令只需要 Python 标准库，在仓库根目录运行。
-
-~~~bash
-python -B docs/examples/science/data/verify.py
-~~~
-
-[按步骤复现两组实测](docs/examples/README.md)可生成 Word、360 dpi PNG、SVG、图源数据和统计记录。示例使用已核对的论文正文，脚本重新计算并绑定数值。换成自己的数据时，需要根据新研究的证据重新撰写。
-
-<details>
-<summary><strong>查看自动化检查与运行命令</strong></summary>
-
-在 Python 3.12 环境安装可选依赖并准备中文字体后，从仓库根目录执行。v0.12.1 通过 120 项调度、48 项扩展、10 组本地操作、24 项数据与证据检查、36 项统计绘图检查、77 项按题写作与交接检查，并新增自动更新的关闭、更新、回滚测试和调研报告与综述的澄清测试。这些测试覆盖程序行为，不能用来衡量学术质量。
-
-~~~bash
-python tests/routing_checks.py .
-python tests/extended.py .
-python tests/local_checks.py .
-python tests/regression07.py .
-python tests/regression08.py .
-python tests/regression09.py .
-python tests/regression10.py .
-~~~
-
-两组公开数据另行复算。简历案例由四个分组的计数重新求解回归，织机案例按平衡设计公式复核交互和 HC3 检验。程序检查和数值复核的范围有限，研究设计、论文论证和投稿条件仍需研究者确认。
-
-</details>
+这次测试也保留了两条下一版修订项，没有把它们藏起来。第 9.1 节应把“41 条全文证据”改为“53 条库内文献，其中 41 条为全文”。表 1 的六行主题与第 2.1 节五个情报环节并非完全一一对应，需要补充表注说明交叉主题关系。上述文件属于 WorkBuddy 本地测试产物，未复制进本仓库。
 
 ## 数据与来源
 
