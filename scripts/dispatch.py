@@ -69,6 +69,27 @@ def entry(reg, key):
     return f, raw
 
 
+def planned_skill_manifest(reg, steps):
+    """Expose routed candidates without presenting them as executed Skills."""
+    planned=[]; seen=set()
+    for step in steps:
+        for key, role in [(step.get('skill'),'主责入口'),
+                          *[(dependency,'共享依赖') for dependency in step.get('requires',[])]]:
+            if key in reg['skills'] and key not in seen:
+                spec=reg['skills'][key]
+                planned.append(dict(status='计划未执行',id=spec['id'],skill=key,name=spec['name'],
+                                    entry=spec['entry'],role=role,step_id=str(step['id'])))
+                seen.add(key)
+    return {
+        'controller': {'status':'已使用','skill':'research-writing','name':'Research Writing',
+                       'entry':'SKILL.md','role':'主控入口'},
+        'used': [],
+        'planned_not_run': planned,
+        'skipped': [],
+        'note':'plan 只生成候选步骤。实际使用情况要在最终回复中依据读取记录、交接文件或 skill_usage.used 填写。',
+    }
+
+
 def validate(reg):
     lifecycle.validate_definition(reg)
     skills = reg["skills"]
@@ -165,6 +186,7 @@ def plan(reg, args):
             if key not in loaded:
                 _, loaded[key] = entry(reg,key)
     result["read_order"] = [reg["skills"][key]["entry"] for key in loaded]
+    result["skill_usage"] = planned_skill_manifest(reg, selected)
     if args.read:
         result["instructions"] = loaded
     return result

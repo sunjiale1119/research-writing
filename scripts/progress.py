@@ -43,6 +43,65 @@ def writer_files(history, writer):
     return docs[0], next((x for x in docs if x['path'].lower().endswith('.md')),None)
 
 
+def skill_manifest(reg, plan, history, skipped=(), rounds=()):
+    """Describe actual Skill use separately from the routed plan."""
+    records=list(history)
+    for item in rounds:
+        for key in ('draft','review'):
+            value=item.get(key)
+            if value and value not in records:
+                records.append(value)
+    steps={str(step['id']):step for step in plan.get('steps',[])}
+
+    def row(key, status, role, step_id=None, evidence=()):
+        spec=reg['skills'][key]
+        result=dict(status=status,id=spec['id'],skill=key,name=spec['name'],entry=spec['entry'],role=role)
+        if step_id is not None:
+            result['step_id']=str(step_id)
+        if evidence:
+            result['evidence']=list(dict.fromkeys(evidence))
+        return result
+
+    def add(target, seen, key, status, role, step_id=None, evidence=()):
+        if key in reg['skills'] and key not in seen:
+            target.append(row(key,status,role,step_id,evidence))
+            seen.add(key)
+
+    used=[]; used_keys=set()
+    for item in records:
+        step=steps.get(str(item.get('id')), {})
+        key=item.get('skill') or step.get('skill')
+        evidence=[f['path'] for f in item.get('files',[]) if f.get('path')]
+        if key:
+            add(used,used_keys,key,'已完成','主责入口',item.get('id'),evidence)
+        for dependency in step.get('requires',[]):
+            add(used,used_keys,dependency,'已完成','共享依赖',item.get('id'),evidence)
+
+    skipped_ids={str(value) for value in skipped}
+    skipped_rows=[]; skipped_keys=set()
+    planned_rows=[]; planned_keys=set()
+    completed_ids={str(item.get('id')) for item in records}
+    for step in plan.get('steps',[]):
+        step_id=str(step['id'])
+        key=step.get('skill')
+        if step_id in skipped_ids:
+            add(skipped_rows,skipped_keys,key,'条件跳过','主责入口',step_id)
+            for dependency in step.get('requires',[]):
+                add(skipped_rows,skipped_keys,dependency,'条件跳过','共享依赖',step_id)
+        elif step_id not in completed_ids:
+            add(planned_rows,planned_keys,key,'计划未执行','主责入口',step_id)
+            for dependency in step.get('requires',[]):
+                add(planned_rows,planned_keys,dependency,'计划未执行','共享依赖',step_id)
+    return {
+        'controller': {'status':'已使用','skill':'research-writing','name':'Research Writing',
+                       'entry':'SKILL.md','role':'主控入口'},
+        'used': used,
+        'planned_not_run': planned_rows,
+        'skipped': skipped_rows,
+        'note':'used 只记录实际完成交接或已记录的入口。plan 中的候选步骤不会自动计入 used。',
+    }
+
+
 def verify(base, root, step, files, history, writer, digest):
     """Inspect handoff types. Only 31 invokes a fixed, pinned local validator."""
     n=step['id']
@@ -210,6 +269,7 @@ def run(reg, args, root, entry, digest):
                 writer=writer,completed=finished,skipped=skipped,next=current,
                 scope='主控选派并核对交接文件。检索、执笔和学术判断由宿主完成。')
     result['review_rounds']=len(rounds)
+    result['skill_usage']=skill_manifest(reg,plan,history,skipped,rounds)
     if current and revision and current['id'] in (writer,'41'):
         result['revision']={'pending':revision['pending'],'report':rounds[-1]['review']['files'][0]['path']}
     if current:
@@ -222,7 +282,7 @@ def run(reg, args, root, entry, digest):
         if args.read:result['instructions']=loaded
     if args.task or args.submit:
         if args.task:base.mkdir(parents=True,exist_ok=False)
-        state.update({k:result[k] for k in ('status','writer','skipped')})
+        state.update({k:result[k] for k in ('status','writer','skipped','skill_usage')})
         import tempfile
         with tempfile.NamedTemporaryFile('w',dir=base,delete=False,encoding='utf8') as f:
             f.write(db.dump(state))
