@@ -20,8 +20,8 @@
   "references/citations.md": "e97ebfb29406bf1647f2f9429b8d5ebbbc7fb8548740c8ce135cb98a95a7fa58",
   "references/depth.md": "ef14f930c10f46dc62ac81520ae3674d604c26d0920c6a89f366d85d783f189b",
   "references/writing.md": "16975393850b25aaee3507e225dbb6c7effffa33e936e11e603dca68bcd470fc",
-  "references/review-quality.md": "3261a3108c31e6bc44fd0fc9e20b9dfb5a04331b9e19cb100bf2f9101ad3c5ec",
-  "registry.yaml": "5c383892715ba9c65e7a15696c1ef960f4ba842eb0386ab7a04381eb2876578f",
+  "references/review-quality.md": "4b3c6701313d2dea1db31488bc36e6697391e20a51518ef89b1835787ecf8c9e",
+  "registry.yaml": "d723806f49e7cf2c3da2d4893489ecac188677a75ea8505a5f496a1867f3ccd6",
   "scripts/acceptance.py": "ac1f6c750f7f7e9cee0037fa0e4f53e7c1320893694a9b9acad741e6c6a72d2f",
   "scripts/article.py": "e8ff39689fdf5aa1a3fae08217174fb71959d6ef4c12ba17cbe18cefa736d971",
   "scripts/citations.py": "0cbbf3e994a98c4b720310afbf00544c64084135c3b1178e79a086f9b9ea01a6",
@@ -53,7 +53,7 @@
   "shared/sources.lock.json": "f5a443109080aeb49b60910c7dfeb37f570b253e65fda26340963128c36cceb0",
   "workflows/data-paper.md": "37d634aa29485b5cbb670256036c9ebadd59ab0c4f19cebc998d6bfe1c8114af",
   "workflows/full-paper.md": "81375bda15802ec34b0b2b8ea6458f6ebf073e10c5efe98635e67290f4d05a28",
-  "workflows/review-paper.md": "7e707bcbd6ce1781b2c21cc61b8809e7474902b43db559fefac6c9638d4a8ee9",
+  "workflows/review-paper.md": "974c7d370e14cf4c795983c7b93fc82bc1a2bcd52f13ef9d50223fb3c8b036c5",
   "workflows/revision.md": "47ccf3aaabf93046334d7974f21c1e48a838318cdccfe72e0417bad14b1e0448",
   "workflows/submission.md": "1bba0168810366d77944a4f75f2656157ffc22fd131e89ba0094a633b95a872d",
   "scripts/lifecycle.py": "de40470675b17c14e635a95d76527c0a5dfa8421b86b3e70936b2b5bdf11f048",
@@ -65,5 +65,5 @@
   "scripts/self_update.py": "8f39e195a4c0c23cb170d9e1956735cf9e52a1851a4c81a2ab5c41cafe9b6bba",
   "shared/self-update.json": "010c2c33ec27103e3027d2b83277e7288bf5dbca3ea5567fbc10b20765b37d86",
   "workflows/research-report.md": "0cc3437102129f95de32da144eb6bfc83b40899a19fdac56c8ab7103efe4465f",
-  "README.md": "a4ba79c4b63df116d68af69d3b92262fd78172f9f3ab13a2a3d5c57f24bae9b1"
+  "README.md": "ef7b8a9056747ae48881da2efe1189baf4b1969e574cb13f9871ce71448422a0"
 }
