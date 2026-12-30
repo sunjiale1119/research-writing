@@ -41,6 +41,14 @@ def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
     plan.update(workflow=key,guide=guide,guides=[guide])
     info=plan['topic_plan']=dict(topic=topic,writer=f'{lead:02}',source='public',
                                  conditional=[],deliverable='new_manuscript')
+    figure_required=not deny_fig and not ctx['read_only']
+    plan['figure_policy']={
+        'required':figure_required,
+        'minimum':1 if figure_required else 0,
+        'mode':'evidence_or_conceptual',
+        'exception':'用户明确禁图或当前任务只读' if not figure_required else None,
+        'instruction':'完整稿件至少交一幅有证据来源的图及图注。没有原始数值时使用概念框架、证据地图、时间线或流程图，不填造数值。'
+    }
     plan['notes']=[s for s in plan['notes'] if not s.startswith(('没有明确对应','缺阅读记录时'))]
     if ctx['deferred'] or c['offline'] or c['search_strategy_only'] or re.search(
             r'(?:不|别|禁止|勿|跳过|只用|仅用|不要|无需).{0,6}(?:检索|外搜|查找|搜索|查文献|查资料|公开资料|联网|上网|附件|我给|我的|本地)|'
@@ -55,10 +63,10 @@ def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
         return [6]
     opts=depth.configure(plan,text,topic=True)
     order=[6,10 if 10 in ids else 9,27,30,11,12,8,7]
-    if not deny_fig and not re.search(r'纯文字|不要图|不出图|不需要图|不作图|不配图|无图|仅文字|text.only|'
-                                      r'(?:不|禁止|无需|别).{0,4}(?:统计分析|数据分析|做统计|定量分析)',text):
+    if figure_required:
         order.extend([21,20])
-        info['conditional'].extend(['21','20'])
+    else:
+        plan['notes'].append('本轮明确禁图或处于只读范围，交付中记录未生成图表的原因。')
     order.append(lead)
     if opts["review"]:order.append(41)
     for n,term in [(26,'结构'),(32,'统计|数字'),(31,'证据|原文|论断|引文')]:
@@ -94,10 +102,18 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     refs=bool(re.search(r'核[查对实验]|检查|是否|verify|check',positive) and
         re.search(r'(?:主张|论断|推论|说法).{0,10}(?:原文|支持|依据|证据)|(?:原文|证据).{0,10}(?:支持|论断|主张)|核查(?:主张|论断)|claim.support',positive))
     want_fig=bool(re.search(r'绘图|画图|作图|制图|配图|带有?图|画.{0,4}张图|画.{0,5}(?:折线|散点|柱状|分布|比较|统计)图|数据可视化|(?:带|含|附|有|生成|绘制).{0,6}(?:图表|插图|科研图|统计图|图形)|plot|figures?',positive))
-    deny_fig=bool(re.search(r'(?:不|禁止|无需|跳过|别|without|no ).{0,5}(?:带图|带有图|画图|图表|绘图|制图|作图|插图|配图|出图|绘制|plot|figures?)',text))
+    deny_fig=bool(re.search(r'(?:不|禁止|无需|跳过|别|without|no ).{0,5}(?:图|带图|带有图|画图|图表|绘图|制图|作图|插图|配图|出图|绘制|plot|figures?)|纯文字|仅文字|text\.only',text,re.I))
     want_model=bool(re.search('高级统计|回归|模型拟合|交互作用|方差分析|置信区间|高级分析|logistic|anova|regression',positive))
     deny_model=bool(re.search(r'(?:不|禁止|无需|别|跳过).{0,5}(?:推断|建模|模型|回归|检验|统计)|(?:只|仅)(?:做|要)?描述',text))
-    draw=data and want_fig and not deny_fig and not ctx['read_only']
+    figure_required=bool((full or want_fig) and not deny_fig and not ctx['read_only'])
+    draw=data and figure_required
+    plan['figure_policy']={
+        'required':figure_required,
+        'minimum':1 if figure_required else 0,
+        'mode':'data' if data else 'evidence_or_conceptual',
+        'exception':'用户明确禁图、当前任务只读或仅局部交付' if not figure_required else None,
+        'instruction':'完整稿件至少交一幅有证据来源的图及图注。没有原始数值时使用概念框架、证据地图、时间线或流程图，不填造数值。'
+    }
     if data and deny_fig:ids=[n for n in ids if n not in (21,)]
     if refs and 31 not in ids:
         ids.insert(0,31)
@@ -161,7 +177,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         if review and lead==22:plan['notes'].append('英文综述由宿主按证据矩阵分节撰写，22 用于英文表述复核。')
         others=[n for n in ids if n not in (1,2,3,4,5,6,11,12,14,15,16,17,18,19,22,23,24,26,31,32,33,34)]
         ordered.extend(n for n in others if n in (9,10,27,30))
-        if draw:
+        if figure_required:
             ordered.extend([21,20])
             others=[n for n in others if n not in (20,21)]
         # Existing materials retain their own workflow and scope. Explicitly requested
@@ -170,7 +186,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         if rich:
             opts=depth.configure(plan,text,topic=False)
             ordered=[n for n in ordered if n not in (6,7,8,20,21)]
-            ordered=[6,*ordered,8,7]+([21,20] if draw else [])
+            ordered=[6,*ordered,8,7]+([21,20] if figure_required else [])
             others=[n for n in others if n not in (6,7,8,41)]
         ordered.append(lead)
         if rich and opts['review']:ordered.append(41)
@@ -184,6 +200,12 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         ids=ordered
         c['draft_mode']='new_copy'
         plan['notes']=[n for n in plan['notes'] if not n.startswith(('没有明确对应','缺阅读记录时'))]
+    elif full:
+        if figure_required:
+            ids.extend([21,20])
+            plan['notes'].append('完整论文默认至少交一幅有来源的图及图注。缺少原始数值时使用概念框架、证据地图、时间线或流程图。')
+        else:
+            plan['notes'].append('用户明确禁图或本轮只读，交付中记录未生成图表的原因。')
     elif data and not any(n in ids for n in (14,22,23,24,25,33,34,35,43)):
         if draw or want_model or not ids or 32 in ids or re.search('分析|统计|汇总|读表|检查数据|描述数据',positive):
             plan['local_operations'].insert(0,'data')
@@ -219,7 +241,10 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
                 step=dict(step,mode='据已核实的材料撰写一份完整新稿')
             if n==11:step=dict(step,mode='核读原文，记录位置，另交可复算数据（如有）')
             if n==12:step=dict(step,mode='证据矩阵，有数据时先复算并记录分析口径')
-        if n==20 and (topic or draw and full):step=dict(step,mode='专责图注，不改论文正文')
+        if n==21 and figure_required:
+            step=dict(step,mode='根据数据、证据矩阵或概念框架绘制至少一幅可解释图，不填造数值',
+                      output='图文件、图源或绘图依据，以及图中信息来源')
+        if n==20 and figure_required:step=dict(step,mode='专责图注，不改论文正文')
         if n==11 and papers:step=dict(step,materials=[d['filename'] for d in papers.values()],mode='逐篇精读')
         if n==3 and plan.get('review_mode')=='published_review_audit':step=dict(step,mode='复核现有综述',output='汇总口径、原文定位和不可复现项')
         if n==33 and 'template' not in available and re.search('默认|通用',positive):step=dict(step,mode='内置通用模板')

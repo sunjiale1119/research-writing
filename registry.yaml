@@ -1,5 +1,5 @@
 {
-  "version": "0.12.2",
+  "version": "0.12.3",
   "max_entries": 50,
   "skills": {
     "science-research-writing": {
@@ -939,6 +939,8 @@
         "map-literature-contradictions",
         "locate-review-research-gap",
         "draft-related-work",
+        "figure-legend-writer",
+        "scientific-visualization",
         "abstract-and-title",
         "academic-writing-skills-zh-cn",
         "sciwrite",

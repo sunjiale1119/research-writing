@@ -33,7 +33,7 @@ p=plan(t)
 verify('仅原话确定题目与唯一主笔',p['topic_plan']['topic']=='大模型科学能力评测' and
        p['routing']['owners']==['science-research-writing'] and not p['executed'])
 verify('取证在前，核查在后',ids(p)==[6,9,27,30,11,12,8,7,21,20,1,41,26,32,31])
-verify('仅定量步骤带条件',[int(s['id']) for s in p['steps'] if s.get('when')]==[21,20,32])
+verify('仅统计核查带条件',[int(s['id']) for s in p['steps'] if s.get('when')]==[32])
 verify('没有越权编辑',p['constraints']['editable_fields']==[] and p['constraints']['draft_mode']=='new_copy')
 for request,lead in [('围绕降雨径流写一篇中文综述',2),('请以《降雨径流》为题写一篇系统综述',3),
                      ('写一篇关于城市照明的论文',1),('题目：区域史料。写一篇人文社科论文。',4),
@@ -120,10 +120,9 @@ with tempfile.TemporaryDirectory() as tmp:
             contribution='仅复现',limit='缺记录',verdict='narrowed',mode='quantitative' if numeric else 'counterexample',
             baseline_source=dict(path=alt,excerpt='测试样本 A'),alternative_source=dict(path=alt,excerpt=k))
         refused('无依据不得评估贡献',*cmd,'--submit',report('不存在'),alt)
-        verify('按显式交接观测表分流',submit(report('测试样本 B'),alt)==('21' if numeric else '01'))
-        if numeric:
-            assert submit(file('example.svg','<svg/>'))=='20'
-            assert submit(file('legend.md','图注'))=='01'
+        verify('按显式交接观测表分流',submit(report('测试样本 B'),alt)=='21')
+        assert submit(file('example.svg','<svg/>'))=='20'
+        assert submit(file('legend.md','图注'))=='01'
         paper=file('paper.md','方法段。依据段。范围段。')
         assert submit(paper)=='41'
         def review(name,doc,decision,**opts):
