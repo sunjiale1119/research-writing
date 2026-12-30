@@ -4,7 +4,7 @@
 
 [安装方法](#安装方法) · [使用流程](#使用流程) · [功能介绍](#功能介绍) · [设计理念](#设计理念) · [生命周期管理](#skill-生命周期管理) · [知识图谱综述实测](#workbuddy-实测--知识图谱深度研究与文献综述)
 
-**v0.12.3**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 每篇完整稿件默认带图
+**v0.12.4**　1 个主控 · 45 个子入口 · 6 条工作流 · 8 套模板 · 自动更新与安全回滚 · 每篇完整稿件默认带图
 
 ## 安装方法
 
@@ -165,6 +165,8 @@ python scripts/dispatch.py lifecycle rollback
 
 使用 `plan`、`progress`、`inspect`、`accept` 或 `run` 时，主控会在检查间隔到期后检查 GitHub 的稳定版本。候选包会先通过完整校验，再创建本地快照并安全替换。更新失败会恢复旧版本，网络暂时不可用时继续使用当前版本。
 
+从 v0.12.4 开始，这次预检会直接写进命令输出的 `self_update` 字段。你可以看到当前版本、检查状态、检查时间和原因，不需要猜测它是否运行过。`current` 表示已检查且已是最新，`checked-recently` 表示沿用检查间隔内的结果，`pinned-project` 表示进行中的项目暂时锁定版本，`unavailable` 表示网络或远端检查暂时不可用。
+
 自动更新能力从 v0.12.0 开始提供。已经安装 v0.11.1 或更早版本的用户，需要先手动更新一次，之后才会进入自动检查流程。
 
 ~~~bash
@@ -172,10 +174,11 @@ python scripts/dispatch.py self-update status
 python scripts/dispatch.py self-update disable
 python scripts/dispatch.py self-update enable
 python scripts/dispatch.py self-update check --force
+python scripts/dispatch.py self-update update --force
 python scripts/dispatch.py self-update rollback
 ~~~
 
-自动更新状态只保存在安装目录的 `.lifecycle/` 中。论文项目放在 Skill 包外部，不会被更新过程覆盖。
+自动更新状态只保存在安装目录的 `.lifecycle/` 中。论文项目放在 Skill 包外部，不会被更新过程覆盖。这个机制不是后台常驻服务，只有执行上述命令或运行五个支持预检的操作时才会检查。
 
 ## 设计理念
 

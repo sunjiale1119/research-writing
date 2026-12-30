@@ -49,6 +49,8 @@ description: "按研究题目检索证据并撰写、核查完整论文，或根
 
 每次开始新的 `plan`、`progress`、`inspect`、`accept` 或 `run` 前，主控会按本地策略检查 GitHub 上的主 Skill 版本。发现较新稳定版本且自动更新开启时，先验证候选包，再创建快照、替换文件并运行 `dispatch check`。失败会恢复原版本。已有 `progress.json` 的进行中项目保持原版本，直到本轮交接完成。检查间隔、更新状态和快照保存在被忽略的 `.lifecycle/` 目录中。可以用 `python scripts/dispatch.py self-update disable` 关闭，之后用 `self-update enable` 恢复。使用 [生命周期管理](references/lifecycle.md) 检查收录入口的来源 Commit、文件指纹、依赖和健康状态。`plan` 会跳过已停用或结构检查失败的入口，并从预先登记的备用入口中选择兼容替代。子 Skill 更新仍使用生命周期命令，主 Skill 自动更新和子 Skill 更新分别保留版本记录。
 
+自动更新不是后台常驻任务。当前助手要实际执行上述 `dispatch.py` 命令，命令输出中的 `self_update` 才能证明本轮是否检查过。只加载本文件、只在对话中读取说明，或宿主没有执行 Python 命令时，不会触发更新。遇到这类环境，应明确告诉用户“本轮未执行自动预检”，并给出 `python scripts/dispatch.py self-update check --force` 作为核验命令，不能把 Skill 已加载说成已更新。
+
 ## 编辑与复验
 
 当交付物是可以定位字段的修订时，按 [自动验收](references/acceptance.md) 运行 `accept`。把正向授权字段当作唯一可改区域。对照 `check_scope` 与 `editable_fields`，禁止用前者扩大编辑范围。若有禁止、未确认、未定位或相互矛盾的范围，先做无争议的只读任务。

@@ -5,6 +5,7 @@ import argparse
 import contextlib
 import hashlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -464,13 +465,82 @@ def _auto_update_allowed(args):
     return not os.environ.get("RW_SELF_UPDATE_REEXEC")
 
 
+def _auto_update_skip(args):
+    """Return a visible reason when the automatic preflight cannot run."""
+    if args.command not in AUTO_UPDATE_COMMANDS or os.environ.get("RW_SELF_UPDATE_REEXEC"):
+        return None
+    current = self_update.version(ROOT)
+    if os.environ.get("RESEARCH_WRITING_AUTO_UPDATE", "").lower() in {
+            "0", "false", "off", "no", "disable", "disabled"}:
+        return {"status": "disabled", "version": current, "enabled": False,
+                "automatic": True, "checked": False,
+                "reason": "RESEARCH_WRITING_AUTO_UPDATE 已关闭自动预检"}
+    if args.command == "progress" and getattr(args, "project", None):
+        if (args.project / "progress.json").is_file():
+            return {"status": "pinned-project", "version": current,
+                    "enabled": self_update.enabled(ROOT), "automatic": True,
+                    "checked": False,
+                    "reason": "进行中的项目保留其记录版本，交接完成前不在项目中途更新"}
+    return None
+
+
+def _auto_update_report(outcome, command):
+    """Normalize a preflight result so callers can see what happened."""
+    report = dict(outcome)
+    report.setdefault("automatic", True)
+    report.setdefault("checked", report.get("status") not in {
+        "disabled", "pinned-project", "skipped"})
+    report.setdefault("command", command)
+    report.setdefault("checked_at", self_update.status(ROOT).get("last_check_at"))
+    reasons = {
+        "current": "当前安装已是最新版本",
+        "checked-recently": "上次检查仍在检查间隔内，沿用检查结果",
+        "newer-local": "本地版本高于远端候选，保留本地版本",
+        "same-version-different-commit": "远端提交变化但版本号未增加，已暂停更新",
+        "unavailable": "无法完成远端检查，继续使用当前版本",
+        "deferred-dirty": "安装目录有未提交改动，暂缓覆盖",
+        "deferred-invalid-local": "当前安装校验未通过，暂不覆盖",
+        "rolled-back": "更新校验失败，已回滚到旧版本",
+        "updated": "已更新并通过校验，当前命令使用新版本",
+        "disabled": "自动更新已关闭",
+    }
+    report.setdefault("reason", reasons.get(report.get("status"), "已记录自动更新状态"))
+    return report
+
+
+def _attach_auto_update_report(value, report, args=None):
+    if report is not None and isinstance(value, dict):
+        value = dict(value)
+        value["self_update"] = report
+        # `run` writes a trace file before returning. Keep the CLI response and
+        # the persisted execution record identical for reproducible handoffs.
+        if (args is not None and getattr(args, "command", None) == "run"
+                and getattr(args, "out", None)):
+            trace_path = Path(args.out) / "trace.json"
+            if trace_path.is_file():
+                trace_path.write_text(db.dump(value), encoding="utf-8")
+    return value
+
+
 def main():
     args = arguments()
-    if _auto_update_allowed(args):
-        outcome = self_update.check_and_update()
+    carried = os.environ.pop("RW_SELF_UPDATE_REPORT", None)
+    preflight = None
+    if carried:
+        try:
+            preflight = json.loads(carried)
+        except json.JSONDecodeError:
+            preflight = {"status": "report-invalid", "automatic": True,
+                         "checked": False, "reason": "自动更新结果无法解析"}
+    if preflight is None and _auto_update_allowed(args):
+        outcome = _auto_update_report(self_update.check_and_update(), args.command)
+        preflight = outcome
         if outcome.get("status") == "updated":
             os.environ["RW_SELF_UPDATE_REEXEC"] = "1"
+            os.environ["RW_SELF_UPDATE_REPORT"] = json.dumps(outcome, ensure_ascii=False)
             os.execv(sys.executable, [sys.executable, __file__, *sys.argv[1:]])
+    if preflight is None:
+        preflight = _auto_update_skip(args)
     reg = db.load(REG)
     if args.command == "list":
         for section in ("skills", "workflows"):
@@ -516,6 +586,7 @@ def main():
     else:
         with contextlib.redirect_stdout(io.StringIO()):
             value = run(reg, args)
+    value = _attach_auto_update_report(value, preflight, args)
     print(db.dump(value), end="")
     return 3 if value.get("status") in ("needs-review","blocked","repair-required","degraded") else 0
 

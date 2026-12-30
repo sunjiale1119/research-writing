@@ -51,7 +51,9 @@ python scripts/dispatch.py lifecycle update --skill 01 --source-dir ../upstream-
 
 主控包自身由 `shared/self-update.json` 锁定仓库、分支、检查间隔和默认开关。执行 `plan`、`progress`、`inspect`、`accept` 或 `run` 前，主控会在检查间隔到期后获取远端候选版本。候选包必须通过自己的 `dispatch check`，并且版本号高于本地版本。相同版本出现不同提交时会停止自动更新，要求维护者先增加版本号。
 
-自动更新从 v0.12.0 引入。更早安装包没有自动更新代码，需要先通过 Git 拉取或重新安装一次 v0.12.0。
+从 v0.12.4 开始，这次预检结果会附在这些命令的 JSON 输出中，字段名为 `self_update`。其中 `current` 表示已经检查且当前版本最新，`checked-recently` 表示检查间隔尚未到期，`pinned-project` 表示已有 `progress.json` 的项目保留项目版本，`disabled` 表示自动更新被关闭，`unavailable` 表示远端检查暂时不可用。更新成功时，主控会重新执行原命令，并把 `updated` 结果带到最终输出中。
+
+自动更新从 v0.12.0 引入。更早安装包没有自动更新代码，需要先通过 Git 拉取或重新安装一次 v0.12.0。自动更新不是后台常驻服务，也不会在只加载 `SKILL.md` 的对话中自行运行。WorkBuddy 需要实际执行 `scripts/dispatch.py` 的支持命令，预检才会发生。
 
 安全更新流程会先检查本地包、创建 `.lifecycle/self-updates/` 快照、安装候选文件、重新执行 `dispatch check`，失败时恢复快照并继续使用旧版本。网络错误、版本倒退或本地包有未提交改动时会记录状态并保留当前版本。已有 `progress.json` 的进行中项目保持项目记录的版本，不在交接中途更新。Git 克隆安装会保留 Git 提交，直接下载安装会按受管文件集更新。
 
@@ -62,6 +64,7 @@ python scripts/dispatch.py self-update status
 python scripts/dispatch.py self-update disable
 python scripts/dispatch.py self-update enable
 python scripts/dispatch.py self-update check --force
+python scripts/dispatch.py self-update update --force
 python scripts/dispatch.py self-update rollback
 ```
 
