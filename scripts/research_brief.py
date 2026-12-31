@@ -25,7 +25,7 @@ def _broad_topic(topic, text):
     subject = (topic or "").strip()
     if len(subject) <= 12:
         return True
-    if _has(subject, r"(?:在|用于|面向|针对|应用于|服务于|基于).{2,}|(?:应用|任务|场景|领域|机制|影响|比较|评价|方法|模型|算法|构建|推理|问答|推荐|治理|政策)|\b(?:in|for|among|versus|using)\s+\w+"):
+    if _has(subject, r"(?:在|用于|面向|针对|应用于|服务于|基于).{2,}|(?:应用|任务|场景|领域|机制|影响|比较|评价|方法|模型|算法|构建|推理|问答|推荐|治理|政策)|中.{2,18}的(?:演进|演变|适用条件|局限|变化)|\b(?:in|for|among|versus|using)\s+\w+"):
         return False
     context = text.lower()
     return not _has(context, r"(?:聚焦|侧重|重点研究|研究其|面向|针对).{2,}(?:方向|领域|场景|任务|问题)|在.{2,}(?:场景|领域|任务)中|应用于|用于.{2,}(?:任务|场景|领域)")

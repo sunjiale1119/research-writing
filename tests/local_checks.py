@@ -28,8 +28,8 @@ def parse(p):
         return ''.join(ET.fromstring(doc.read('word/document.xml')).itertext())
 def main():
     check=do('check');dump(out/'check.json',check)
-    assert check['total_entries']==46 and check['repositories']==25
-    reg=read(pkg/'registry.yaml');assert len(reg['skills'])==45
+    assert check['total_entries']==49 and check['repositories']==25
+    reg=read(pkg/'registry.yaml');assert len(reg['skills'])==48
     assert len(do("list",raw=True).splitlines())==len(reg["skills"])+len(reg["workflows"])
     assert "name: abstract-and-title" in do('open','14',raw=True)
     assert '共享依赖' in do('plan','--skill','45',code=2)

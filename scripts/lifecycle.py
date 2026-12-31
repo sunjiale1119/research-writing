@@ -431,6 +431,11 @@ def apply_failover(plan, reg):
             if field in info:
                 step[field] = info[field]
         step["reason"] = info.get("use", step.get("reason", ""))
+        if step.get('synthesis_guide') and info['id'] == '46':
+            import review_synthesis
+            step['synthesis_focus'] = review_synthesis.FOCUS['46']
+            if original['id'] in review_synthesis.IDS and plan.get('topic_plan'):
+                step['output'] = original['output']
         step["failover_from"] = key
         step["failover_reason"] = report["reasons"]
         if plan.get("topic_plan", {}).get("writer") == reg["skills"][key].get("id"):

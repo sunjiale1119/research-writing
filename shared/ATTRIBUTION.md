@@ -1,6 +1,6 @@
 # 来源与署名
 
-45 个子目录来自下列 25 个仓库，按固定提交逐文件收录。入口目录采用 Skill 名定位，内部路径和内容保持原样。项目主控、任务表、工作流、基础脚本和内置模板由本项目维护。
+48 个子目录来自下列 25 个仓库，按固定提交逐文件收录。入口目录采用 Skill 名定位，内部路径和内容保持原样。项目主控、任务表、工作流、基础脚本和内置模板由本项目维护。
 
 各目录独立沿用相应许可和适用声明。分发时保留上游署名、许可、NOTICE 及第三方文件。仓库标签仅为索引，具体组件以其本身条款为准。sciwrite 的说明与代码分别标注许可。
 
@@ -52,7 +52,7 @@ MIT　[LICENSE](upstream/Rimagination--good-story/LICENSE)　[README.md](upstrea
 
 MIT　[LICENSE](upstream/xingtaxueshu--literature-review-skills/LICENSE)　[README.md](upstream/xingtaxueshu--literature-review-skills/README.md)
 
-[locate-review-research-gap](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/locate-review-research-gap/SKILL.md)、[map-literature-contradictions](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/map-literature-contradictions/SKILL.md)
+[locate-review-research-gap](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/locate-review-research-gap/SKILL.md)、[map-literature-contradictions](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/map-literature-contradictions/SKILL.md)、[decompose-review-modules](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/decompose-review-modules/SKILL.md)、[compare-research-methods](https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/compare-research-methods/SKILL.md)
 
 ## [O0000-code/paper-search-pro](https://github.com/O0000-code/paper-search-pro/tree/2b55e0853b8a42325b69cd20cb6d13e03b23695e)
 
@@ -70,7 +70,7 @@ GPL-3.0　[LICENSE](upstream/SepineTam--cnki-mcp/LICENSE)　[README.md](upstream
 
 MIT　[LICENSE](upstream/UCL-ERL--skills/LICENSE)　[README.md](upstream/UCL-ERL--skills/README.md)
 
-[evidence-matrix-builder](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/research/evidence-matrix-builder/SKILL.md)、[abstract-introduction-builder](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/abstract-introduction-builder/SKILL.md)、[manuscript-structure-auditor](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/manuscript-structure-auditor/SKILL.md)、[latex-submission-checker](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/latex-submission-checker/SKILL.md)
+[evidence-matrix-builder](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/research/evidence-matrix-builder/SKILL.md)、[abstract-introduction-builder](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/abstract-introduction-builder/SKILL.md)、[manuscript-structure-auditor](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/manuscript-structure-auditor/SKILL.md)、[latex-submission-checker](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/latex-submission-checker/SKILL.md)、[survey-synthesis-builder](https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/survey-synthesis-builder/SKILL.md)
 
 ## [ShaishavMaisuria/research-paper-lifecycle-skills](https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/tree/cf30d6452cc6fd0570dd760eb65696f4a3485398)
 

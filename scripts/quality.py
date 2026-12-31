@@ -83,6 +83,20 @@ def directions(s):
 def finding(kind,field,details,owner="31",**extra):
     return dict(code=kind,field=field,detail=details,reviewer=owner,**extra)
 
+# Preserve common math and cross-reference spans during a language-only edit.
+# This intentionally does not expand macros or execute the TeX document.
+TEX_MATH = re.compile(
+    r'(?<!\\)\$\$(?:(?!\$\$)[\s\S])+?(?<!\\)\$\$'
+    r'|(?<![\\$])\$(?![\s$])(?:\\.|[^\\$\n])+(?<![\\\s])\$(?!\$)'
+    r'|\\\([^\n]*?\\\)|\\\[[\s\S]*?\\\]'
+    r'|\\begin\{(?P<env>equation\*?|align\*?|gather\*?|multline\*?)\}[\s\S]*?\\end\{(?P=env)\}')
+TEX_REF = re.compile(r'\\(?:label|ref|eqref|pageref|autoref|[cC]ref)\*?\s*\{[^{}\n]+\}')
+
+
+def _spans(pattern, value):
+    return Counter(m[0] for m in pattern.finditer(value))
+
+
 def compare(old,new):
     issues=[]
     for key in old.keys()|new.keys():
@@ -115,9 +129,14 @@ def compare(old,new):
             b0=len(pattern.findall(left));b1=len(pattern.findall(right))
             if (b1>b0 if code in ("causal_upgrade","scope_expansion") else b1<b0 if code=="lost_qualification" else b1!=b0):
                 issues.append(finding(code,key,msg))
-        citations=r"\[@[^\]]+\]|\\cite\w*\{[^}]+\}"
-        if Counter(re.findall(citations,left))!=Counter(re.findall(citations,right)):
+        import citations
+        if any(_spans(pattern,left)!=_spans(pattern,right)
+               for pattern in (re.compile(r"\[@[^\]]+\]|\\cite\w*\{[^}]+\}"),citations.TEX)):
             issues.append(finding("citations",key,"引用标识或出现次数改变。","30"))
+        if _spans(TEX_MATH,left)!=_spans(TEX_MATH,right):
+            issues.append(finding("formula",key,"公式片段发生变化，请对照原式核查。","master"))
+        if _spans(TEX_REF,left)!=_spans(TEX_REF,right):
+            issues.append(finding("cross_reference",key,"LaTeX 标签或交叉引用发生变化，请核对指向。","master"))
     return sorted(issues,key=lambda x:(x["field"],x["code"],x.get("value","")))
 
 def repairs(old,new,fields,body):

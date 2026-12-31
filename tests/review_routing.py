@@ -47,7 +47,7 @@ def plans():
     assert "style_reference" in planned["steps"][0]
     assert planned["topic_plan"]["source"] == "public" and not planned["constraints"]["offline"]
     assert planned["topic_plan"]["writer"] == "02" and not planned["topic_plan"]["conditional"]
-    assert [s["id"] for s in planned["steps"]] == "06 09 27 30 11 12 08 07 21 20 02 41 26 32 31".split()
+    assert [s["id"] for s in planned["steps"]] == "06 09 27 30 11 12 48 08 07 21 20 02 41 26 32 31".split()
     for rule in ("不联网", "只用我给的材料", "仅用附件中的文献", "只用样文", "只用 Research Writing 中已有的文献"):
         limited = cli("plan", "--task", prompt + rule + "。", "--have", "samples")
         assert limited["constraints"]["offline"] and limited["topic_plan"]["source"] == "provided_only"
@@ -102,7 +102,7 @@ def handoffs(project):
             (project / name).write_text(text, encoding="utf-8")
         out = cli(*cmd, "--submit", *files)
         assert out["next"]["id"] == expected
-        if expected in ("12", "08", "07", "21", "20", "02", "41", "26"):
+        if expected in ("12", "48", "08", "07", "21", "20", "02", "41", "26"):
             assert out["review_guide"] == QUALITY and "style_reference" in out["next"]
         else:
             assert "review_guide" not in out
@@ -116,7 +116,17 @@ def handoffs(project):
     submit("30", **{"library.json": {"records": [{"key": "test"}]}})
     submit("11", **{"identity.md": "示例"})
     submit("12", **{"reading.md": "示例"})
-    submit("08", **{"matrix.csv": "key,method\ntest,fixture"})
+    stage = submit("48", **{"matrix.csv": "key,study,locator,finding\ntest,cohort,p1,原始标签"})
+    assert "synthesis_guide" in stage and "survey-synthesis-builder" in stage["instructions"]
+    assert not any(item["id"]=="48" for item in stage["skill_usage"]["used"])
+    group = dict(concept="标签", subquestion="标签的来源是否一致", finding="缺少标签对照",
+                 basis="同一资料", limit="仅一个样本", relation="single",
+                 evidence=[dict(key="test", locator="p1", excerpt="原始标签")])
+    record = dict(question="标签能否解释差异",definition="经核实的类别", groups=[group],
+                  coverage=dict(status="unresolved", check="只见示例资料", implication="尚需核对标签"))
+    next_step = submit("08", **{"synthesis.json":record})
+    assert next_step["synthesis_context"]["coverage"]=="unresolved"
+    assert any(item["id"]=="48" for item in next_step["skill_usage"]["used"])
     submit("07", **{"gap.json": dict(question="标签能否解释差异", gap="标签不详", test="替换标签",
                                       weakens_if="结果相同", closest=[dict(key="test", locator="p1",
                                                                        known="原始标签", missing="替换结果")])})
@@ -130,7 +140,7 @@ def handoffs(project):
     assert EDITOR in writer["reference_instructions"] and EDITOR not in writer["instructions"]
     assert "review prose" in writer["next"]["prose_focus"]
     opening = "本文采用叙述性综述方法，选取十二篇研究，从三个方面梳理有关方法。"
-    body = "方法的适用边界取决于证据来源。"
+    body = "方法的适用边界取决于证据来源 [@test]。"
     text = "# 示例\n\n摘要　" + opening + "\n\n关键词　示例\n\n## 引言\n\n" + body
     review = submit("41", **{"paper.md": text})
     report = review["prose_review"]
@@ -161,8 +171,20 @@ def handoffs(project):
     assert fresh["prose_review"]["required_axes"] == ["abstract", "prose"]
     findings[-2].update(excerpt=corrected, action="addressed", assessment="已明确样本覆盖的作用")
     new = dispatch.digest(project / "new.md")
-    submit("26", **{"review2.json": dict(document_hash=new, markdown_hash=new, decision="pass", findings=findings,
+    structure = submit("26", **{"review2.json": dict(document_hash=new, markdown_hash=new, decision="pass", findings=findings,
                                          responses=[dict(id="a", excerpt=corrected, change="删去流程并明确条件")])})
+
+    assert structure["synthesis_context"]["concepts"]==["标签"]
+    report = dict(document_hash=new,findings=[dict(detail="结构示例")],status="pass",
+                  synthesis_check=dict(concept="标签",excerpt=corrected,assessment="不能只定位摘要"))
+    try:
+        submit("31", **{"summary-only.json":report})
+    except ValueError as exc:
+        assert "当前正文" in str(exc)
+    else:
+        raise AssertionError("Abstract-only synthesis passed as a body claim")
+    report["synthesis_check"].update(excerpt=body,assessment="明确资料来源限制了方法的适用范围")
+    submit("31", **{"structure.json":report})
 
 
 if __name__ == "__main__":

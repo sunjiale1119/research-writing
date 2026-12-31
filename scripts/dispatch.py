@@ -214,7 +214,8 @@ def field_diff(before, after, allow):
                         "type": "added" if key not in old else "removed" if key not in new else "changed",
                         "before": old.get(key), "after": new.get(key),
                         "numbers_changed": re.findall(number, left) != re.findall(number, right),
-                        "recheck_citations": "[@" in left + right or r"\cite" in left + right})
+                        "recheck_citations": "[@" in left + right or r"\cite" in left + right
+                                             or bool(citations.TEX.search(left) or citations.TEX.search(right))})
     outside = [c["field"] for c in changes if allow and c["field"] not in allow]
     import quality
     risk=quality.compare(old,new)

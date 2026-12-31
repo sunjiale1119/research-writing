@@ -10,6 +10,8 @@ import citations
 import library as db
 import router
 import review_prose
+import review_synthesis
+import lifecycle
 import scheduling
 import depth
 import tablefile
@@ -104,6 +106,11 @@ def skill_manifest(reg, plan, history, skipped=(), rounds=()):
     }
 
 
+def review_rows(base, history, matrix):
+    keys={r['key'] for r in depth.prior(base,history,'27')['records']}
+    return review_synthesis.matrix_index(matrix,keys)
+
+
 def verify(base, root, step, files, history, writer, digest):
     """Inspect handoff types. Only 31 invokes a fixed, pinned local validator."""
     n=step['id']
@@ -125,7 +132,13 @@ def verify(base, root, step, files, history, writer, digest):
                     raise ValueError('观测表没有数值列，题录或阅读卡请放在 data 目录之外')
                 counts[f.relative_to(base).as_posix()]=profile['rows']
         return {'measurements':counts}
+    if n in review_synthesis.IDS:
+        matrix=next(s['files'][0] for s in history if s['id']=='12')
+        rows=review_rows(base,history,local(base,matrix['path']))
+        return review_synthesis.verify(db.load(first),depth.prior(base,history,'06')['question'],rows)
     if n=='12':
+        if step.get('synthesis_guide'):
+            review_rows(base,history,first)
         reading=next(s for s in history if s['id']=='11')
         tables=reading['checks']['measurements']
         if tables:
@@ -152,6 +165,9 @@ def verify(base, root, step, files, history, writer, digest):
         if n!='31':
             if report.get('status')!='pass' or not report.get('findings'):
                 raise ValueError('核查尚未通过，处理或注明问题后复查')
+            if n=='26' and step.get('synthesis_guide'):
+                synthesis=next(s for s in history if s['id'] in review_synthesis.IDS)
+                review_synthesis.verify_structure(report,db.read(local(base,md['path'])),synthesis['checks'])
             return {'host_review':n,'document_hash':doc['sha256']}
         if len(files)<2 or not md:
             raise ValueError('缺少逐处引文阅读记录或带键主稿')
@@ -192,6 +208,13 @@ def run(reg, args, root, entry, digest):
     else:
         state=db.load(target)
     plan=router.suggest(reg,state['task'],have=state.get('have'))
+    if any(s['id'] in review_synthesis.IDS for s in plan['steps']):
+        # Limit failover to the interchangeable synthesis stage. Changing a
+        # writer or audit id would invalidate existing progress handoffs.
+        candidates=[s for s in plan['steps'] if s['id'] in review_synthesis.IDS]
+        switched=lifecycle.apply_failover({'steps':candidates,'topic_plan':plan.get('topic_plan')},reg)
+        if switched.get('failover'):
+            plan['failover']=switched['failover']
     if plan.get('clarification') and args.task:
         return dict(status='clarify',task=state['task'],clarification=plan['clarification'],
                     completed=[],next=None,executed=False)
@@ -276,6 +299,13 @@ def run(reg, args, root, entry, digest):
     result=dict(status='awaiting-artifact' if current else 'handed-off',task=state['task'],
                 writer=writer,completed=finished,skipped=skipped,next=current,
                 scope='主控选派并核对交接文件。检索、执笔和学术判断由宿主完成。')
+    if plan.get('failover'):
+        result['failover']=plan['failover']
+    synthesis=next((s for s in history if s['id'] in review_synthesis.IDS),None)
+    if synthesis and current and current.get('synthesis_guide'):
+        result['synthesis_context']=dict(path=synthesis['files'][0]['path'],**synthesis['checks'])
+        if current['id']=='26':
+            current['handoff']+='。在 synthesis_check 中附 concept、含对应引文键的当前正文段落原句 excerpt 与评价 assessment'
     result['review_rounds']=len(rounds)
     result['skill_usage']=skill_manifest(reg,plan,history,skipped,rounds)
     if current and revision and current['id'] in (writer,'41'):

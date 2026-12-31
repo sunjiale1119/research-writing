@@ -128,6 +128,9 @@ def verify(n, base, files, history, plan, writer_files, revision):
             require(src,'key','locator','known','missing')
             if src['key'] not in keys:
                 raise ValueError('对照文献未登记 '+src['key'])
+        synthesis=next((s['checks'] for s in history if 'concepts' in s.get('checks',{})),None)
+        if synthesis and not set(synthesis['keys']).intersection(s['key'] for s in r['closest']):
+            raise ValueError('08 应至少对照一项已综合的研究，请复查来源与空白的关系')
         return {'sources':[s['key'] for s in r['closest']], 'test':r['test']}
     if n=='07':
         gap=prior(base,history,'08')

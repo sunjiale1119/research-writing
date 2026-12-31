@@ -17,7 +17,14 @@ PROCESS = (
     re.compile(COUNT + r"个?(?:方面|类别|环节|层面|方向|维度|阶段|部分|模块|领域|视角|主题|层次|大?类)"),
     re.compile(r"(?:本文|本研究|本综述|该文|重点|着重|分别|依次|主要|系统|进而|进一步|并|综述|环节|方面|维度|阶段).{0,6}(?:梳理|探讨|归纳|比较|分析|总结|考察|对比|评述)"),
 )
+# Triage only. A historical review may legitimately follow several authors.
+AUTHOR_RESULT = re.compile(
+    r'^(?:[\u3400-\u9fff]{2,4}|[A-Z][A-Za-zÀ-ÿ\-]{1,28})'
+    r'(?:等(?:人)?|\s+et\s+al\.?)?\s*'
+    r'(?:\[(?:@\S+?|\d+)(?:[,，;、\-–\s]+\d+)*\]|[（(](?:19|20)\d{2}[a-z]?[）)])'
+    r'[^。！？]{0,22}?(?:提出|发现|表明|认为|指出|构建|报道|分析|探讨|设计|开发|采用|研究|验证|利用|使用|观察)')
 TIPS = {
+    "catalogue": "连续按作者报告单篇结果。复核这些研究共同改变了什么判断，能否按概念、条件或争议组织。确需沿用研究史顺序时说明理由。",
     "workflow": "复核稿型、选文数量、分组或写作动作是否堆叠。说明这些研究之间的关系，保留有解释作用或必须报告的方法信息。",
     "checklist": "复读连续的检验或操作指令。区分观察结果、机制解释和待验证建议，补明对象和条件。",
     "reader_aside": "判断对读者的提示是否有必要。优先直接陈述研究对象与具体发现。",
@@ -90,7 +97,11 @@ def signal(raw):
 def inspect(text):
     """Offer at most one example per signal and section. Counts describe the text, not quality."""
     counts, examples, sections = Counter(), {}, set()
+    streak, last_end = 0, 0
     for part, line, raw in passages(text):
+        if part != 'prose' or line > last_end + 2:
+            streak = 0
+        last_end = line + raw.count('\n')
         if not re.search(r"[\u3400-\u9fff]", raw):
             continue
         sections.add(part)
@@ -99,6 +110,16 @@ def inspect(text):
         units = list(re.finditer(r"[^。！？]+[。！？]?", raw))
         for i, match in enumerate(units):
             excerpt = match.group().strip()
+            # Anchor a single sentence, even when the run spans paragraphs.
+            if part == 'prose' and AUTHOR_RESULT.search(excerpt):
+                streak += 1
+            else:
+                streak = 0
+            if streak == 3:
+                counts["catalogue"] += 1
+                examples.setdefault((part, "catalogue"), dict(
+                    axis=part, code="catalogue", line=line + raw.count("\n",0,match.start()),
+                    excerpt=excerpt[:160], check=TIPS["catalogue"]))
             code = signal(excerpt)
             if not code and i and len(excerpt) < 110:
                 pair = raw[units[i-1].start():match.end()].strip()

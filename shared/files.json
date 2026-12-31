@@ -4102,5 +4102,93 @@
   "skills/nature-shared/tests/test_check_consistency.py": [
     "1c248485feddc8cafae39964458e894be8b3f1ed",
     "0e4580287e1da1e2c0125f376e3ec5ec94f3d71ff1699868de5d3c81b96ea4a1"
+  ],
+  "skills/decompose-review-modules/SKILL.md": [
+    "349ff1259a60df9630fe84c49f7eac5ce279b827",
+    "9155774fea09a68d534f4f2ca6a63f18088a172a241c35199a9daa6ef679cd8c"
+  ],
+  "skills/decompose-review-modules/agents/openai.yaml": [
+    "c6436ec6ca4d8310645a47981121480fa83a904b",
+    "01caf1e48c94577fa89f74068856c3d9cacbcbb39629de47294d214d2af82fc2"
+  ],
+  "skills/decompose-review-modules/references/discipline-routing.md": [
+    "f4551fd02d850fce498948c15e7a90febf0d301f",
+    "88b62bb086e9f94d19c356233159b4d8ff68badf52cd3681addcaf65addda72c"
+  ],
+  "skills/decompose-review-modules/references/disciplines/_template.md": [
+    "07f8280146301ca19201b1e959bafdc7110a86c3",
+    "c97543da6eac256e30bda0b6dc308f9211bc8ea91076de843f4db55d648b2175"
+  ],
+  "skills/decompose-review-modules/references/disciplines/information-science.md": [
+    "1fa08551f48e93f63204c31381b3d67ca95bf188",
+    "d2e31c322a6fbe79ae5060db989caa8bdb39cdf9dba4db65ca8cbacdcbfbfee1"
+  ],
+  "skills/decompose-review-modules/references/disciplines/journalism-communication.md": [
+    "02f0695ae8c7f18314f47ac7934a3be8cf48d0b1",
+    "a095daa663bbd737751e81ffcb38fea9e5f3165f79b7bd10666e3e925816becc"
+  ],
+  "skills/decompose-review-modules/references/output-contract.md": [
+    "fbf818de1e06e32f0c801bf2a16d7a5cb099f94e",
+    "234ca89b3dfb9642cf87e99a75a46845b004bc2f0913965fa1732818274a96d0"
+  ],
+  "skills/decompose-review-modules/references/research-interview.md": [
+    "15780e369aadb3d0c2cd3a658c10a2726126a4e5",
+    "ca64d3879a066d86eb217bbb926cfb89387ac92cb2e6cdf6d5b94bee1c9ab13f"
+  ],
+  "skills/decompose-review-modules/references/review-workflow.md": [
+    "15d5c73fe2dfef7ec6f8ac16b0ec403a2d95272b",
+    "0f024aae45baf59e4453f3e796edecfa0b3439ef7786fe162ee77c12251f3ffd"
+  ],
+  "skills/decompose-review-modules/references/source-integrity.md": [
+    "11ae6de9fe1fed10f2312d18fd96bded1e3000dc",
+    "3b757b30376637d0f58c4af81e5564a3d2784d217105fa966a97e45cf1161f6e"
+  ],
+  "skills/compare-research-methods/SKILL.md": [
+    "274e19e50244deb077d2e7495b70fbdcdce2a5ad",
+    "0c20885df0ce5c73f4d2d4863666e6251530c4f991d19ec5c37b294ea266addd"
+  ],
+  "skills/compare-research-methods/agents/openai.yaml": [
+    "fa31094d8019de44a599b1e4e4abb85d3008ff31",
+    "0732cff130a9bff95ebeac5a1ef23e9eacbdacbad547021a4d74ad20440b983e"
+  ],
+  "skills/compare-research-methods/references/discipline-routing.md": [
+    "f4551fd02d850fce498948c15e7a90febf0d301f",
+    "88b62bb086e9f94d19c356233159b4d8ff68badf52cd3681addcaf65addda72c"
+  ],
+  "skills/compare-research-methods/references/disciplines/_template.md": [
+    "07f8280146301ca19201b1e959bafdc7110a86c3",
+    "c97543da6eac256e30bda0b6dc308f9211bc8ea91076de843f4db55d648b2175"
+  ],
+  "skills/compare-research-methods/references/disciplines/information-science.md": [
+    "1fa08551f48e93f63204c31381b3d67ca95bf188",
+    "d2e31c322a6fbe79ae5060db989caa8bdb39cdf9dba4db65ca8cbacdcbfbfee1"
+  ],
+  "skills/compare-research-methods/references/disciplines/journalism-communication.md": [
+    "02f0695ae8c7f18314f47ac7934a3be8cf48d0b1",
+    "a095daa663bbd737751e81ffcb38fea9e5f3165f79b7bd10666e3e925816becc"
+  ],
+  "skills/compare-research-methods/references/output-contract.md": [
+    "fbf818de1e06e32f0c801bf2a16d7a5cb099f94e",
+    "234ca89b3dfb9642cf87e99a75a46845b004bc2f0913965fa1732818274a96d0"
+  ],
+  "skills/compare-research-methods/references/research-interview.md": [
+    "15780e369aadb3d0c2cd3a658c10a2726126a4e5",
+    "ca64d3879a066d86eb217bbb926cfb89387ac92cb2e6cdf6d5b94bee1c9ab13f"
+  ],
+  "skills/compare-research-methods/references/review-workflow.md": [
+    "15d5c73fe2dfef7ec6f8ac16b0ec403a2d95272b",
+    "0f024aae45baf59e4453f3e796edecfa0b3439ef7786fe162ee77c12251f3ffd"
+  ],
+  "skills/compare-research-methods/references/source-integrity.md": [
+    "11ae6de9fe1fed10f2312d18fd96bded1e3000dc",
+    "3b757b30376637d0f58c4af81e5564a3d2784d217105fa966a97e45cf1161f6e"
+  ],
+  "skills/survey-synthesis-builder/SKILL.md": [
+    "39c8c6c39a55d56eb8f8ab4156eecaefd4913aaf",
+    "e3ce883f76e029bed2ea0a7a26d7e587ebff7dcf8f5f3dfb9f58afcb9969ff19"
+  ],
+  "skills/survey-synthesis-builder/references/survey-contract.md": [
+    "f054c99ad705c0b7a1ddd39738bfccbf4ad86492",
+    "938fd4a51585724aaf4046f35e723b8e28d68299782cfec3ef63a832af054210"
   ]
 }

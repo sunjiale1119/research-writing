@@ -4,6 +4,8 @@ import re
 import unicodedata
 
 import intent
+import editorial
+import review_synthesis
 
 def has(s, rx):
     return bool(re.search(rx, s, re.I))
@@ -12,8 +14,8 @@ PARTS = {"abstract":r"摘要|\babstract\b", "title":r"题名|标题|\btitle\b",
          "introduction":r"引言|绪论|\bintroduction\b","related_work":r"相关工作|related work",
          "methods":r"方法(?:章|部分|段)|\bmethods\b","results":r"结果(?:节|章|部分|段)|\bresults\b",
          "discussion":r"讨论|\bdiscussion\b","conclusion":r"结论|\bconclusions?\b",
-         "figures":r"图注|图题|表注|figure legend","references":r"参考文献|\breferences\b"}
-EDIT = r"润色|修改|修订|压到|压缩|缩短|删减|精简|限长|校对|优化措辞|语言编辑|改写|修正|调整措辞|proofread|polish|\bedit\b|改(?:下|一下|好|中文|英文|这|第|摘要|标题|正文|引言)"
+         "figures":editorial.CAPTION,"references":r"参考文献|\breferences\b"}
+EDIT = editorial.STYLE_EDIT + r"|润色|修改|修订|压到|压缩|缩短|删减|精简|限长|校对|优化措辞|语言编辑|改写|修正|调整措辞|proofread|polish|\bedit\b|改(?:下|一下|好|中文|英文|这|第|摘要|标题|正文|引言)"
 RESTRUCTURE = r"重构|重组|重新组织|重写|重拟|没说清|突出.{0,6}贡献|重新写|rewrite"
 AUDIT = r"核对|查验|核验|验证|核实|核查|核准|检查|审核|审查|复核|检测|查查|verify|audit|check|是否|能否"
 SYSTEMATIC = r"系统(?:性)?(?:文献)?综述|系统评价|prisma|systematic review|meta[\s-]?分析"
@@ -26,7 +28,7 @@ PROHIBIT = r"(?:请|暂时|暂|先|现在|也|都|还)?(?:不要|不用|不需�
 
 def prose_feedback(text):
     """A reader's concern authorizes diagnosis alone. A new draft needs a clear request."""
-    return (has(text, r"(?:表达|语言|文风|行文|语气|表述|措辞|写法|摘要|综述|正文|论文|稿件).{0,15}"
+    return (has(text, editorial.STYLE + r"|(?:表达|语言|文风|行文|语气|表述|措辞|写法|摘要|综述|正文|论文|稿件).{0,15}"
                       r"(?:不(?:够|太|怎么)?学术|不(?:够|太)?书面|太口语|像工作报告|很奇怪|很别扭|是否学术|是否口语)"
                       r"|(?:检查|分析|诊断|评价|评估|比较|看看|对照).{0,20}(?:语言风格|行文风格|文风|语言表达|学术表达|语言(?=\s*[,。;!?]|\s*$))")
             and not has(text, EDIT+"|"+RESTRUCTURE+r"|撰写|起草|写一|写成|写作要求|编写|按.+生成一|优化|润饰|改成"))
@@ -74,6 +76,9 @@ def recognize(c, domain, lang, have, full):
         return [25]
     if t(r"英译中|译成中文|翻成中文|译为中文"):
         return []
+    special = review_synthesis.local_request(c)
+    if special and not t(r"系统综述|系统性综述|meta[ -]?分析|prisma"):
+        return [special]
     if t(r"证据矩阵|对照矩阵|比较矩阵|文献矩阵|横向(?:比较|对比)|(?:论文|文献|pdf).{0,12}(比较表|对照表)|evidence matrix") and not t(r"根据.{0,10}矩阵.{0,10}写"):
         return [12]
     if t(r"(?:论文|文献|研究|结论).{0,12}(?:相反|冲突|分歧|矛盾)|文献分歧|解释分歧|矛盾结论|相反结论|contradictory findings"):
@@ -107,10 +112,12 @@ def recognize(c, domain, lang, have, full):
         return [30]
     if t(r"论证结构|结构诊断|结构审查|逻辑(?:结构|问题|漏洞|检查|不通|诊断|连贯|是否)|章节衔接|前后矛盾|结构问题|structure audit|logic audit") or (audit and t("逻辑|篇章|结构|论证|段落衔接")):
         return [26]
-    if t(r"图注|图题|图例|表注|图表说明|figure (?:caption|legend)"):
+    if t(editorial.CAPTION):
         return [20]
     if t(r"绘图|绘制|画图|画.{0,9}(?:折线图|数据图|柱状图|散点图)|数据图|配色|图稿导出|visuali[sz]|plot\b"):
         return [21]
+    if editorial.notes_to_prose(c) and not t(r"摘要|关键词|标题|题名|结果(?:分析|段|节)|实验分析"):
+        return [24] if lang=="en" else [22]
     if t(r"语法问题|语病|改表达|措辞问题|拼写问题|检查语法"):
         return [24] if lang=="en" else [22]
     if t(r"硕士论文|博士论文|学位论文|硕博论文|毕业论文") and not t(r"摘要|标题|关键词") and lang != "en" and domain!="humanities":
@@ -122,7 +129,7 @@ def recognize(c, domain, lang, have, full):
             return [24] if lang=="en" else [22]
         if t(r"题名|标题|关键词|highlights|亮点|摘要$") and not t(r"有一|上传|附件|给你"):
             return [14]
-    if edit:
+    if edit or (t(RESTRUCTURE) and (editorial.paragraph_only(c) or t(r"(?:这篇|现有|已有|这份).{0,12}综述(?:的)?正文"))):
         if t(r"回复|返修"):return [43]
         return [24] if lang=="en" and not t(r"实质|论证重构|重排结构") else [22]
     if t(r"引言|贡献段|introduction"):
@@ -136,6 +143,8 @@ def recognize(c, domain, lang, have, full):
     if t(SYSTEMATIC):return [3]
     if t(REVIEW) and (t(r"写|生成|完成|做|整理|起草|撰|draft|write|^.{0,4}综述$")):
         return [2] if lang!="en" else [22]
+    if t(r"(?:写|起草|生成|撰写|整理成).{0,12}(?:消融实验分析|实验分析)") and editorial.paragraph_only(c):
+        return [5] if domain=="cs" or t("消融实验") else [18] if domain=="biomed" else [1]
     if t(r"(?:写|拟|草拟|起草|撰写|整理|完成|生成|做|draft|write).{0,12}(?:讨论|结果(?:章|段|节|部分)?|结论|results|discussion|conclusion)") and not t(r"(?:整篇|完整).{0,10}论文"):
         if t(PARTS["discussion"]) and domain=="biomed":return [19]
         if t(r"结果|results") and domain=="biomed":return [18]
@@ -175,7 +184,9 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
         read_only=False
     if not has(active,EDIT+"|"+RESTRUCTURE+r"|起草|套用|改成|撰写|生成|写一|给出回复|写回复|逐条回复|整理成|并回复|转.{0,4}word|查询") and has(active,r"(?:检查|核查|对照|核对|诊断|只比较|只对比|查下|查验|仅审核|审查|列出问题|列问题)"):
         read_only=protect=True
-    if not requested and prose_feedback(active):
+    if not requested and (prose_feedback(active) or
+                          (has(active,editorial.STYLE) and has(active,r"怎么|如何|怎样|是否需要|有必要")) or
+                          (has(active,editorial.CAPTION) and has(active,AUDIT) and not has(active,EDIT))):
         read_only=protect=True
     if language is None:
         language_text=intent.writing_language_text(active)
@@ -211,6 +222,9 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
         for c in re.split(split,focus):
             c=c.strip()
             if not c:continue
+            if 20 in tasks and re.fullmatch(r"(?:只|仅)(?:给|要|输出|需)(?:英文|中文)?标题",c):continue
+            if 22 in tasks and editorial.notes_to_prose(focus) and re.fullmatch(r"(?:适合|准备)?(?:放在|用于|用在|放进)(?:综述|论文)?的?(?:引言|正文|讨论|结论)",c):continue
+            if has(focus,r"综述|分类框架|技术路线") and re.fullmatch(r"(?:请|根据|基于|用)?(?:现有的?|已核实的?|这批|这些|已有的?|给定的?|所附的?)*(?:阅读卡|阅读笔记)",c):continue
             ids=recognize(c,domain,language,have,focus)
             if not ids:continue
             for n in ids:add(n)
@@ -313,7 +327,7 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
         scheduling.refine(reg,ctx,profile,available,plan,lk,workflow)
     c=plan["constraints"]
     ids=[int(x["id"]) for x in plan["steps"]]
-    if (plan.get("workflow",workflow)=="review-paper" or {2,3}.intersection(ids)
+    if (plan.get("workflow",workflow)=="review-paper" or {2,3,46,47,48}.intersection(ids)
             or (not plan.get("workflow") and has(ctx["effective"],REVIEW))):
         scheduling.review_context(plan,lk,ctx['effective'])
     writers=[n for n in ids if n in (1,2,3,4,5,14,15,16,17,18,19,20,22,23,24,25,35,44)]
@@ -322,11 +336,27 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     if plan.get('topic_plan'):
         ctx['write_targets']=[]
         ctx['checks']=[v for i,v in ((30,'题录身份'),(41,'模拟同行评审'),(26,'稿件结构'),(32,'数值与统计'),(31,'主张与证据')) if i in ids]
-    if ctx["read_only"] or (ids and all(n in (26,30,31,32,37,41,42) for n in ids)):
+    if ctx["read_only"] or (ids and all(n in (13,26,30,31,32,37,41,42,46,47,48) for n in ids)):
         c["read_only"]=True
     if ctx["write_targets"] and writers and not ctx["read_only"] and not has(ctx['effective'],r"只读|仅检查|只检查|只核查|只查|只列"):
         c['read_only']=False
-    if not writers and ctx["check_targets"]:
+    # A passage in the body is not authorization to replace a manuscript field.
+    excerpt = (not workflow and not plan.get('workflow') and editorial.paragraph_only(ctx["effective"])
+               and len(writers) == 1 and writers[0] in (1,4,5,15,16,17,18,19,22,23,24,25)
+               and not set(ctx["write_targets"]).intersection({"abstract","title"}))
+    captions = (not workflow and not plan.get('workflow') and (writers == [20] or
+                 (writers == [25] and c['scope']==['figures'])))
+    if captions:
+        ctx['write_targets'] = []
+        c['scope'] = ['figures']
+        c['protect_body'] = True
+    elif excerpt:
+        if set(ctx['write_targets']) & set(ctx['protected']):
+            c['read_only'] = True
+        ctx["write_targets"] = []
+        c["scope"] = ["paragraph"]
+        c["protect_body"] = True
+    elif not writers and ctx["check_targets"]:
         c["scope"]=ctx["check_targets"]
     elif ctx['write_targets'] and writers:
         c["scope"]=ctx["write_targets"]
@@ -348,6 +378,8 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     c.update(editable_fields=allowed,locked_fields=locks,check_scope=ctx["check_targets"],
              wait_for_confirmation=bool(ctx["deferred"]),deferred=ctx["deferred"],
              language_basis=ctx["language_basis"])
+    review_synthesis.guide(plan)
+    editorial.attach(plan, ctx['effective'])
     if ctx['deferred']:
         plan["notes"].append("在确认点停止。后续指令未获授权，不在本轮执行。")
     if profile:

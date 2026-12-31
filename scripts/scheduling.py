@@ -2,6 +2,8 @@
 from __future__ import annotations
 import re
 import intent
+import editorial
+import review_synthesis
 import depth
 import research_brief
 import library as db
@@ -12,7 +14,7 @@ REVIEW_GUIDE = 'references/review-quality.md'
 
 def review_context(plan, lk, request=''):
     """Attach editorial guidance without adding a writer or a completed dependency."""
-    guided = {'01','02','03','06','07','08','12','14','15','16','19','20','21','22','24','26','35','41'}
+    guided = {'01','02','03','06','07','08','12','14','15','16','19','20','21','22','24','26','35','41',*review_synthesis.IDS}
     stages = [step for step in plan['steps'] if step['id'] in guided]
     if not stages:
         return
@@ -54,6 +56,8 @@ def read_review_context(reg, root, entry, steps, result):
         result['academic_style_guide'] = db.read(root / 'references/academic-style.md')
     if any(step['id'] in {'02','20','21','26'} for step in steps):
         result['production_guide'] = db.read(root / 'references/review-production.md')
+    if any(step.get('synthesis_guide') == review_synthesis.GUIDE for step in steps):
+        result['synthesis_guide'] = db.read(root / review_synthesis.GUIDE)
     if any(step.get('review_guide') == REVIEW_GUIDE for step in steps):
         result['review_guide'] = db.read(root / REVIEW_GUIDE)
     for step in steps:
@@ -121,7 +125,10 @@ def from_topic(reg, ctx, plan, topic, ids, positive, deny_fig):
         plan['notes'].append('题目尚无可用证据且存在确认点或来源限制。只界定问题并说明缺项，不生成无依据的结果。')
         return [6]
     opts=depth.configure(plan,text,topic=True)
-    order=[6,10 if 10 in ids else 9,27,30,11,12,8,7]
+    order=[6,10 if 10 in ids else 9,27,30,11,12]
+    if review and not systematic:
+        order.append(review_synthesis.specialist(topic + ',' + positive))
+    order.extend([8,7])
     if figure_required:
         order.extend([21,20])
     else:
@@ -154,7 +161,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         text = re.sub(r'(样文|样刊|范文|代表性论文|sample paper|writing sample|style sample)\s*' + title, r'\1', text)
         text = re.sub(title + r'(?=\s*(?:作|用|视)为(?:写作)?(?:样文|范文|样刊))', '', text)
     positive=','.join(z for z in re.split(r'[,;。！？!\n]|(?:然后|再|并|同时)(?=核|写|请|改|检|润)',text)
-                      if not re.search('禁止|不必|不要|无需|不允许|不得|不核|不查|不检|不写|不做|不分析|跳过|不用|别|do not|without',z))
+                      if not re.search('禁止|不必|不要|无需|不允许|不得|不核|不查|不检|不写|不做|不分析|跳过|不用|别(?=再|写|核|改|查|做|加|用|画|联网|检索|生成|搜|动|提取|给|发|出图)|do not|without',z))
     review_request=research_brief.is_review_request(positive)
     report_request=research_brief.is_report_request(positive)
     systematic_request=research_brief.is_systematic_request(positive)
@@ -163,7 +170,13 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
     c=plan['constraints']
     full=bool(workflow in ('full-paper','review-paper','research-report','data-paper') or re.search(
         r'(?:写|起草|生成|完成|输出|撰|做成|整理成)(?:带图|图文)(?:论文|文章)|(?:写|起草|生成|完成|撰|做成|整理成).{0,22}(?:篇|完整|整篇|研究|学术|科研|原创|中文|英文|实证|综述).{0,15}(?:论文|综述|文章|稿件)|(?:写|完成|起草|生成)(?:论文|文章|全文|初稿)|\b(?:write|draft).{0,24}(?:paper|manuscript)',positive))
-    full=full and not (ctx['read_only'] or (set(ctx['write_targets'])-{'body'} and not re.search('完整.{0,4}论文|整篇论文|撰写全文',positive)) or re.search('只改|只写|只润色|只检查|只核|仅修改|仅写|仅润色|只读|仅检查|只需检查',text))
+    local_synthesis = (not workflow and not systematic_request and ids
+                       and all(str(n) in review_synthesis.IDS for n in ids))
+    existing_review = (review_request and ids and set(ids) <= {13,22,24,26}
+                       and re.search(r'(?:已有|这篇|这份|当前|现有).{0,12}综述',positive)
+                       and not re.search(r'写一篇|写成一篇|重写全文|完整综述',positive))
+    excerpt = not workflow and (editorial.paragraph_only(positive) or local_synthesis or existing_review)
+    full=full and not (excerpt or ctx['read_only'] or (set(ctx['write_targets'])-{'body'} and not re.search('完整.{0,4}论文|整篇论文|撰写全文',positive)) or re.search('只改|只写|只润色|只检查|只核|仅修改|仅写|仅润色|只读|仅检查|只需检查',text))
     refs=bool(re.search(r'核[查对实验]|检查|是否|verify|check',positive) and
         re.search(r'(?:主张|论断|推论|说法).{0,10}(?:原文|支持|依据|证据)|(?:原文|证据).{0,10}(?:支持|论断|主张)|核查(?:主张|论断)|claim.support',positive))
     want_fig=bool(re.search(r'绘图|画图|作图|制图|配图|带有?图|画.{0,4}张图|画.{0,5}(?:折线|散点|柱状|分布|比较|统计)图|数据可视化|(?:带|含|附|有|生成|绘制).{0,6}(?:图表|插图|科研图|统计图|图形)|plot|figures?',positive))
@@ -197,7 +210,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         full=False
         if set(ids).intersection((14,22,24)) and ctx['write_targets']==['abstract']:
             ids=[n for n in ids if n!=2]
-    if (not local_review and not workflow
+    if (not local_review and not excerpt and not workflow
             and not materials and (available | set(c['available'])) <= {'samples'}
             and not (c['read_only'] or c['protect_body'] or ctx['read_only'] or ctx['protected'])
             and not re.search(r'只改|仅改|仅润色|只润色|不要动笔|先不写|只要方案|仅给方案|'
@@ -207,7 +220,7 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
         topic=intent.paper_topic(text)
     if topic:
         ids=from_topic(reg,ctx,plan,topic,ids,positive,deny_fig)
-    elif not local_review and (review_request or report_request) and re.search(
+    elif not local_review and not excerpt and (review_request or report_request) and re.search(
             r'写|起草|生成|完成|整理|做|撰写|准备|产出|形成|综述一下|draft|write', positive, re.I) \
             and not (ctx['read_only'] or c['read_only']):
         clarification=research_brief.build('',text,review=review_request,report=report_request,
@@ -223,7 +236,8 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
             plan['notes'].append('综述或调研报告缺少可执行的任务简报。先向用户确认研究方向、稿型、深度、时间范围和来源范围。')
             plan['status']='clarify'
             return plan
-    elif full and (materials or workflow in ('research-report','data-paper') or data):
+    elif full and (materials or workflow in ('research-report','data-paper') or data
+                   or (review_request and {'matrix','notes'} & available)):
         wanted_review=bool(re.search('综述|meta[ -]?分析|系统评价|prisma|systematic review',positive)) or workflow=='review-paper'
         explicit_research=bool(re.search('实证论文|原创研究|原创论文|研究型论文',positive)) or workflow in ('full-paper','data-paper')
         sysrev=bool(re.search('系统(?:性)?综述|系统评价|meta[ -]?分析|prisma|systematic review',positive))
@@ -255,8 +269,10 @@ def refine(reg,ctx,profile,available,plan,lk,workflow=None):
             plan['review_mode']='published_review_audit' if inferred=='系统综述' and not repeat else 'protocol_required'
             plan['notes'].append('复核既有汇总不代表重新检索。新综述须独立保存检索及纳排记录。')
         if review and lead==22:plan['notes'].append('英文综述由宿主按证据矩阵分节撰写，22 用于英文表述复核。')
-        others=[n for n in ids if n not in (1,2,3,4,5,6,11,12,14,15,16,17,18,19,22,23,24,26,31,32,33,34)]
+        others=[n for n in ids if n not in (1,2,3,4,5,6,11,12,14,15,16,17,18,19,22,23,24,26,31,32,33,34,46,47,48)]
         ordered.extend(n for n in others if n in (9,10,27,30))
+        if review and lead != 3 and (len(papers)>1 or {'matrix','notes'} & available):
+            ordered.append(review_synthesis.specialist(positive))
         if figure_required:
             ordered.extend([21,20])
             others=[n for n in others if n not in (20,21)]

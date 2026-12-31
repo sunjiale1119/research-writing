@@ -863,5 +863,62 @@
       "shared/upstream/Yuan1z0825--nature-skills/README.md"
     ],
     "dependencies": []
+  },
+  "decompose-review-modules": {
+    "name": "decompose-review-modules",
+    "repo": "xingtaxueshu/literature-review-skills",
+    "commit": "5f6498d67a1a3642eafa4bb7c0a693e833d1aedb",
+    "commit_date": "2026-11-02",
+    "upstream_entry": "skills/decompose-review-modules/SKILL.md",
+    "url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/decompose-review-modules/SKILL.md",
+    "entry": "skills/decompose-review-modules/SKILL.md",
+    "files": 10,
+    "entry_sha256": "9155774fea09a68d534f4f2ca6a63f18088a172a241c35199a9daa6ef679cd8c",
+    "entry_git_oid": "349ff1259a60df9630fe84c49f7eac5ce279b827",
+    "license": "MIT",
+    "license_url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/LICENSE",
+    "source_docs": [
+      "shared/upstream/xingtaxueshu--literature-review-skills/LICENSE",
+      "shared/upstream/xingtaxueshu--literature-review-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "compare-research-methods": {
+    "name": "compare-research-methods",
+    "repo": "xingtaxueshu/literature-review-skills",
+    "commit": "5f6498d67a1a3642eafa4bb7c0a693e833d1aedb",
+    "commit_date": "2026-11-02",
+    "upstream_entry": "skills/compare-research-methods/SKILL.md",
+    "url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/skills/compare-research-methods/SKILL.md",
+    "entry": "skills/compare-research-methods/SKILL.md",
+    "files": 10,
+    "entry_sha256": "0c20885df0ce5c73f4d2d4863666e6251530c4f991d19ec5c37b294ea266addd",
+    "entry_git_oid": "274e19e50244deb077d2e7495b70fbdcdce2a5ad",
+    "license": "MIT",
+    "license_url": "https://github.com/xingtaxueshu/literature-review-skills/blob/5f6498d67a1a3642eafa4bb7c0a693e833d1aedb/LICENSE",
+    "source_docs": [
+      "shared/upstream/xingtaxueshu--literature-review-skills/LICENSE",
+      "shared/upstream/xingtaxueshu--literature-review-skills/README.md"
+    ],
+    "dependencies": []
+  },
+  "survey-synthesis-builder": {
+    "name": "survey-synthesis-builder",
+    "repo": "UCL-ERL/skills",
+    "commit": "2a98a75131f0db31aeda167407dd93e19dca4f2e",
+    "commit_date": "2026-12-18",
+    "upstream_entry": "skills/writing/survey-synthesis-builder/SKILL.md",
+    "url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/skills/writing/survey-synthesis-builder/SKILL.md",
+    "entry": "skills/survey-synthesis-builder/SKILL.md",
+    "files": 2,
+    "entry_sha256": "e3ce883f76e029bed2ea0a7a26d7e587ebff7dcf8f5f3dfb9f58afcb9969ff19",
+    "entry_git_oid": "39c8c6c39a55d56eb8f8ab4156eecaefd4913aaf",
+    "license": "MIT",
+    "license_url": "https://github.com/UCL-ERL/skills/blob/2a98a75131f0db31aeda167407dd93e19dca4f2e/LICENSE",
+    "source_docs": [
+      "shared/upstream/UCL-ERL--skills/LICENSE",
+      "shared/upstream/UCL-ERL--skills/README.md"
+    ],
+    "dependencies": []
   }
 }

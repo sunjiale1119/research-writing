@@ -27,6 +27,12 @@
     ],
     "peer-review": [
       "manuscript-structure-auditor"
+    ],
+    "compare-research-methods": [
+      "decompose-review-modules"
+    ],
+    "survey-synthesis-builder": [
+      "decompose-review-modules"
     ]
   }
 }

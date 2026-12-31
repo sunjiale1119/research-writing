@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+import editorial
+
 WAIT = re.compile(r"(?:等(?:到)?|待|如果|只有|经|在|待到)(?:我|作者|用户|本人|我们)?(?:看过并|明确|先|已经|最终)?(?:确认|同意|审核通过|批准|点头|看完|审完)(?:了|后|之后|通过|同意)?(?:才|再)?|(?:确认|批准|同意)后再|(?:wait for|after|once|until|if)\s+(?:i\s+(?:agree|approve|confirm)|(?:my|author)\s+(?:approval|confirmation))",re.I)
 DENY = r"不能|不可|不得|不要|不用|不许|不允许|不准|莫|严禁|禁止|无需|别|勿|不再|不必|暂不|先不|不(?=改|动|写|修|润|碰|编|调整|处理|重)"
 ACTION = r"改动|改写|修改|润色|动|改|碰|修订|重写|编辑|调整|重构|重组|压缩|替换|重排|写|删|加|变更"
@@ -14,7 +16,7 @@ FIELDS = {"abstract": r"摘要|内容提要|abstract\b|summary paragraph",
           "results":r"结果(?:章|段|节|部分)|\bresults\b",
           "discussion":r"讨论|\bdiscussion\b","conclusion":r"结论|\bconclusions?\b",
           "references":r"参考文献|文献表|\breferences\b","body":BODY}
-WRITE = re.compile(r"润色|修订|调整|改写|重构|重新组织|重写|重组|修改|改好|压到|压缩|精简|缩短|凝练|打磨|说得更清楚|改一改|完善|修正|更新|重拟|优化|改下|编辑|改(?:一?下|动|成|为|第|中|英|正文|摘要|标题|这|引言|全|论|讨|方)|翻译|起草|拟写|撰写|写(?:一|个|英|中|摘|新|完|讨|结|正)|\b(?:polish|rewrite|edit|revise|proofread|shorten|rephrase|draft)\b",re.I)
+WRITE = re.compile(editorial.STYLE_EDIT + r"|润色|修订|调整|改写|重构|重新组织|重写|重组|修改|改好|压到|压缩|精简|缩短|凝练|打磨|说得更清楚|改一改|完善|修正|更新|重拟|优化|改下|编辑|改(?:一?下|动|成|为|第|中|英|正文|摘要|标题|这|引言|全|论|讨|方)|翻译|起草|拟写|撰写|写(?:一|个|英|中|摘|新|完|讨|结|正)|\b(?:polish|rewrite|edit|revise|proofread|shorten|rephrase|draft)\b",re.I)
 CHECK = re.compile(r"核对|核查|查验|核验|确认|帮.{0,3}看看|检查|对照|审查|比对|复核|有没有|有无|是否|一致|相符|夸大|过头|说得太满|说得这么绝对|讲重|判断|凭据|依据|证据|check|verify|validate|audit|backed by|consistent with",re.I)
 EVIDENCE = re.compile(r"事实|结论|论断|说法|主张|推论|发现|陈述|夸大|过头|支持|证据|依据|说得太满|说得这么绝对|讲重|claim|conclusion|assertion|support|evidence",re.I)
 COUNT = re.compile(r"数字|数值|数据(?!库|集)|统计|样本(?:数|量)|单位|分母|计数|数量|数目|[pn]\s*值|人数|percentages?|sample sizes?|numbers?|statistics",re.I)
@@ -25,6 +27,7 @@ ALIASES={"verify_identity":30,"check_support":31,"audit_statistics":32,"structur
          "restructure_abstract":14,"copyedit":0,"translate_zh_en":25}
 
 def fields_for(s):
+    s = editorial.caption_targets(s)
     return [k for k,pattern in FIELDS.items() if re.search(pattern,s,re.I)]
 
 def normalize(s):
@@ -70,6 +73,8 @@ def paper_topic(text):
     for pattern in (
         r'(?:以|就)?[《“"]([^》”"\n]{2,160})[》”"]',
         r'(?:(?<!可)以|就)([^,;。!?！？\n]{2,160}?)(?:这个|这[一项]?)?(?:为题|为主题|为研究对象|为选题)',
+        # "研究" may be part of the subject, as in "……的研究与应用的中文综述".
+        r'(?:围绕|关于|有关|针对|就)([^,;。!?！？\n]{2,160}?)的(?:深度|中文|英文|结构化|叙述性|系统性?|范围|文献|学术|期刊)*综述',
         r'(?:题为|(?:题目|主题|标题)(?:是|为|:)|围绕|关于|有关|针对|就)([^,;。!?！？\n]{2,160}?)(?=的?(?:'+write+r')?'+paper+r'|[,;。!?！？\n]|$)',
         r'\b(?:paper|manuscript|review)\s+(?:about|on|titled)\s+([^,;!?\n]{2,180}?)(?=\.(?:\s|$)|[,;!?\n]|$)',
     ):
@@ -111,6 +116,7 @@ def analyze(task, profile=None, lang=None, domain=None, read_only=False, semanti
     full_deny=False
     intent_map=[]
     for c in clauses:
+        c = editorial.caption_targets(c)
         if re.fullmatch(r"(?:再|然后|最后|同时)?(?:标注|附上|解释|给出|列出|说明|写明)(?:每处|各处)?(?:修改|改动)(?:原因|理由|说明|依据)",c):
             chunks.append("逐句列出理由")
             continue
