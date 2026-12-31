@@ -25,7 +25,7 @@ def main():
         root = Path(directory) / "research-writing"
         shutil.copytree(PACKAGE, root, ignore=shutil.ignore_patterns(".git", ".lifecycle", "__pycache__", "*.pyc"))
         checked = call(root, "check")
-        assert checked["version"] == "0.13.0" and checked["lifecycle"]["healthy"] == 48
+        assert checked["version"] == "0.13.1" and checked["lifecycle"]["healthy"] == 48
         passed.append("baseline health")
 
         call(root, "lifecycle", "fail", "--skill", "01", "--reason", "test primary unavailable")
@@ -48,12 +48,15 @@ def main():
         assert preview["status"] == "dry-run" and preview["skills"][0]["changed"]
         applied = call(root, "lifecycle", "update", "--skill", "01", "--source-dir", source)
         assert applied["status"] == "updated" and applied["updated"] == 1
-        assert applied["skills"][0]["version_after"] == "0.13.1"
-        assert call(root, "check")["version"] == "0.13.1"
+        series, patch = checked["version"].rsplit(".", 1)
+        next_version = f"{series}.{int(patch)+1}"
+        assert applied["skills"][0]["version_before"] == checked["version"]
+        assert applied["skills"][0]["version_after"] == next_version
+        assert call(root, "check")["version"] == next_version
         release = call(root, "lifecycle", "status")["state"]["releases"][-1]["id"]
         passed.append("offline update")
         rolled = call(root, "lifecycle", "rollback", "--release", release)
-        assert rolled["status"] == "rolled-back" and call(root, "check")["version"] == "0.13.0"
+        assert rolled["status"] == "rolled-back" and call(root, "check")["version"] == "0.13.1"
         passed.append("rollback")
 
         bad = Path(directory) / "bad-upstream"
@@ -61,7 +64,7 @@ def main():
         bad_entry = bad / "skills" / "science-research-writing" / "SKILL.md"
         bad_entry.write_text(bad_entry.read_text(encoding="utf-8").replace("name: science-research-writing", "name: invalid-skill"), encoding="utf-8")
         call(root, "lifecycle", "update", "--skill", "01", "--source-dir", bad, expect=2)
-        assert call(root, "check")["version"] == "0.13.0"
+        assert call(root, "check")["version"] == "0.13.1"
         assert call(root, "lifecycle", "health", "--skill", "01", expect=3)["status"] == "degraded"
         call(root, "lifecycle", "recover", "--skill", "01")
         passed.append("failed update auto-rollback")

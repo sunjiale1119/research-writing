@@ -320,7 +320,8 @@ def run(reg, args, root, entry, digest):
             report['instructions'] = {key:review_prose.REVIEW[key] for key in report['required_axes']}
             report['review_rule'] = (
                 '在同一 review.json 的 findings 中为 required_axes 各交一条或多条意见，excerpt 用对应段落原句。'
-                '有定位提示时须逐例回应。仍有文体问题用 revise，已处理或确需保留用 addressed 并解释理由。'
+                'opening 引用 opening.excerpt，在 assessment 写明首句如何建立研究对象和问题。后文不能代替首段。'
+                '仍有问题用 revise 退修。保留时用 addressed，逐例解释依据，按 check 给出要求的原文片段。'
                 '不要把文体问题写成研究局限。原有 method、evidence、scope 三项照常核查。')
             result['prose_review'] = report
             current['handoff'] += '，含 prose_review 指定的文体意见'

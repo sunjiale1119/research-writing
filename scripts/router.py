@@ -28,7 +28,7 @@ PROHIBIT = r"(?:请|暂时|暂|先|现在|也|都|还)?(?:不要|不用|不需�
 
 def prose_feedback(text):
     """A reader's concern authorizes diagnosis alone. A new draft needs a clear request."""
-    return (has(text, editorial.STYLE + r"|(?:表达|语言|文风|行文|语气|表述|措辞|写法|摘要|综述|正文|论文|稿件).{0,15}"
+    return (has(text, editorial.STYLE + "|" + editorial.READER_QUESTION + r"|(?:表达|语言|文风|行文|语气|表述|措辞|写法|摘要|综述|正文|论文|稿件).{0,15}"
                       r"(?:不(?:够|太|怎么)?学术|不(?:够|太)?书面|太口语|像工作报告|很奇怪|很别扭|是否学术|是否口语)"
                       r"|(?:检查|分析|诊断|评价|评估|比较|看看|对照).{0,20}(?:语言风格|行文风格|文风|语言表达|学术表达|语言(?=\s*[,。;!?]|\s*$))")
             and not has(text, EDIT+"|"+RESTRUCTURE+r"|撰写|起草|写一|写成|写作要求|编写|按.+生成一|优化|润饰|改成"))

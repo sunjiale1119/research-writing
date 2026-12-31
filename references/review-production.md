@@ -21,7 +21,7 @@ python scripts/dispatch.py review profile ../paper/paper.pdf --pages ../paper/pa
 python scripts/dispatch.py review compare ../paper/paper.pdf --reference ../paper/sample.pdf --docx ../paper/paper.docx --source ../paper/paper.md --trace ../paper/comparison.json
 ```
 
-`prose` 只定位部分易写成任务说明的句子。主笔应核对上下文，在排版前完成摘要独读和正文复核。查到问题先改源稿并复查，不能凭没有命中宣称语言合格。
+`prose` 指出需要复读的情景题开篇、摘要中的分类清单和多组实验读数等。主笔应核对上下文，在排版前分别复读摘要、引言首段和后文。查到问题先改源稿并复查，不能凭没有命中宣称语言合格。
 
 默认通过 LibreOffice 导出 PDF。Windows 装有桌面版 Word 时，可给 `render_pdf.py` 加 `--word`，仅用于本包生成的可信文档。Word 中表格、题注和公式可编辑，图像有单独的 SVG 源文件。图片文字需要相应字体，可用 `--font-zh` 与 `--font-en` 指定字体文件。未提供样文时不用执行首尾两条命令。
 

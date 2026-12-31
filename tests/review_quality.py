@@ -26,7 +26,7 @@ def main():
         assert marker in quality, marker
     assert "分路径必须同构" not in workflow and "检索前先建立" not in workflow
     registry = json.loads((ROOT / "registry.yaml").read_text(encoding="utf-8"))
-    assert registry["version"] == "0.13.0"
+    assert registry["version"] == "0.13.1"
     print(json.dumps({"passed": len(required_quality) + 14,
                       "checks": ["review quality reference", "review workflow routing", "version"]},
                      ensure_ascii=False, indent=2))

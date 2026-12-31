@@ -141,11 +141,14 @@ def handoffs(project):
     assert "review prose" in writer["next"]["prose_focus"]
     opening = "本文采用叙述性综述方法，选取十二篇研究，从三个方面梳理有关方法。"
     body = "方法的适用边界取决于证据来源 [@test]。"
-    text = "# 示例\n\n摘要　" + opening + "\n\n关键词　示例\n\n## 引言\n\n" + body
+    quiz = "某位学生考试得了九十分，这个班的教学质量就提高了吗？"
+    intro = "样本的选取方式会影响评价结果。"
+    text = "# 示例\n\n摘要　" + opening + "\n\n关键词　示例\n\n## 引言\n\n" + quiz + "\n\n" + body
     review = submit("41", **{"paper.md": text})
     report = review["prose_review"]
-    assert report["required_axes"] == ["abstract", "prose"]
-    assert report["findings"][0]["excerpt"] == opening
+    assert report["required_axes"] == ["abstract", "opening", "prose"]
+    assert {i["excerpt"] for i in report["findings"]} == {quiz,opening}
+    assert report["opening"]["excerpt"] == quiz
     assert cli("progress", "--project", project)["prose_review"] == report
     digest = dispatch.digest(project / "paper.md")
     findings = [dict(id=axis, axis=axis, excerpt=word, objection="示例异议", assessment="范围限定", action="limit")
@@ -163,16 +166,26 @@ def handoffs(project):
         dict(id="b", axis="prose", excerpt=body, objection="方法边界是否清楚",
              assessment="已交代证据来源的制约", action="addressed")])
     assessment.update(decision="revise")
+    try:
+        submit("26", **{"no-intro.json": assessment})
+    except ValueError as exc:
+        assert "opening" in str(exc)
+    else:
+        raise AssertionError("Reading the second paragraph bypassed the lead")
+    findings.append(dict(id="lead",axis="opening",excerpt=quiz,objection="无关情景",
+                         assessment="先说明研究对象",action="revise"))
     back = submit("02", **{"review.json": assessment})
-    assert back["revision"]["pending"] == ["a"]
+    assert back["revision"]["pending"] == ["a","lead"]
     corrected = "样本的覆盖范围影响估计结果的适用性。"
-    fresh = submit("41", **{"new.md": text.replace(opening, corrected)})
+    fresh = submit("41", **{"new.md": text.replace(opening, corrected).replace(quiz,intro)})
     assert not fresh["prose_review"]["findings"]
-    assert fresh["prose_review"]["required_axes"] == ["abstract", "prose"]
-    findings[-2].update(excerpt=corrected, action="addressed", assessment="已明确样本覆盖的作用")
+    assert fresh["prose_review"]["required_axes"] == ["abstract", "opening", "prose"]
+    findings[-1].update(excerpt=intro, action="addressed", assessment="先陈述抽样问题")
+    findings[-3].update(excerpt=corrected, action="addressed", assessment="已明确样本覆盖的作用")
     new = dispatch.digest(project / "new.md")
     structure = submit("26", **{"review2.json": dict(document_hash=new, markdown_hash=new, decision="pass", findings=findings,
-                                         responses=[dict(id="a", excerpt=corrected, change="删去流程并明确条件")])})
+                                         responses=[dict(id="a", excerpt=corrected, change="删去流程并明确条件"),
+                                                    dict(id="lead", excerpt=intro, change="直接交代样本选取问题")])})
 
     assert structure["synthesis_context"]["concepts"]==["标签"]
     report = dict(document_hash=new,findings=[dict(detail="结构示例")],status="pass",

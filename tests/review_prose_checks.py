@@ -31,19 +31,21 @@ def check_text():
                 "\n\n> " + chain + "\n\n|文本|" + chain + "|\n\n```\n" + chain +
                 "\n```\n\n## 参 考 文 献\n[1] " + chain)
         result = prose.inspect(text)
-        assert result["required_axes"] == ["abstract", "prose"]
+        assert result["required_axes"] == ["abstract", "opening", "prose"]
         assert result["counts"] == {"workflow": 1, "checklist": 1}, result
         assert [item["excerpt"] for item in result["findings"]] == [chain, instructions]
         for f in result["findings"]:
             assert f["excerpt"].splitlines()[0] in text.splitlines()[f["line"] - 1]
         a = dict(axis="abstract", excerpt=chain, action="revise")
         b = dict(axis="prose", excerpt=instructions, action="addressed")
-        prose.validate(text, [a,b], result)
+        first = dict(axis="opening", excerpt=instructions.split("。")[0]+"。", action="addressed")
+        prose.validate(text, [a,first,b], result)
+        reject(text, [a,b], "opening")
         reject(text, [b], "abstract")
-        reject(text, [a], "prose")
+        reject(text, [a,first], "prose")
         reject(text, [dict(a, excerpt=normal), b], "对应段落")
-        reject(text, [a, dict(b, action="limit")], "研究局限")
-        reject(text, [a, dict(b, excerpt=normal)], "提示")
+        reject(text, [a, first, dict(b, action="limit")], "研究局限")
+        reject(text, [a, first, dict(b, excerpt=normal)], "提示")
     for specimen in (chain, chain.replace("，纳入", "。纳入"), chain.replace("纳入", "纳\n入\n")):
         for slot in ("摘要：", "## 研究范围\n", "## 结论\n"):
             assert prose.inspect(slot + specimen)["findings"][0]["code"] == "workflow"
