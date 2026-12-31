@@ -1,0 +1,382 @@
+{
+  "version": "0.12.12",
+  "reference_doi": "10.12178/1001-0548.2025187",
+  "cutoff": "2025-09-22",
+  "retrieved_on": "2026-12-31",
+  "count_scope": "按参考文献标题之前的 PDF 文本流统计，含可提取的标题、摘要、页眉、表文和图注。chars 为非空白字符。",
+  "reference": {
+    "pages": 29,
+    "first_reference_page": 20,
+    "hanzi": 22665,
+    "chars": 37026,
+    "figures": 9,
+    "tables": 7,
+    "references": 219
+  },
+  "first_draft": {
+    "pages": 25,
+    "first_reference_page": 19,
+    "hanzi": 21943,
+    "chars": 29387,
+    "figures": 9,
+    "tables": 7,
+    "references": 202
+  },
+  "manuscript": {
+    "pages": 29,
+    "first_reference_page": 20,
+    "hanzi": 23355,
+    "chars": 31406,
+    "figures": 9,
+    "tables": 7,
+    "references": 202
+  },
+  "author_review": {
+    "revisions": 7,
+    "limitations": 1,
+    "first_draft_caption_flags": 2,
+    "final_caption_note_checks": 16,
+    "final_layout_warnings": []
+  },
+  "handoff": {
+    "controller": "research-writing",
+    "completed": [
+      {
+        "id": "06",
+        "skill": "rw-research-question"
+      },
+      {
+        "id": "09",
+        "skill": "paper-search-pro"
+      },
+      {
+        "id": "27",
+        "skill": "citation-management"
+      },
+      {
+        "id": "30",
+        "skill": "reference-checker"
+      },
+      {
+        "id": "11",
+        "skill": "rw-paper-extractor"
+      },
+      {
+        "id": "12",
+        "skill": "evidence-matrix-builder"
+      },
+      {
+        "id": "08",
+        "skill": "locate-review-research-gap"
+      },
+      {
+        "id": "07",
+        "skill": "good-story"
+      },
+      {
+        "id": "21",
+        "skill": "scientific-visualization"
+      },
+      {
+        "id": "20",
+        "skill": "figure-legend-writer"
+      },
+      {
+        "id": "02",
+        "skill": "chinese-academic-paper-assistant"
+      },
+      {
+        "id": "41",
+        "skill": "peer-review"
+      },
+      {
+        "id": "26",
+        "skill": "manuscript-structure-auditor"
+      },
+      {
+        "id": "32",
+        "skill": "rw-statistics-audit"
+      },
+      {
+        "id": "31",
+        "skill": "rw-claim-audit"
+      }
+    ],
+    "read_by_writer": [
+      "22"
+    ],
+    "revision_sequence": [
+      "02",
+      "41"
+    ],
+    "skipped": []
+  },
+  "sources": {
+    "conference": 176,
+    "journal": 12,
+    "preprint": 14,
+    "cited": 202,
+    "citation_positions": 193,
+    "citation_links": 255,
+    "notes": "作者侧检查。引文记录匹配与语义核查的用途不同，均不等于期刊外审。"
+  },
+  "number_checks": {
+    "cells_in_extraction": 543,
+    "additional_task_cells_checked": 4,
+    "studies": 8,
+    "pairs_depth": 60,
+    "pairs_grain": 120,
+    "shared_rows": true,
+    "independent_tests": false
+  },
+  "replay": {
+    "scope": "使用同一组已备输入，在独立 Python 环境复测选路、重绘、成稿和引文匹配。未再次从零检索与写作。",
+    "python": "3.14.7",
+    "dependencies": {
+      "lxml": "6.2.1",
+      "pillow": "13.0.0",
+      "pymupdf": "1.28.2",
+      "python-docx": "1.2.0",
+      "typing_extensions": "4.16.0"
+    },
+    "matching_plan": true,
+    "figure_files": {
+      "f01.png": true,
+      "f01.svg": true,
+      "f02.png": true,
+      "f02.svg": true,
+      "f03.png": true,
+      "f03.svg": true,
+      "f04.png": true,
+      "f04.svg": true,
+      "f05.png": true,
+      "f05.svg": true,
+      "f06.png": true,
+      "f06.svg": true,
+      "f07.png": true,
+      "f07.svg": true,
+      "f08.png": true,
+      "f08.svg": true,
+      "f09.png": true,
+      "f09.svg": true
+    },
+    "word": {
+      "parts": 30,
+      "same_content": true,
+      "nonidentical_parts": [],
+      "same_citation_order": true
+    },
+    "pdf": {
+      "renderer": "Microsoft Word",
+      "pages": 29,
+      "same_text_pages": 29,
+      "same_raster_pages_110dpi": 29,
+      "raster_hashes": [
+        {
+          "page": 1,
+          "original": "c6053504fb529e5c84299b38660cae7c18c973469be0f760575d3bb7590794d2",
+          "new": "c6053504fb529e5c84299b38660cae7c18c973469be0f760575d3bb7590794d2",
+          "equal_text": true
+        },
+        {
+          "page": 2,
+          "original": "db77a2ba7f4ec725581f5ece1f8e734527fe1d03d3c87d78053d6f61c544ec56",
+          "new": "db77a2ba7f4ec725581f5ece1f8e734527fe1d03d3c87d78053d6f61c544ec56",
+          "equal_text": true
+        },
+        {
+          "page": 3,
+          "original": "8098a62f71681626e918455c805fee6459272162718d28fe1b611f00913f8d58",
+          "new": "8098a62f71681626e918455c805fee6459272162718d28fe1b611f00913f8d58",
+          "equal_text": true
+        },
+        {
+          "page": 4,
+          "original": "72b72cecb2ce4bd347c4db0c5b08a9af5c7970047aa6b8e348451711f90cb7d3",
+          "new": "72b72cecb2ce4bd347c4db0c5b08a9af5c7970047aa6b8e348451711f90cb7d3",
+          "equal_text": true
+        },
+        {
+          "page": 5,
+          "original": "a31049d1412e3822bf3ee272d9b561a42f922b17ccef4681264cd713086cc36e",
+          "new": "a31049d1412e3822bf3ee272d9b561a42f922b17ccef4681264cd713086cc36e",
+          "equal_text": true
+        },
+        {
+          "page": 6,
+          "original": "2f5a1b8a1594d4ddaf8a6cd5856f772ce38a83788c504143726889579e1cb2db",
+          "new": "2f5a1b8a1594d4ddaf8a6cd5856f772ce38a83788c504143726889579e1cb2db",
+          "equal_text": true
+        },
+        {
+          "page": 7,
+          "original": "135d63618be95b93d4b65fdeaf388a0cfaecb1a456d2d97aa6748255903f73ce",
+          "new": "135d63618be95b93d4b65fdeaf388a0cfaecb1a456d2d97aa6748255903f73ce",
+          "equal_text": true
+        },
+        {
+          "page": 8,
+          "original": "4a412ede0769849152d10097c087b0087903b6dc34cd2f31a5211eea38aa8813",
+          "new": "4a412ede0769849152d10097c087b0087903b6dc34cd2f31a5211eea38aa8813",
+          "equal_text": true
+        },
+        {
+          "page": 9,
+          "original": "3a6a805df640202776142e6faa4765d37dead712436b1c1b7938c7bebe5492aa",
+          "new": "3a6a805df640202776142e6faa4765d37dead712436b1c1b7938c7bebe5492aa",
+          "equal_text": true
+        },
+        {
+          "page": 10,
+          "original": "cd52c244cbcabdc7340b220870c7067542a7926376a9b68ddbc20df3e9f573fd",
+          "new": "cd52c244cbcabdc7340b220870c7067542a7926376a9b68ddbc20df3e9f573fd",
+          "equal_text": true
+        },
+        {
+          "page": 11,
+          "original": "7db5770579dc27722c08ba1626164e7e89a3d60c208686615b943ff54f45a8d1",
+          "new": "7db5770579dc27722c08ba1626164e7e89a3d60c208686615b943ff54f45a8d1",
+          "equal_text": true
+        },
+        {
+          "page": 12,
+          "original": "f0e486c8c687a7ece2ff5594a7b8e336e70213d700451064a5900ee5988ee329",
+          "new": "f0e486c8c687a7ece2ff5594a7b8e336e70213d700451064a5900ee5988ee329",
+          "equal_text": true
+        },
+        {
+          "page": 13,
+          "original": "fda785349cbd1b08c49ee6ecb2910d03cf6b6f9473cbef7aa52c756d777c14c8",
+          "new": "fda785349cbd1b08c49ee6ecb2910d03cf6b6f9473cbef7aa52c756d777c14c8",
+          "equal_text": true
+        },
+        {
+          "page": 14,
+          "original": "bd90b4641dd82bf15427cc202c21ca2c9843efe4109d115846cdd816d3725961",
+          "new": "bd90b4641dd82bf15427cc202c21ca2c9843efe4109d115846cdd816d3725961",
+          "equal_text": true
+        },
+        {
+          "page": 15,
+          "original": "04324f1fac4c89145583f3eaa89714fd550358e3977a8f104265797b96750a9f",
+          "new": "04324f1fac4c89145583f3eaa89714fd550358e3977a8f104265797b96750a9f",
+          "equal_text": true
+        },
+        {
+          "page": 16,
+          "original": "f00a2b58bc3efcdb7fb3ba25b3c3afff575ead3bd5ccc8c742feee9b89c16736",
+          "new": "f00a2b58bc3efcdb7fb3ba25b3c3afff575ead3bd5ccc8c742feee9b89c16736",
+          "equal_text": true
+        },
+        {
+          "page": 17,
+          "original": "143daf14a44d65a10758068524f76511fdd806647698104d38baeea0895a2ef7",
+          "new": "143daf14a44d65a10758068524f76511fdd806647698104d38baeea0895a2ef7",
+          "equal_text": true
+        },
+        {
+          "page": 18,
+          "original": "ba56e802c856f158a2280cfe59c8902f7daf43e8f00091a07d618317310d5ff6",
+          "new": "ba56e802c856f158a2280cfe59c8902f7daf43e8f00091a07d618317310d5ff6",
+          "equal_text": true
+        },
+        {
+          "page": 19,
+          "original": "4a92ac117386a5f6792f7bb2b35a7f567657ad98c16240bb29add788dfd6fc97",
+          "new": "4a92ac117386a5f6792f7bb2b35a7f567657ad98c16240bb29add788dfd6fc97",
+          "equal_text": true
+        },
+        {
+          "page": 20,
+          "original": "dcf5994da37964a3e1e2b409e964b011e87bf1b8b442c691b0aa5b9d78a63e2b",
+          "new": "dcf5994da37964a3e1e2b409e964b011e87bf1b8b442c691b0aa5b9d78a63e2b",
+          "equal_text": true
+        },
+        {
+          "page": 21,
+          "original": "e92ef6a526a4803fbc6bc169f23621a976db3603db948d8f0b7e5e1970a1f835",
+          "new": "e92ef6a526a4803fbc6bc169f23621a976db3603db948d8f0b7e5e1970a1f835",
+          "equal_text": true
+        },
+        {
+          "page": 22,
+          "original": "ef584fc781a2e651e12f7093d315de04e9a017ff81d7f801382c7a2f92b77961",
+          "new": "ef584fc781a2e651e12f7093d315de04e9a017ff81d7f801382c7a2f92b77961",
+          "equal_text": true
+        },
+        {
+          "page": 23,
+          "original": "3336a4780af8c13dd0d465a4bc5239f63eef8a760aa78b90a87d7edc3eb3c496",
+          "new": "3336a4780af8c13dd0d465a4bc5239f63eef8a760aa78b90a87d7edc3eb3c496",
+          "equal_text": true
+        },
+        {
+          "page": 24,
+          "original": "09e2c4897b01c04c8bc6ff073363cdbfd3720882f86e678fa89f7739a384115c",
+          "new": "09e2c4897b01c04c8bc6ff073363cdbfd3720882f86e678fa89f7739a384115c",
+          "equal_text": true
+        },
+        {
+          "page": 25,
+          "original": "7f24cfdb66ca53c2e035d8bdb2f159907925c9034e0a4fdaeb3020ab3de4a3c1",
+          "new": "7f24cfdb66ca53c2e035d8bdb2f159907925c9034e0a4fdaeb3020ab3de4a3c1",
+          "equal_text": true
+        },
+        {
+          "page": 26,
+          "original": "f2eaae88c912a51a180220e16a81f2dae4c9ccbc2181b1bf57e024bcdba1a74e",
+          "new": "f2eaae88c912a51a180220e16a81f2dae4c9ccbc2181b1bf57e024bcdba1a74e",
+          "equal_text": true
+        },
+        {
+          "page": 27,
+          "original": "6010b5cdf2d088ea93c44f652a573d3a97d60d58c0582117df0b3274e6e5ab1f",
+          "new": "6010b5cdf2d088ea93c44f652a573d3a97d60d58c0582117df0b3274e6e5ab1f",
+          "equal_text": true
+        },
+        {
+          "page": 28,
+          "original": "a4e773a68e60442ec6bfe96ef51def557293facfbba15c5d89935b39ff62ee80",
+          "new": "a4e773a68e60442ec6bfe96ef51def557293facfbba15c5d89935b39ff62ee80",
+          "equal_text": true
+        },
+        {
+          "page": 29,
+          "original": "b7729ce814e5105c08364f49d85997086a9f9bcc4f88ca0e29fd227ad534af98",
+          "new": "b7729ce814e5105c08364f49d85997086a9f9bcc4f88ca0e29fd227ad534af98",
+          "equal_text": true
+        }
+      ]
+    },
+    "regression_scripts": [
+      "academic_style.py",
+      "auto_update_visibility.py",
+      "delivery_formats.py",
+      "extended.py",
+      "figure_policy.py",
+      "local_checks.py",
+      "logic_coherence.py",
+      "publication_mode.py",
+      "regression07.py",
+      "regression08.py",
+      "regression09.py",
+      "regression10.py",
+      "research_brief.py",
+      "review_layout.py",
+      "review_production.py",
+      "review_quality.py",
+      "review_routing.py",
+      "routing_checks.py",
+      "self_update.py",
+      "skill_usage.py"
+    ]
+  },
+  "public_file_sha256": {
+    "page-03.png": "6a47644cfffd4880a49cf0f25dd54882bb30a504fb5e9ca17987432e1ddfad92",
+    "page-05.png": "fad8a01dae2eab7efed387f98c40467eaa66f05e40a0dc75451659056b6cc00b",
+    "page-17.png": "e316544116799a5f9730652b6a64bb8a8910f33849e81ac12855997b57c5765c",
+    "figure-03.png": "a7cae017fd065c5d3d185f2bd9292331687cec2c5c9fd9c3cadb1f612283e6e8",
+    "depth.csv": "2fd6fd1500df9e9100c4f93e96227eac1614223f279e4110de4560747a672c7f",
+    "granularity.csv": "33b086f4cc91e57dc49e2c6fb605ef653495662bad3d9680b089f67c5dab0f63"
+  }
+}

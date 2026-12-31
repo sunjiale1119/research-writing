@@ -1,6 +1,6 @@
 """Render a finalized Word manuscript to PDF with a deterministic, checked handoff.
 
-The helper delegates layout to LibreOffice/OpenOffice in headless mode. It never
+The helper delegates layout to LibreOffice/OpenOffice in headless mode or, explicitly, desktop Word. It never
 silently substitutes a preview image for a PDF. A missing renderer, conversion
 failure, or malformed output returns a structured error and a non-zero exit code.
 """
@@ -75,11 +75,46 @@ def validate_docx(path: Path) -> None:
         raise ValueError("无法读取 Word 文件，请先确认文件未损坏") from exc
 
 
-def convert(input_path: Path, output_path: Path, renderer: Path, timeout: int) -> dict:
+def word_command():
+    if os.name != "nt":
+        raise ValueError("--word 需要 Windows 和已安装的桌面版 Word")
+    host = shutil.which("powershell.exe") or shutil.which("pwsh.exe")
+    if not host:
+        raise ValueError("未找到 PowerShell，无法使用 Word 导出")
+    return [host, "-NoLogo", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$app = $null
+$doc = $null
+try {
+    $app = New-Object -ComObject Word.Application
+    $app.Visible = $false
+    $app.DisplayAlerts = 0
+    $app.AutomationSecurity = 3
+    $doc = $app.Documents.Open($env:RW_WORD_INPUT, $false, $true, $false)
+    $doc.Repaginate()
+    $doc.ExportAsFixedFormat($env:RW_WORD_OUTPUT, 17)
+} finally {
+    $noSave = 0
+    try {
+        if ($null -ne $doc) { $doc.Close([ref]$noSave) }
+    } finally {
+        if ($null -ne $app) { $app.Quit([ref]$noSave) }
+    }
+}
+"""]
+
+
+def convert(input_path: Path, output_path: Path, renderer: Path | None, timeout: int) -> dict:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".rw-pdf-", dir=output_path.parent) as temp:
         temp_dir = Path(temp)
-        command = [
+        # Use a literal PowerShell program. User file names never become shell code.
+        env = None
+        if renderer is None:
+            env = dict(os.environ, RW_WORD_INPUT=str(input_path.resolve()),
+                       RW_WORD_OUTPUT=str((temp_dir / (input_path.stem+".pdf")).resolve()))
+        command = word_command() if renderer is None else [
             str(renderer),
             "--headless",
             "--nologo",
@@ -96,7 +131,7 @@ def convert(input_path: Path, output_path: Path, renderer: Path, timeout: int) -
         try:
             result = subprocess.run(
                 command,
-                capture_output=True,
+                env=env, capture_output=True,
                 text=True,
                 encoding="utf-8",
                 errors="replace",
@@ -109,7 +144,7 @@ def convert(input_path: Path, output_path: Path, renderer: Path, timeout: int) -
             raise RuntimeError(f"PDF 转换超过 {timeout} 秒，已终止") from exc
         if result.returncode != 0:
             detail = (result.stderr or result.stdout).strip()[-2000:]
-            raise RuntimeError(f"LibreOffice 转换失败，退出码 {result.returncode}。{detail}")
+            raise RuntimeError(f"{renderer or 'Microsoft Word'} 转换失败，退出码 {result.returncode}。{detail}")
         generated = temp_dir / f"{input_path.stem}.pdf"
         if not generated.is_file():
             files = [p.name for p in temp_dir.iterdir()]
@@ -126,7 +161,7 @@ def convert(input_path: Path, output_path: Path, renderer: Path, timeout: int) -
         "status": "ok",
         "input": str(input_path),
         "output": str(output_path),
-        "renderer": str(renderer),
+        "renderer": str(renderer or "Microsoft Word"),
         "input_sha256": sha256(input_path),
         "output_sha256": sha256(output_path),
         "output_bytes": output_path.stat().st_size,
@@ -139,7 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("input", type=Path, help="最终 Word 稿（.docx）")
     parser.add_argument("--output", type=Path, help="PDF 输出路径，默认与输入同名")
-    parser.add_argument("--renderer", help="soffice/libreoffice 可执行文件路径，优先级高于自动发现")
+    render_group = parser.add_mutually_exclusive_group()
+    render_group.add_argument("--word", action="store_true", help="仅用于可信的本包成稿，在 Windows 中通过桌面 Word 只读导出")
+    render_group.add_argument("--renderer", help="soffice/libreoffice 可执行文件路径，优先级高于自动发现")
     parser.add_argument("--timeout", type=int, default=180, help="转换超时秒数，默认 180")
     parser.add_argument("--force", action="store_true", help="允许覆盖已有 PDF")
     args = parser.parse_args(argv)
@@ -157,8 +194,8 @@ def main(argv: list[str] | None = None) -> int:
             return fail(f"输出文件已存在：{output_path}。如需覆盖请加 --force", code="output_exists")
         if args.timeout <= 0:
             return fail("--timeout 必须是正整数", code="invalid_timeout")
-        renderer = find_renderer(args.renderer or os.environ.get("RW_PDF_RENDERER"))
-        if renderer is None:
+        renderer = None if args.word else find_renderer(args.renderer or os.environ.get("RW_PDF_RENDERER"))
+        if not args.word and renderer is None:
             return fail(
                 "未找到 LibreOffice/OpenOffice 的 soffice。请安装 LibreOffice，或用 --renderer 指定路径。",
                 code="renderer_missing",

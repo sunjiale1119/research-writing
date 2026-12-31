@@ -24,10 +24,10 @@ def main() -> None:
 
     require_all(writing, (
         "主线先行与章节推导", "argument-map.json", "中心研究问题",
-        "判断—依据—解释—边界—衔接", "相邻章节之间必须存在明确的承接句",
+        "判断—依据—解释—边界—衔接", "相邻章节之间必须存在明确的论证关系",
     ), "writing mainline contract")
     require_all(depth, (
-        "主线与论证图", "3—5 个子主张", "证据支持", "竞争解释",
+        "主线与论证图", "完成取证后", "证据支持", "竞争解释",
         "下一步推论",
     ), "depth argument map")
     require_all(review, (

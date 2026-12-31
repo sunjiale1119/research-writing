@@ -9,6 +9,7 @@ from pathlib import Path
 import citations
 import library as db
 import router
+import scheduling
 import depth
 import tablefile
 
@@ -181,14 +182,20 @@ def run(reg, args, root, entry, digest):
     if base.is_relative_to(root):
         raise ValueError('请在技能目录外建立独立的写作项目')
     target=base/'progress.json'
+    if args.have and not args.task:
+        raise ValueError('--have 仅在首次启动时与 --task 一起使用')
     if args.task:
         if args.submit or base.exists():
             raise ValueError('初次使用新项目路径，继续已有任务请省略 --task')
-        state={'task':args.task,'version':reg['version'],'history':[]}
+        state={'task':args.task,'version':reg['version'],'history':[],'have':args.have or []}
     else:
         state=db.load(target)
-    plan=router.suggest(reg,state['task'])
-    if not plan.get('topic_plan') or plan['topic_plan']['source']!='public':
+    plan=router.suggest(reg,state['task'],have=state.get('have'))
+    if plan.get('clarification') and args.task:
+        return dict(status='clarify',task=state['task'],clarification=plan['clarification'],
+                    completed=[],next=None,executed=False)
+    if (not plan.get('steps') or not plan.get('topic_plan',{}).get('writer')
+            or plan['topic_plan']['source']!='public'):
         raise ValueError('progress 仅适用于允许公开检索的按题写全文请求，其他任务按 plan 和相应工作流执行')
     writer=plan['topic_plan']['writer']
     signature=hashlib.sha256(db.dump(plan).encode()).hexdigest()
@@ -279,7 +286,9 @@ def run(reg, args, root, entry, digest):
         if current['id']=='41':
             result['review_context']='限本任务新稿的作者侧模拟自检。采用 41 审阅维度和本地交接规则，披露非独立性质。未启动期刊外审，不可虚填期刊授权。'
         loaded={k:entry(reg,k)[1] for k in [*current['requires'],current['skill']]}
-        if args.read:result['instructions']=loaded
+        if args.read:
+            result['instructions']=loaded
+            scheduling.read_review_context(reg,root,entry,[current],result)
     if args.task or args.submit:
         if args.task:base.mkdir(parents=True,exist_ok=False)
         state.update({k:result[k] for k in ('status','writer','skipped','skill_usage')})

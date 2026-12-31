@@ -46,6 +46,12 @@ python scripts/template.py "journal.docx" --samples "samples.json" --fields "fie
 python scripts/template.py "journal.tex" --samples "samples.json" --fields "fields.json" --out "reformatted.tex"
 ```
 
+## 综述的默认排版
+
+没有期刊硬性要求时，执行 [综述的图表与文体规则](review-quality.md)。显式设置题目、摘要标签、正文、各级标题、引文、超链接和页眉页脚为黑色，检查 Word 主题色的继承。三线表只保留表顶线、表头下横线和表底线，允许分组辅助线。表跨页时重复表头，图题和表题随图表。单栏或双栏取决于版心和图表可读性，不照搬样文的版心和出版信息。中文 Word 优先复用 `assets/templates/review-zh.docx` 的样式。摘要和关键词的标签与内容分开设字形。作者姓名与单位有实值时分段套用 RWAuthor、RWAffiliation，缺少信息不造署名。正文用 Normal，图题、表题及表内文字分别用 Caption、RWTableCaption、RWTableText，参考文献用 RWReferences。保留真实题名，按论证调整章节。
+
+从 Skill 根目录运行 `python scripts/check_review_layout.py --check-fonts 路径/稿件.docx`。0 表示扫描范围内未发现问题，3 表示需按模板复核，2 表示文件检查失败。中文稿按提示词的字号表核对。仅核对配色时省略 `--check-fonts`。脚本抽查可识别段落的显式样式，不解析主题字体和所有上标。图内颜色、表格是否为图片、跨页和正文引图关系仍要逐页复核。
+
 ## 模板与引用一起迁移
 
 保留作者最新主稿和引用键。将章节、引文样式、文末表位置分别记录，按模板中的最终出现顺序排列。作者上传模板与 CSL、BST 或 biblatex 文件时，检查它们的适用版本和投稿阶段。期刊示例里的文献不加入项目文献库。
@@ -56,4 +62,4 @@ python scripts/template.py "journal.tex" --samples "samples.json" --fields "fiel
 
 ## 定稿核对
 
-逐项核对标题层级、字词数、图注和表注、交叉引用、文献键、署名及声明。保留旧稿中未被新模板接收的内容，交由作者决定。Word 检查实际分页，LaTeX 在适合的环境中核对编译、引用和缺失文件。内置中文 TeX 使用 XeLaTeX、ctex 和 Fandol 字体。说明实际验证范围，不能从一次静态检查推断已满足期刊的所有要求。
+逐项核对标题层级、字词数、图注和表注、交叉引用、文献键、署名及声明。保留旧稿中未被新模板接收的内容，交由作者决定。Word 检查实际分页，LaTeX 在适合的环境中核对编译、引用和缺失文件。内置中文 TeX 使用 XeLaTeX 和 ctex，综述模板优先采用本机的宋体、黑体、楷体和仿宋，找不到时用 Fandol。说明实际验证范围，不能从一次静态检查推断已满足期刊的所有要求。

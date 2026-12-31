@@ -1,26 +1,37 @@
-% Compile with XeLaTeX. The bracketed text is for the author to replace.
-\documentclass[12pt,letterpaper]{article}
+% Compile with XeLaTeX. Keep the journal rules when supplied.
+\documentclass[12pt,a4paper]{article}
 \usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
-\setlength{\textwidth}{6.5in}
-\setlength{\textheight}{9in}
-\setlength{\oddsidemargin}{0pt}
-\setlength{\topmargin}{-0.5in}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{2pt}
+\setlength{\textwidth}{170mm}
+\setlength{\textheight}{252mm}
+\setlength{\oddsidemargin}{-5.4mm}
+\setlength{\topmargin}{-10mm}
+% Fandol remains the portable fallback when system CJK fonts are absent.
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{}
+\IfFontExistsTF{SimHei}{\newCJKfontfamily\rwhei{SimHei}}{\newcommand{\rwhei}{\heiti}}
+\IfFontExistsTF{KaiTi_GB2312}{\newCJKfontfamily\rwkai{KaiTi_GB2312}}{%
+  \IfFontExistsTF{KaiTi}{\newCJKfontfamily\rwkai{KaiTi}}{\newcommand{\rwkai}{\kaishu}}}
+\IfFontExistsTF{FangSong_GB2312}{\newCJKfontfamily\rwfang{FangSong_GB2312}}{%
+  \IfFontExistsTF{FangSong}{\newCJKfontfamily\rwfang{FangSong}}{\newcommand{\rwfang}{\fangsong}}}
+\newcommand{\rwbody}{\fontsize{10.5bp}{15.75bp}\selectfont}
+\newcommand{\rwsmall}{\fontsize{9bp}{12.15bp}\selectfont}
+\newcommand{\rwtabletext}{\fontsize{7.5bp}{11bp}\selectfont}
 \makeatletter
-\renewcommand{\section}{\@startsection{section}{1}{0pt}{-9pt}{4pt}{\large\bfseries}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{9bp}{5bp}{\rwhei\fontsize{14bp}{21bp}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{5bp}{2bp}{\rwhei\rwbody}}
 \makeatother
 \newcommand{\slot}[2]{[#2]}
 \begin{document}
+\rwbody
+\setlength{\parindent}{2em}
 \begin{center}
-{\Large\bfseries \slot{title}{综述题目，点明主题及讨论范围}\par}
-\slot{authors}{作者姓名、单位及通讯方式，匿名稿按要求另附}
+{\rwhei\fontsize{18bp}{28bp}\selectfont \slot{title}{综述题目，点明主题及讨论范围}\par}
+{\rwfang\fontsize{14bp}{21bp}\selectfont \slot{authors}{作者姓名、单位及通讯方式，匿名稿按要求另附}\par}
 \end{center}
 
-\section*{摘要}
-\slot{abstract}{说明综述关注的问题、涉及的文献范围、主要共识与仍有争议的结论。}
-
-\textbf{关键词}\quad\slot{keywords}{关键词一，关键词二，关键词三}
+{\rwsmall\setlength{\parindent}{2em}
+{\rwhei 摘要：}{\rwkai \slot{abstract}{说明综述关注的问题、涉及的文献范围、主要共识与仍有争议的结论。}}\par
+{\rwhei 关键词：}{\rwkai \slot{keywords}{关键词一，关键词二，关键词三}}\par}
 
 \section*{引言}
 \slot{intro}{界定核心概念，说明为什么需要综合这些研究，以及本文要回答的问题。}
@@ -37,6 +48,7 @@
 \section*{声明}
 \slot{declarations}{按实际情况填写资助、利益冲突、数据可用性及适用的伦理信息。}
 
-\section*{参考文献}
+\begin{center}{\rwhei\rwbody 参\quad 考\quad 文\quad 献}\end{center}
+\rwsmall\noindent
 \slot{references}{列出正文实际引用的文献，逐条核对题录和原文。}
 \end{document}

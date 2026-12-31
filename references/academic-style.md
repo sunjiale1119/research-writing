@@ -23,12 +23,46 @@
 - 无证据的因果、优越性和普遍性判断，例如“该方法有效”“模型优于传统方法”“适用于所有场景”。
 - 同一段同时混合背景、结果、解释和建议，导致读者无法判断句子功能。
 
-## 推荐句式
+## 发现与限定如何安排
 
-段落优先采用“判断—依据—解释—边界—衔接”。例如先说明“现有研究主要支持某一条件下的判断”，随后给出研究或数据，解释其支持范围，说明不能外推到哪里，再交代下一段需要解决的问题。不要把这套句式机械地重复为固定模板，句子功能清楚比表面整齐更重要。
+写摘要、引言或结论时，先找出读者读完后应能复述的那项发现，说明它回答哪个疑问。正文安排最能检验这项解释的比较，交代条件和结果。综述的贡献可以是澄清两项看似矛盾的发现、识别既有比较中被忽略的条件，或指出在哪种材料下应改变原判断。让读者看到推理，少作自我评价。
+
+逐句区分两种限定。改变读者对结论真值、适用人群、时间窗、指标或不确定性判断的信息，必须与结论一起保留。反复致歉、反复声明没有完成任务以外的工作、预先替假想读者提出而全文并未处理的质疑，可以删减。方法限制集中讲清一次，必要时在摘要或图注保留会改变解读的条件。不要按词表删除“仅”“未能”“下降”等事实用语。
+
+例如，假设某个固定测试中，扩大候选集提高了召回率，回答正确率却下降。把两项变化放在同一句中，再考察新增证据是否进入上下文。不要只留召回率，也不要在没有对照时认定噪声是唯一原因。保留预设主要终点、对照和不利结果，不能在看到结果后改换评价口径或把事后发现包装为事前假设。压缩或返修时同步核对原稿的否定、分母、数值与来源。用户限定修改范围时，仅修改授权部分。
+
+## 段落复读
+
+用“判断—依据—解释—边界—衔接”复读一组相关段落。例如先说明“现有研究主要支持某一条件下的判断”，随后给出研究或数据，解释其支持范围，说明不能外推到哪里，再交代下一段需要解决的问题。不要把这套句式机械地重复为固定模板，句子功能清楚比表面整齐更重要。
 
 ## 文体交付门槛
 
 完整中文论文、综述和调研报告默认按期刊级书面表达处理。目标期刊或用户提供样文时，以其稳定术语、句式密度和章节习惯为叠加约束。没有目标期刊时，采用正式、克制、证据导向的通用学术文体。
 
 学术表达检查应保存为 `style-review.md` 或等价记录，至少写明检查范围、主要问题类型、代表性改写和仍需作者确认的表述。主稿不写内部检查过程。发现大量口语、宣传性判断、术语漂移或语气超过证据时，状态标为 `needs-revision`，先修正文再排版。
+
+## 方法出处
+
+关于聚焦发现和减少防御性写作的思路参考 [Adkid-Zephyr / anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/tree/e65bd9d8bf8ed8b9af809e5aff8237d76370876d)。本项目独立编写相应规则，保留反证和主要终点，未将该仓库安装为执行入口。
+
+MIT License
+
+Copyright (c) 2026 Adkid-Zephyr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

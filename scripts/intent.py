@@ -30,6 +30,27 @@ def fields_for(s):
 def normalize(s):
     return unicodedata.normalize("NFKC",s).replace("’","'").strip().lower()
 
+def source_scope_text(text):
+    """Keep tool and exemplar roles separate from restrictions on evidence."""
+    text = re.sub(r'(样文|范文|样刊|参考论文)\s*(?:只|仅)用于(?=对照|比较|参考|排版|风格|格式)',
+                  r'\1用于', text)
+    # Match a complete tool phrase only. A following source qualifier such as
+    # "只用 Research Writing 中已有的文献" must still trigger offline handling.
+    return re.sub(
+        r'(?:只(?:能)?|仅)(?:使用|用|调用)\s*\$?research[ _-]+writing(?:\s*skill)?'
+        r'(?:\s*(?:和|及|与)?\s*(?:它自带|包内|内置|自带)(?:的)?\s*子\s*skills?)?'
+        r'(?=\s*(?:$|[,，。;；!！?？\n]))',
+        'research-writing', text, flags=re.I)
+
+
+def writing_language_text(text):
+    """Only the target language determines who writes a review."""
+    text=re.sub(r'(检索|搜集|搜寻|查阅|参考|纳入|引用|整合|优先|阅读|使用|筛选)'
+                r'(?:(?:截至|截止到?)\s*\d{4}[\d年月日 ./\-]{0,18}(?:之前|以前|前)?)?'
+                r'(?:公开|发表的|的|已发表的|国内外)*'
+                r'(?:中英文|中英双语|中文和英文|英文和中文|中文|英文|英语)(?=期刊|文献|论文|研究|资料|报告|来源)',r'\1',text)
+    return re.sub(r'中英文(?=文献|来源|资料|数据库)', '', text)
+
 def paper_topic(text):
     """Find an explicit subject and a request for a new manuscript, not a chapter."""
     if re.search(r'只(?:要|需|改|润|检查|查|给|列|看|讲|说|解释|讨论|演示)|仅(?:需|改|给|讲|检查|润色)|先(?:给|列|拟|做|讨论)|'
@@ -40,7 +61,10 @@ def paper_topic(text):
                  r'\b(?:outline|abstract only|only the|do not (?:draft|write)|how (?:to|do i|can i|would i) (?:write|draft)|proposal)\b',text):
         return ''
     paper=r'(?:论文|文章|稿件|综述|全文|调研报告|研究报告|技术报告|专题报告|报告|研究)'
-    write=r'(?:撰写|起草|写|生成|完成|做|开展)(?:一?篇|一份|一个|一项|个)?(?:完整|有深度|有一定深度|更有深度|深入|高质量|深度|整篇|中英文|中文|英文|原创|机器学习|计算机|工程|人文社科|研究型?|学术|科学|科研|实证|叙述性|系统性?|文献|综述|性|的)*'
+    write=r'(?:撰写|起草|写|生成|完成|做|开展)(?:一?篇|一份|一个|一项|个)?(?:完整|有深度|有一定深度|更有深度|深入|高质量|深度|整篇|中英文|中文|英文|期刊|原创|机器学习|计算机|工程|人文社科|研究型?|学术|科学|科研|实证|结构化|叙述性|范围|系统性?|文献|综述|性|的)*'
+    review = re.search(r'(?:^|[,;。\n])\s*(?:请|帮我|请帮我)?综述(?:一下)?(?:近[一二两三四五六七八九十\d]+年)?([^,;。!?\n]{2,160})', text)
+    if review and re.search(r'(?:写成|撰写|写一篇|生成).{0,12}综述',text):
+        return review[1].strip()
     if not re.search(write+r'(?:(?:关于|题为|有关)[^,;。\n]{2,160}|《[^》]+》)?'+paper+r'|\b(?:write|draft)\b.{0,36}\b(?:paper|manuscript|review)\b',text):
         return ''
     for pattern in (
@@ -153,7 +177,8 @@ def analyze(task, profile=None, lang=None, domain=None, read_only=False, semanti
                 raise ValueError("语义动作缺少明确可修改的字段")
             intent_map.append((active.index(source),n))
     profile=profile or {}
-    specified="en" if re.search("英文|英语|english",active) else "zh" if re.search("中文",active) else None
+    output_text=writing_language_text(active)
+    specified="en" if re.search("英文|英语|english",output_text) else "zh" if re.search("中文",output_text) else None
     auto=profile.get('abstract_language') if re.search(FIELDS['abstract'],active) else None
     if auto not in ('en','zh'):auto=profile.get("language")
     language=lang or specified or (auto if auto in ('zh','en') else None)

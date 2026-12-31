@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+import intent
+
 def has(s, rx):
     return bool(re.search(rx, s, re.I))
 
@@ -15,7 +17,8 @@ EDIT = r"润色|修改|修订|压到|压缩|缩短|删减|精简|限长|校对|�
 RESTRUCTURE = r"重构|重组|重新组织|重写|重拟|没说清|突出.{0,6}贡献|重新写|rewrite"
 AUDIT = r"核对|查验|核验|验证|核实|核查|核准|检查|审核|审查|复核|检测|查查|verify|audit|check|是否|能否"
 SYSTEMATIC = r"系统(?:性)?(?:文献)?综述|系统评价|prisma|systematic review|meta[\s-]?分析"
-REVIEW = r"文献综述|叙述性综述|综述|literature review"
+REVIEW = r"综述|(?:literature|scoping|narrative|systematic) review"
+STYLE_SAMPLE = r"样文|样刊|范文|代表性论文|\b(?:style sample|sample paper|writing sample)\b"
 BIO = r"生物医学|医学|临床|患者|病例研究|biomedical|clinical"
 CS = r"计算机|机器学习|深度学习|计算机视觉|自然语言处理|神经网络|(?:^|\W)(?:nlp|ml|cv|neurips|icml|iclr)\b|machine learning"
 HUM = r"人文|哲学|文学|历史学|史料|文本细读|人文社科|humanities"
@@ -103,7 +106,7 @@ def recognize(c, domain, lang, have, full):
     if t(r"硕士论文|博士论文|学位论文|硕博论文|毕业论文") and not t(r"摘要|标题|关键词") and lang != "en" and domain!="humanities":
         return [23]
     if t(PARTS["abstract"]+"|"+PARTS["title"]+r"|关键词|highlights|亮点") and not t(r"提取.{0,4}(?:论文|文献)"):
-        if t(RESTRUCTURE) or t(r"写|起草|拟定|生成|拟个|拟一|帮我拟|取个|设计|拟题|拟.{0,4}标题|拟.{0,4}题名|draft|字以内|限制在|压到|字数|词以内|限长"):
+        if t(RESTRUCTURE) or t(r"写|起草|拟定|生成|拟个|拟一|帮我拟|取个|设计|拟题|拟.{0,4}标题|拟.{0,4}题名|draft|write|字以内|限制在|压到|字数|词以内|限长"):
             return [14]
         if edit:
             return [24] if lang=="en" else [22]
@@ -139,16 +142,19 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
     have=set(have or ())
     s=unicodedata.normalize("NFKC",task).strip().lower()
     s=re.split(r"等(?:我|作者)?(?:确认|同意|批准)(?:后)?再|待(?:我|作者)?确认后|after (?:my )?approval",s)[0]
-    offline=offline or has(s,r"不(?:要|许|可|用|再|能)?(?:联网|上网|外搜|在网上搜|访问外网|使用外网|检索网络|查外网|使用网络|再查数据库|向外发送|检索外部|外查)|离线|只(?:能)?(?:用|依据|根据|参考)(?!.{0,2}(?:知网|cnki|pubmed|openalex|网上|网络))|仅(?:限|用|依据|根据|参考).{0,14}(?:文献|附件|材料|pdf|本地)|offline|no internet|without (?:internet|web)")
+    offline=offline or has(intent.source_scope_text(s),r"不(?:要|许|可|用|再|能)?(?:联网|上网|外搜|在网上搜|访问外网|使用外网|检索网络|查外网|使用网络|再查数据库|向外发送|检索外部|外查)|离线|只(?:能)?(?:用|依据|根据|参考)(?!.{0,2}(?:知网|cnki|pubmed|openalex|网上|网络))|仅(?:限|用|依据|根据|参考).{0,14}(?:文献|附件|材料|pdf|本地)|offline|no internet|without (?:internet|web)")
     read_only=read_only or has(s,r"只读|只(?:需|要)?(?:列|检查|查验|核对|核查|诊断|查找|给建议|分析|看|提建议|指出|审查|标记)|仅(?:检查|核对|列|诊断)|read.only|do not edit(?! (the )?(body|main text))|不改(?:稿|文件|原稿)|只查(?!.*(?:再写|再改|再排))")
     protect=read_only or has(s,r"(?:不|别|勿)(?:要|用|必)?(?:改(?:写|动)?|动|修改|重写|润色)(?:论文|正文|全文|原文|文字|文稿|内容|主稿)|(?:正文|文字|主稿|原稿)(?:都)?(?:不|别|勿)(?:要)?(?:改|动)|保留原句|只(?:做)?排版|仅排版|不更改措辞|keep (?:the )?body|do not (?:edit|change) (?:the )?(body|main text)")
     comparison=has(s,r"对比|改前改后|修改前后|逐(?:句|项|条).{0,8}(?:对照|理由|原因|说明|改动)|修改理由|修改说明|前后稿|两版|两个版本|compare drafts|show changes") and not has(s,r"不(?:用|要|必)?(?:对比|对照|逐句|列出理由)")
     if has(s,"已有.{0,8}(?:处理表|分拣表)|上次的处理表"):have.add("triage")
     if has(s,r"已(?:经)?有.{0,4}(?:证据矩阵|矩阵)"):have.add("matrix")
     if has(s,r"已(?:经)?有.{0,6}(?:阅读卡|摘录|笔记)"):have.add("notes")
-    if has(s,r"提供.{0,6}(?:全文|pdf)|附件.{0,5}pdf|\d+\s*篇\s*pdf"):have.add("fulltext")
+    for clause in re.split(r"[,。;!?\n]",s):
+        if has(clause,STYLE_SAMPLE):
+            have.add("samples")
+        elif has(clause,r"提供.{0,6}(?:全文|pdf)|附件.{0,5}pdf|\d+\s*篇\s*pdf"):
+            have.add("fulltext")
     if has(s,r"(?:上传|提供|附件|附带|我的|已有).{0,12}模板"):have.add("template")
-    if has(s,r"样文|样刊|范文|代表性论文"):have.add("samples")
     if has(s,r"markdown|\.md\b"):have.add("markdown")
     # Keep subject matter as context. A forbidden operation must not activate an entry.
     active=re.sub(PROHIBIT+r"[^,。;!?，；\n]*"," ",s)
@@ -160,7 +166,8 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
     if not has(active,EDIT+"|"+RESTRUCTURE+r"|起草|套用|改成|撰写|生成|写一|给出回复|写回复|逐条回复|整理成|并回复|转.{0,4}word|查询") and has(active,r"(?:检查|核查|对照|核对|诊断|只比较|只对比|查下|查验|仅审核|审查|列出问题|列问题)"):
         read_only=protect=True
     if language is None:
-        language="en" if has(active,r"英文|英语|english|proofread|polish|edit (?:the )?abstract") else "zh" if "中文" in active else "en" if has(s,r"英文|英语|english") and "语法" in active else "unknown"
+        language_text=intent.writing_language_text(active)
+        language="en" if has(language_text,r"英文|英语|english|proofread|polish|edit (?:the )?abstract") else "zh" if "中文" in language_text else "en" if has(s,r"英文|英语|english") and "语法" in active else "unknown"
     num={int(v["id"]):k for k,v in reg["skills"].items()}
     tasks=[]
     gaps=[]
@@ -182,6 +189,8 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
         # An exclusive local request outranks a description of the paper.
         limited=re.search(r"(?:^|[,;。\n])\s*(?:(?:请|现在|我|这次|本次|先|你|目前|但|所以)\s*)*(?:只|仅)(?:需要|需|要)?(?=改|重写|重构|重组|重新|润色|修|写|做|列|给|看|核|查|排版|诊断|检查|处理|压缩|提取|整理|翻译|生成|输出)",active)
         focus=active
+        if has(active,r"\b(?:write|draft)\b") and has(active,r"\babstract only\b"):
+            focus="write abstract only"
         if limited and not has(active[:limited.start()],r"检查|(?:核查|核对)|版式|排版|按.{0,10}模板|把.{0,22}做成|查.{0,6}doi|分类|优先级"):
             tail=active[limited.end():]
             if not has(tail,r"^(?:列|给|输出|看|做|检查)(?:出)?(?:问题|差异|建议|清单|诊断|表格|对照|格式)|^改(?:表达|语法|措辞)$"):
@@ -282,17 +291,19 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
 def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,language=None,
             have=None,profile=None,semantic=None,workflow=None):
     """Resolve the active request and permissions first, then propose registered owners."""
-    import intent
     ctx=intent.analyze(task,profile,language,domain,read_only,semantic)
     available=set(have or ()) | set((profile or {}).get("available",[]))
     lk={int(v['id']):key for key,v in reg['skills'].items()}
     picked=[lk[i] for i in ctx["host_ids"]] if semantic is not None else requested
     plan=_candidates(reg,ctx["normalized"],picked,offline,ctx["read_only"],ctx["domain"],ctx["language"],available)
+    import scheduling
     if semantic is None and (not requested or workflow in ("full-paper","review-paper","research-report","data-paper")):
-        import scheduling
         scheduling.refine(reg,ctx,profile,available,plan,lk,workflow)
     c=plan["constraints"]
     ids=[int(x["id"]) for x in plan["steps"]]
+    if (plan.get("workflow",workflow)=="review-paper" or {2,3}.intersection(ids)
+            or (not plan.get("workflow") and has(ctx["effective"],REVIEW))):
+        scheduling.review_context(plan,lk)
     writers=[n for n in ids if n in (1,2,3,4,5,14,15,16,17,18,19,20,22,23,24,25,35,44)]
     if (plan.get('analysis_plan',{}).get('assemble') or plan.get('topic_plan')) and 20 in writers and len(writers)>1:
         writers.remove(20)

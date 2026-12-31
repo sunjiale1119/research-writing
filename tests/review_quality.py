@@ -19,11 +19,15 @@ def main():
     ]
     for marker in required_quality:
         assert marker in quality, marker
-    for marker in ("综述质量门槛", "分路径必须同构", "综合必须回到问题"):
+    for marker in ("综述质量门槛", "正文结构随问题组织", "综合必须回到问题"):
         assert marker in workflow, marker
+    for marker in ("中文综述的默认字体", "Times New Roman", "不要求用户提供样文", "不自动进入证据库", "合并阅读后多知道了什么",
+                   "可编辑三线表", "灰度可辨", "关键依据未核实", "不做总排名"):
+        assert marker in quality, marker
+    assert "分路径必须同构" not in workflow and "检索前先建立" not in workflow
     registry = json.loads((ROOT / "registry.yaml").read_text(encoding="utf-8"))
-    assert registry["version"] == "0.12.10"
-    print(json.dumps({"passed": len(required_quality) + 3,
+    assert registry["version"] == "0.12.12"
+    print(json.dumps({"passed": len(required_quality) + 14,
                       "checks": ["review quality reference", "review workflow routing", "version"]},
                      ensure_ascii=False, indent=2))
 

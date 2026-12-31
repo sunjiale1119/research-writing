@@ -189,7 +189,9 @@ def plan(reg, args):
     result["read_order"] = [reg["skills"][key]["entry"] for key in loaded]
     result["skill_usage"] = planned_skill_manifest(reg, selected)
     if args.read:
+        import scheduling
         result["instructions"] = loaded
+        scheduling.read_review_context(reg, ROOT, entry, selected, result)
     return result
 
 
@@ -354,6 +356,8 @@ def run(reg, a):
 def arguments():
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
+    import review
+    review.arguments(commands.add_parser("review", help="包内综述工具，提取版式基准、制图与双栏成稿"))
     commands.add_parser("check", help="检查登记、入口、工作流和固定版本")
     commands.add_parser("list", help="列出子 Skill 和工作流")
     commands.add_parser("open", help="读取一个子 Skill").add_argument("id")
@@ -362,6 +366,7 @@ def arguments():
     handoff=flow.add_mutually_exclusive_group()
     handoff.add_argument("--task",help="仅在初次启动时传入用户原话")
     handoff.add_argument("--submit",nargs="+",type=Path,help="本步已完成的文件，路径相对项目目录")
+    flow.add_argument("--have", choices=["samples"], action="append", help="首次启动时声明宿主提供的只读样文，续接时自动保留")
     flow.add_argument("--read",action="store_true",help="只加载下一步的指令和依赖")
     life = commands.add_parser("lifecycle", help="管理子 Skill 的版本、健康状态、故障转移和回滚")
     life_commands = life.add_subparsers(dest="lifecycle_action", required=True)
@@ -556,6 +561,9 @@ def main():
     elif args.command == "accept":
         import acceptance
         value=acceptance.run(reg,args,ROOT,field_diff)
+    elif args.command == "review":
+        import review
+        value = review.run(args, ROOT)
     elif args.command == "check":
         value = validate(reg)
     elif args.command == "plan":

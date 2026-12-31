@@ -106,3 +106,9 @@ python scripts/dispatch.py run diff --before ../before.json --draft ../after.jso
 
 
 需要模型、科研图或图文稿时，见 [run data 的扩展用法](../references/analysis.md)。
+
+## 综述写作参照和检查
+
+仅用本包独立运行时，按[综述成稿说明](../references/review-production.md)使用 `review profile`、`review figures`、`review compose` 和 `review compare`。四个命令只处理本地材料，不会搜索其他安装目录。成稿后运行 `scripts/render_pdf.py` 并检查输出。不要把基础依赖、未执行的计划或阅读过的附录登记为子 Skill 的执行成绩。
+
+完整综述默认使用 `references/review-quality.md`，无需提供样文。命令行使用 `plan --read` 或 `progress --read` 时，查看 `review_guide` 和主笔步骤的 `reference_instructions`。后者只供复核使用。若有风格参照，可在规划或首次进度调用中传 `--have samples`，由助手在项目内单独阅读。`--material` 用于任务材料。完整稿交付前按 [模板适配](../references/adapt.md) 检查文档。
