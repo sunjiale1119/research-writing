@@ -111,4 +111,8 @@ python scripts/dispatch.py run diff --before ../before.json --draft ../after.jso
 
 仅用本包独立运行时，按[综述成稿说明](../references/review-production.md)使用 `review profile`、`review figures`、`review compose` 和 `review compare`。四个命令只处理本地材料，不会搜索其他安装目录。成稿后运行 `scripts/render_pdf.py` 并检查输出。不要把基础依赖、未执行的计划或阅读过的附录登记为子 Skill 的执行成绩。
 
+中文叙述性综述交稿前，主笔执行 `python scripts/dispatch.py review prose ../paper/manuscript.md`。该命令只读 UTF-8 稿源，返回按摘要和正文划分的位置与复读提示。正文、摘要或文体的修改权限由用户决定。候选句不能当作确定的错误，未命中也不代表文体合格。
+
+按题写作时，02 仍为唯一主笔。41 用 `prose_review.required_axes` 补充同一份模拟评审意见。仍需改写时按原有退修机制返回 02。详见[复核要求](../references/depth.md#中文叙述性综述的文体复核)。
+
 完整综述默认使用 `references/review-quality.md`，无需提供样文。命令行使用 `plan --read` 或 `progress --read` 时，查看 `review_guide` 和主笔步骤的 `reference_instructions`。后者只供复核使用。若有风格参照，可在规划或首次进度调用中传 `--have samples`，由助手在项目内单独阅读。`--material` 用于任务材料。完整稿交付前按 [模板适配](../references/adapt.md) 检查文档。

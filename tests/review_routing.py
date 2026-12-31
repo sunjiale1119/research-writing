@@ -128,11 +128,41 @@ def handoffs(project):
     submit("20", **{"figure.svg": "<svg/>"})
     writer = submit("02", **{"legend.md": "测试图注"})
     assert EDITOR in writer["reference_instructions"] and EDITOR not in writer["instructions"]
-    submit("41", **{"paper.md": "方法、证据、边界。"})
+    assert "review prose" in writer["next"]["prose_focus"]
+    opening = "本文采用叙述性综述方法，选取十二篇研究，从三个方面梳理有关方法。"
+    body = "方法的适用边界取决于证据来源。"
+    text = "# 示例\n\n摘要　" + opening + "\n\n关键词　示例\n\n## 引言\n\n" + body
+    review = submit("41", **{"paper.md": text})
+    report = review["prose_review"]
+    assert report["required_axes"] == ["abstract", "prose"]
+    assert report["findings"][0]["excerpt"] == opening
+    assert cli("progress", "--project", project)["prose_review"] == report
     digest = dispatch.digest(project / "paper.md")
     findings = [dict(id=axis, axis=axis, excerpt=word, objection="示例异议", assessment="范围限定", action="limit")
                 for axis, word in (("method", "方法"), ("evidence", "证据"), ("scope", "边界"))]
-    submit("26", **{"review.json": dict(document_hash=digest, markdown_hash=digest, decision="pass", findings=findings)})
+    assessment = dict(document_hash=digest, markdown_hash=digest, decision="pass", findings=findings)
+    try:
+        submit("26", **{"missing.json": assessment})
+    except ValueError as exc:
+        assert "abstract" in str(exc)
+    else:
+        raise AssertionError("An unreviewed abstract was accepted")
+    findings.extend([
+        dict(id="a", axis="abstract", excerpt=opening, objection="仅列选文和分类步骤",
+             assessment="缺少方法间的关系", action="revise"),
+        dict(id="b", axis="prose", excerpt=body, objection="方法边界是否清楚",
+             assessment="已交代证据来源的制约", action="addressed")])
+    assessment.update(decision="revise")
+    back = submit("02", **{"review.json": assessment})
+    assert back["revision"]["pending"] == ["a"]
+    corrected = "样本的覆盖范围影响估计结果的适用性。"
+    fresh = submit("41", **{"new.md": text.replace(opening, corrected)})
+    assert not fresh["prose_review"]["findings"]
+    assert fresh["prose_review"]["required_axes"] == ["abstract", "prose"]
+    findings[-2].update(excerpt=corrected, action="addressed", assessment="已明确样本覆盖的作用")
+    new = dispatch.digest(project / "new.md")
+    submit("26", **{"review2.json": dict(document_hash=new, markdown_hash=new, decision="pass", findings=findings,
+                                         responses=[dict(id="a", excerpt=corrected, change="删去流程并明确条件")])})
 
 
 if __name__ == "__main__":

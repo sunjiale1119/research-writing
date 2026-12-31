@@ -8,17 +8,20 @@
 
 ## 从样文到稿件
 
-在包目录执行下列命令。`../paper` 代表这次写作的独立目录。运行前按需安装 `python -m pip install -r scripts/requirements-review.txt`。如需固定本次试验的版本，可仅在当前进程设置 `RESEARCH_WRITING_AUTO_UPDATE=0`。四个子命令都在本地处理文件，输出默认不覆盖，改版时另取文件名。不要把样文、原始论文和个人项目放进发布包。
+在包目录执行下列命令。`../paper` 代表这次写作的独立目录。运行前按需安装 `python -m pip install -r scripts/requirements-review.txt`。如需固定本次试验的版本，可仅在当前进程设置 `RESEARCH_WRITING_AUTO_UPDATE=0`。这些子命令都在本地处理文件，输出默认不覆盖，改版时另取文件名。不要把样文、原始论文和个人项目放进发布包。
 
 ```sh
 python scripts/dispatch.py review profile ../paper/sample.pdf --trace ../paper/sample-profile.json
 python scripts/dispatch.py review figures ../paper/figures.json --out ../paper/figures --proofs ../paper/proofs --trace ../paper/art.json
+python scripts/dispatch.py review prose ../paper/paper.md --trace ../paper/prose.json
 python scripts/dispatch.py review compose ../paper/paper.md --refs ../paper/refs.json --options ../paper/layout.json --out ../paper/paper.docx --trace ../paper/compose.json
 python scripts/check_review_layout.py ../paper/paper.docx --check-fonts
 python scripts/render_pdf.py ../paper/paper.docx
 python scripts/dispatch.py review profile ../paper/paper.pdf --pages ../paper/pages --trace ../paper/pages.json
 python scripts/dispatch.py review compare ../paper/paper.pdf --reference ../paper/sample.pdf --docx ../paper/paper.docx --source ../paper/paper.md --trace ../paper/comparison.json
 ```
+
+`prose` 只定位部分易写成任务说明的句子。主笔应核对上下文，在排版前完成摘要独读和正文复核。查到问题先改源稿并复查，不能凭没有命中宣称语言合格。
 
 默认通过 LibreOffice 导出 PDF。Windows 装有桌面版 Word 时，可给 `render_pdf.py` 加 `--word`，仅用于本包生成的可信文档。Word 中表格、题注和公式可编辑，图像有单独的 SVG 源文件。图片文字需要相应字体，可用 `--font-zh` 与 `--font-en` 指定字体文件。未提供样文时不用执行首尾两条命令。
 

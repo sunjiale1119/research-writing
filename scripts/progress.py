@@ -9,6 +9,7 @@ from pathlib import Path
 import citations
 import library as db
 import router
+import review_prose
 import scheduling
 import depth
 import tablefile
@@ -283,6 +284,16 @@ def run(reg, args, root, entry, digest):
         if current.get('research_stage') or current['id']==writer:
             result['research_depth']={**plan['research_depth'],'has_observations':measurements}
             if args.read:result['research_guide']=db.read(root/depth.GUIDE)
+        if current['id']=='41' and writer=='02' and current.get('prose_focus'):
+            _, md = writer_files(history, writer)
+            report = review_prose.inspect(db.read(local(base,md['path'])))
+            report['instructions'] = {key:review_prose.REVIEW[key] for key in report['required_axes']}
+            report['review_rule'] = (
+                '在同一 review.json 的 findings 中为 required_axes 各交一条或多条意见，excerpt 用对应段落原句。'
+                '有定位提示时须逐例回应。仍有文体问题用 revise，已处理或确需保留用 addressed 并解释理由。'
+                '不要把文体问题写成研究局限。原有 method、evidence、scope 三项照常核查。')
+            result['prose_review'] = report
+            current['handoff'] += '，含 prose_review 指定的文体意见'
         if current['id']=='41':
             result['review_context']='限本任务新稿的作者侧模拟自检。采用 41 审阅维度和本地交接规则，披露非独立性质。未启动期刊外审，不可虚填期刊授权。'
         loaded={k:entry(reg,k)[1] for k in [*current['requires'],current['skill']]}

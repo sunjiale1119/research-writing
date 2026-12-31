@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 import library as db
+import review_prose
 
 GUIDE = 'references/depth.md'
 LENGTH_GUIDE = 'references/expansion.md'
@@ -171,6 +172,9 @@ def verify(n, base, files, history, plan, writer_files, revision):
         actions[issue['id']]=issue['action']
     if missing:
         raise ValueError('模拟评审缺少 '+', '.join(sorted(missing)))
+    if plan['topic_plan']['writer']=='02' and any(
+            step['id']=='41' and step.get('prose_focus') for step in plan['steps']):
+        review_prose.validate(draft, r['findings'], review_prose.inspect(draft))
     pending=[key for key,value in actions.items() if value=='revise']
     if r['decision']!=('revise' if pending else 'pass'):
         raise ValueError('评审决定与待修改异议不一致')

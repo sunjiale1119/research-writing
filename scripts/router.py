@@ -24,6 +24,14 @@ CS = r"计算机|机器学习|深度学习|计算机视觉|自然语言处理|�
 HUM = r"人文|哲学|文学|历史学|史料|文本细读|人文社科|humanities"
 PROHIBIT = r"(?:请|暂时|暂|先|现在|也|都|还)?(?:不要|不用|不需要|不必|不允许|无需|禁止|不得|不能|别|勿|不再|不(?=写|改|动|查|修|搜|做|润色|回复|联网|上传|重写|外搜|检索|实际|检测|检查|核查|核对|分析|画|绘|导入|调整|生成|翻译|投稿|提取|输出|引用|排版|访问|执行|处理|应用|使用|代为|分类|转|重排|扩写))"
 
+def prose_feedback(text):
+    """A reader's concern authorizes diagnosis alone. A new draft needs a clear request."""
+    return (has(text, r"(?:表达|语言|文风|行文|语气|表述|措辞|写法|摘要|综述|正文|论文|稿件).{0,15}"
+                      r"(?:不(?:够|太|怎么)?学术|不(?:够|太)?书面|太口语|像工作报告|很奇怪|很别扭|是否学术|是否口语)"
+                      r"|(?:检查|分析|诊断|评价|评估|比较|看看|对照).{0,20}(?:语言风格|行文风格|文风|语言表达|学术表达|语言(?=\s*[,。;!?]|\s*$))")
+            and not has(text, EDIT+"|"+RESTRUCTURE+r"|撰写|起草|写一|写成|写作要求|编写|按.+生成一|优化|润饰|改成"))
+
+
 def recognize(c, domain, lang, have, full):
     """Dispatch one independent deliverable. More than one owner requires distinct outputs."""
     t=lambda pat:has(c,pat)
@@ -54,6 +62,8 @@ def recognize(c, domain, lang, have, full):
         return [29]
     if t(r"(?:默认|通用|空白|基础).{0,20}模板|给.{0,20}模板|blank template|default template|通用.{0,9}(?:word|latex)") and not t(r"上传|附件|指定模板|该刊|期刊提供|这个期刊|目标刊") and "template" not in have:
         return [33]
+    if prose_feedback(c) and prose_feedback(full):
+        return [24] if lang=="en" else [22]
     if (t(r"样文|样刊|范文|代表性论文|参考.{0,5}论文风格") or "samples" in have) and t(r"风格|文风|表达偏好|表达方式|行文|仿写|语气"):
         return [35]
     if t(r"(?:引文|引用|参考文献|文末).{0,6}(?:样式|格式|apa|mla|vancouver)|(?:apa|mla|vancouver).{0,8}(?:引文|引用|参考文献)") and not t("期刊|模板|作者指南|版式|排版"):
@@ -164,6 +174,8 @@ def _candidates(reg, task, requested=(), offline=False, read_only=False, domain=
     if read_only and has(active,r"排版|套版|只调整版式|只改格式") and not has(active,r"只读|只列|只检查|只查|只给|仅检查|核对|检查|列出问题"):
         read_only=False
     if not has(active,EDIT+"|"+RESTRUCTURE+r"|起草|套用|改成|撰写|生成|写一|给出回复|写回复|逐条回复|整理成|并回复|转.{0,4}word|查询") and has(active,r"(?:检查|核查|对照|核对|诊断|只比较|只对比|查下|查验|仅审核|审查|列出问题|列问题)"):
+        read_only=protect=True
+    if not requested and prose_feedback(active):
         read_only=protect=True
     if language is None:
         language_text=intent.writing_language_text(active)
@@ -303,7 +315,7 @@ def suggest(reg,task,requested=(),offline=False,read_only=False,domain=None,lang
     ids=[int(x["id"]) for x in plan["steps"]]
     if (plan.get("workflow",workflow)=="review-paper" or {2,3}.intersection(ids)
             or (not plan.get("workflow") and has(ctx["effective"],REVIEW))):
-        scheduling.review_context(plan,lk)
+        scheduling.review_context(plan,lk,ctx['effective'])
     writers=[n for n in ids if n in (1,2,3,4,5,14,15,16,17,18,19,20,22,23,24,25,35,44)]
     if (plan.get('analysis_plan',{}).get('assemble') or plan.get('topic_plan')) and 20 in writers and len(writers)>1:
         writers.remove(20)

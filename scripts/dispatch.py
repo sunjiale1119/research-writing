@@ -357,7 +357,7 @@ def arguments():
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
     import review
-    review.arguments(commands.add_parser("review", help="包内综述工具，提取版式基准、制图与双栏成稿"))
+    review.arguments(commands.add_parser("review", help="包内综述工具，定位文体问题、提取版式基准、制图与双栏成稿"))
     commands.add_parser("check", help="检查登记、入口、工作流和固定版本")
     commands.add_parser("list", help="列出子 Skill 和工作流")
     commands.add_parser("open", help="读取一个子 Skill").add_argument("id")

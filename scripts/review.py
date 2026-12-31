@@ -14,6 +14,8 @@ def arguments(parser):
     profile.add_argument("file", type=Path)
     profile.add_argument("--pages", type=Path, help="将各页渲染为 PNG，供人工复核")
     profile.add_argument("--width", type=int, default=880, help="页面预览宽度，单位为像素")
+    prose = commands.add_parser("prose", help="定位中文叙述性综述中的流程化表述，供作者复读")
+    prose.add_argument("file", type=Path, help="带摘要和正文的 UTF-8 Markdown 或纯文本")
     figures = commands.add_parser("figures", help="从图形说明与数值表生成 SVG 和高分辨率 PNG")
     figures.add_argument("file", type=Path, help="绘图 JSON")
     figures.add_argument("--out", type=Path, required=True)
@@ -30,7 +32,7 @@ def arguments(parser):
     compare.add_argument("--reference",type=Path,required=True,help="用户指定的参考 PDF")
     compare.add_argument("--docx",type=Path,help="同一版本 Word 稿，检查图表与附注")
     compare.add_argument("--source",type=Path,help="与成稿对应的 Markdown，定位图表前的正文提及")
-    for cmd in (book, figures, profile, compare):
+    for cmd in (book, figures, profile, compare, prose):
         cmd.add_argument("--force", action="store_true", help="允许覆盖同名输出")
         cmd.add_argument("--trace", type=Path, help="另存可核对的执行记录")
 
@@ -244,6 +246,11 @@ def run(args, root):
     try:
         if args.review_action == "profile":
             result = profile_pdf(args)
+        elif args.review_action == "prose":
+            import review_prose
+            if args.file.suffix.lower() not in (".txt", ".md", ".markdown"):
+                raise ValueError("文体检查请用 .md、.markdown 或 .txt 源稿")
+            result = review_prose.inspect(args.file.read_text(encoding="utf-8-sig"))
         elif args.review_action == "compare":
             result = compare_pdf(args)
         elif args.review_action == "figures":
